@@ -1,2 +1,45 @@
 # scrapers-examples
-Ready-to-run Python &amp; JavaScript examples for web scraping APIs: tenders, jobs, real estate, classifieds.
+
+Ready-to-run **Python and JavaScript examples** for public data APIs: **government tenders, job postings, real estate, classifieds, cars, e-commerce prices and app stores**. Each folder has a working script, the input, an output example and a cURL one-liner.
+
+Every example calls a hosted scraper on [Apify](https://apify.com/realrakhat), so you get clean JSON without running browsers, proxies or parsers yourself. Pay per result, and the free plan is enough to try.
+
+| Category | Data source | Example | Hosted actor |
+|---|---|---|---|
+| Tenders | Find a Tender & Contracts Finder (UK tenders) | [`uk-tenders/`](uk-tenders/) | [Actor](https://apify.com/realrakhat/uk-tenders-scraper) |
+| Tenders | TED (EU tenders) | [`ted-tenders/`](ted-tenders/) | [Actor](https://apify.com/realrakhat/ted-tenders-scraper) |
+| Tenders | Prozorro (Ukraine tenders) | [`prozorro/`](prozorro/) | [Actor](https://apify.com/realrakhat/prozorro-scraper) |
+| Jobs | MyCareersFuture (Singapore jobs) | [`mycareersfuture/`](mycareersfuture/) | [Actor](https://apify.com/realrakhat/mycareersfuture-scraper) |
+| Jobs | Greenhouse, Lever, Ashby & 8 more ATS | [`ats-jobs/`](ats-jobs/) | [Actor](https://apify.com/realrakhat/ats-jobs-scraper) |
+| Real estate | Otodom, Storia.ro & Imovirtual | [`otodom/`](otodom/) | [Actor](https://apify.com/realrakhat/otodom-scraper) |
+| Classifieds | OLX (Kazakhstan, Poland, Ukraine, Romania) | [`olx/`](olx/) | [Actor](https://apify.com/realrakhat/olx-scraper) |
+| Classifieds | Marktplaats & 2dehands | [`marktplaats/`](marktplaats/) | [Actor](https://apify.com/realrakhat/marktplaats-scraper) |
+| Cars | Otomoto, Autovit & Standvirtual | [`otomoto/`](otomoto/) | [Actor](https://apify.com/realrakhat/otomoto-scraper) |
+| E-commerce | Shopify & WooCommerce stores | [`shopify-woocommerce/`](shopify-woocommerce/) | [Actor](https://apify.com/realrakhat/shop-products-scraper) |
+| Apps | Google Play | [`google-play/`](google-play/) | [Actor](https://apify.com/realrakhat/google-play-scraper) |
+| Apps | Apple App Store | [`app-store/`](app-store/) | [Actor](https://apify.com/realrakhat/app-store-scraper) |
+
+## How to run any example
+
+```bash
+export APIFY_TOKEN=your_token      # free: Apify Console -> Settings -> API & Integrations
+cd uk-tenders
+pip install apify-client && python example.py
+```
+
+## Principles
+
+- Only public data. Phone numbers and e-mails in descriptions are removed.
+- robots.txt is respected, official APIs are preferred.
+- Monitoring mode on most actors: daily runs return only new or changed items.
+
+## Guides
+
+- [UK public tenders as JSON with Python](https://dev.to/realrakhat/uk-public-tenders-as-json-with-python-find-a-tender-and-contracts-finder-api-guide-9bf)
+- [Every open job from Greenhouse, Lever and Ashby with Python](https://dev.to/realrakhat/how-to-get-every-open-job-from-greenhouse-lever-and-ashby-with-python-no-login-no-scraping-of-48m0)
+- [Track competitor prices on any Shopify store](https://dev.to/realrakhat/track-competitor-prices-on-any-shopify-store-with-python-and-get-alerts-only-when-something-4g0k)
+- [Track App Store and Google Play top charts every day](https://dev.to/realrakhat/track-app-store-and-google-play-top-charts-every-day-with-python-and-spot-rising-apps-early-5dgc)
+
+Questions or a site you need? Open an issue.
+
+License: MIT
