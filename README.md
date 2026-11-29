@@ -11,7 +11,12 @@ Every example calls a hosted scraper on [Apify](https://apify.com/realrakhat), s
 | Tenders | Prozorro (Ukraine tenders) | [`prozorro/`](prozorro/) | [Actor](https://apify.com/realrakhat/prozorro-scraper) |
 | Jobs | MyCareersFuture (Singapore jobs) | [`mycareersfuture/`](mycareersfuture/) | [Actor](https://apify.com/realrakhat/mycareersfuture-scraper) |
 | Jobs | Greenhouse, Lever, Ashby & 8 more ATS | [`ats-jobs/`](ats-jobs/) | [Actor](https://apify.com/realrakhat/ats-jobs-scraper) |
+| Jobs | jobs.ch, jobup.ch & JobScout24 (Swiss jobs) | [`swiss-jobs/`](swiss-jobs/) | [Actor](https://apify.com/realrakhat/swiss-jobs-scraper) |
+| Jobs | Himalayas, We Work Remotely, Jobicy & Working Nomads | [`remote-jobs/`](remote-jobs/) | [Actor](https://apify.com/realrakhat/remote-jobs-scraper) |
+| Real estate | Bien'ici (France real estate) | [`bienici/`](bienici/) | [Actor](https://apify.com/realrakhat/bienici-scraper) |
 | Real estate | Otodom, Storia.ro & Imovirtual | [`otodom/`](otodom/) | [Actor](https://apify.com/realrakhat/otodom-scraper) |
+| Classifieds | Blocket, FINN, Tori & DBA | [`nordic-marketplaces/`](nordic-marketplaces/) | [Actor](https://apify.com/realrakhat/nordic-marketplaces-scraper) |
+| Classifieds | Yahoo Auctions Japan (ヤフオク) | [`yahoo-auctions/`](yahoo-auctions/) | [Actor](https://apify.com/realrakhat/yahoo-auctions-scraper) |
 | Classifieds | OLX (Kazakhstan, Poland, Ukraine, Romania) | [`olx/`](olx/) | [Actor](https://apify.com/realrakhat/olx-scraper) |
 | Classifieds | Marktplaats & 2dehands | [`marktplaats/`](marktplaats/) | [Actor](https://apify.com/realrakhat/marktplaats-scraper) |
 | Cars | Otomoto, Autovit & Standvirtual | [`otomoto/`](otomoto/) | [Actor](https://apify.com/realrakhat/otomoto-scraper) |
