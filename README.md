@@ -9,11 +9,14 @@ Every example calls a hosted scraper on [Apify](https://apify.com/realrakhat), s
 | Tenders | Find a Tender & Contracts Finder (UK tenders) | [`uk-tenders/`](uk-tenders/) | [Actor](https://apify.com/realrakhat/uk-tenders-scraper) |
 | Tenders | TED (EU tenders) | [`ted-tenders/`](ted-tenders/) | [Actor](https://apify.com/realrakhat/ted-tenders-scraper) |
 | Tenders | Prozorro (Ukraine tenders) | [`prozorro/`](prozorro/) | [Actor](https://apify.com/realrakhat/prozorro-scraper) |
+| Tenders | SAM.gov (US federal contracts) | [`sam-gov/`](sam-gov/) | [Actor](https://apify.com/realrakhat/sam-gov-scraper) |
 | Jobs | MyCareersFuture (Singapore jobs) | [`mycareersfuture/`](mycareersfuture/) | [Actor](https://apify.com/realrakhat/mycareersfuture-scraper) |
 | Jobs | Greenhouse, Lever, Ashby & 8 more ATS | [`ats-jobs/`](ats-jobs/) | [Actor](https://apify.com/realrakhat/ats-jobs-scraper) |
 | Jobs | jobs.ch, jobup.ch & JobScout24 (Swiss jobs) | [`swiss-jobs/`](swiss-jobs/) | [Actor](https://apify.com/realrakhat/swiss-jobs-scraper) |
 | Jobs | Himalayas, We Work Remotely, Jobicy & Working Nomads | [`remote-jobs/`](remote-jobs/) | [Actor](https://apify.com/realrakhat/remote-jobs-scraper) |
+| Jobs | Job Bank Canada (jobbank.gc.ca) | [`jobbank-canada/`](jobbank-canada/) | [Actor](https://apify.com/realrakhat/jobbank-scraper) |
 | Real estate | Bien'ici (France real estate) | [`bienici/`](bienici/) | [Actor](https://apify.com/realrakhat/bienici-scraper) |
+| Real estate | pisos.com (Spain real estate) | [`pisos/`](pisos/) | [Actor](https://apify.com/realrakhat/pisos-scraper) |
 | Real estate | Otodom, Storia.ro & Imovirtual | [`otodom/`](otodom/) | [Actor](https://apify.com/realrakhat/otodom-scraper) |
 | Classifieds | Blocket, FINN, Tori & DBA | [`nordic-marketplaces/`](nordic-marketplaces/) | [Actor](https://apify.com/realrakhat/nordic-marketplaces-scraper) |
 | Classifieds | Yahoo Auctions Japan (ヤフオク) | [`yahoo-auctions/`](yahoo-auctions/) | [Actor](https://apify.com/realrakhat/yahoo-auctions-scraper) |
