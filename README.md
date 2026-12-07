@@ -27,6 +27,13 @@ Every example calls a hosted scraper on [Apify](https://apify.com/realrakhat), s
 | Apps | Google Play | [`google-play/`](google-play/) | [Actor](https://apify.com/realrakhat/google-play-scraper) |
 | Apps | Apple App Store | [`app-store/`](app-store/) | [Actor](https://apify.com/realrakhat/app-store-scraper) |
 
+## Free datasets
+
+No code needed: download a ready CSV of open public tenders.
+
+- [EU public tenders (TED)](datasets/eu-tenders-ted/): 26,486 open calls for tender from 40+ countries, snapshot 7 Dec 2026.
+- [UK public tenders](datasets/uk-tenders/): 1,372 open contract opportunities from Find a Tender and Contracts Finder, snapshot 7 Dec 2026.
+
 ## How to run any example
 
 ```bash
@@ -50,4 +57,4 @@ pip install apify-client && python example.py
 
 Questions or a site you need? Open an issue.
 
-License: MIT
+License: MIT for the code. The data in [`datasets/`](datasets/) keeps the licence of its source (see each folder).
