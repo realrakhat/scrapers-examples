@@ -5,7 +5,7 @@ Open-procedure calls for tender published on **TED (Tenders Electronic Daily)**,
 | File | Rows | Size |
 |---|---|---|
 | [`eu-open-tenders-sample.csv`](eu-open-tenders-sample.csv): newest 500 notices, opens as a table in the browser | 500 | 209 KB |
-| [`eu-open-tenders.csv.gz`](eu-open-tenders.csv.gz): all notices | 26,486 | 3.1 MB |
+| [`eu-open-tenders.csv`](eu-open-tenders.csv): all notices | 26,486 | 10.6 MB |
 
 This is a snapshot of 7 Dec 2026, and deadlines pass every day. **For today's open tenders, [run the TED Tenders Scraper on Apify](https://apify.com/realrakhat/ted-tenders-scraper?utm_source=github&utm_medium=dataset&utm_campaign=eu-tenders)**: filter by country, CPV code, keyword, value and deadline, get full descriptions, and receive only new notices on each run. Pay per result; the free Apify plan is enough to try it.
 
@@ -14,7 +14,7 @@ This is a snapshot of 7 Dec 2026, and deadlines pass every day. **For today's op
 ```python
 import pandas as pd
 
-df = pd.read_csv("https://raw.githubusercontent.com/realrakhat/scrapers-examples/main/datasets/eu-tenders-ted/eu-open-tenders.csv.gz", dtype={"mainCpv": str})
+df = pd.read_csv("https://raw.githubusercontent.com/realrakhat/scrapers-examples/main/datasets/eu-tenders-ted/eu-open-tenders.csv", dtype={"mainCpv": str})
 df[df.cpvDivision.str.startswith("72")].sort_values("deadline").head(20)  # IT services, closest deadline first
 ```
 

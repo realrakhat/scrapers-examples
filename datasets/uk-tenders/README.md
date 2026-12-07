@@ -5,7 +5,7 @@ UK public sector tenders on **Find a Tender** and **Contracts Finder** that were
 | File | Rows | Size |
 |---|---|---|
 | [`uk-open-tenders-sample.csv`](uk-open-tenders-sample.csv): newest 500 procurements, opens as a table in the browser | 500 | 231 KB |
-| [`uk-open-tenders.csv.gz`](uk-open-tenders.csv.gz): all procurements | 1,372 | 141 KB |
+| [`uk-open-tenders.csv`](uk-open-tenders.csv): all procurements | 1,372 | 633 KB |
 
 This is a snapshot of 7 Dec 2026, and deadlines pass every day. **For today's open UK tenders, [run the UK Tenders Scraper on Apify](https://apify.com/realrakhat/uk-tenders-scraper?utm_source=github&utm_medium=dataset&utm_campaign=uk-tenders)**: filter by keyword, CPV code, value, region and buyer, get full descriptions, and receive only new notices on each run. Pay per result; the free Apify plan is enough to try it.
 
@@ -14,7 +14,7 @@ This is a snapshot of 7 Dec 2026, and deadlines pass every day. **For today's op
 ```python
 import pandas as pd
 
-df = pd.read_csv("https://raw.githubusercontent.com/realrakhat/scrapers-examples/main/datasets/uk-tenders/uk-open-tenders.csv.gz", dtype={"mainCpv": str}, parse_dates=["publishedAt", "deadline"])
+df = pd.read_csv("https://raw.githubusercontent.com/realrakhat/scrapers-examples/main/datasets/uk-tenders/uk-open-tenders.csv", dtype={"mainCpv": str}, parse_dates=["publishedAt", "deadline"])
 df[df.cpvDivision.str.startswith("72")].sort_values("deadline").head(20)  # IT services, closest deadline first
 ```
 
