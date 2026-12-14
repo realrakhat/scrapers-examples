@@ -45,6 +45,7 @@
   summary { cursor:pointer; font-weight:600; }
   footer { padding:30px 0 50px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
   .center { text-align:center; }
+  [hidden] { display:none !important; }
 </style>
 <script type="application/ld+json">
 {
@@ -65,7 +66,7 @@
   <h1>Every translation and interpreting tender in Europe, the UK and the US. In plain English, every Monday.</h1>
   <p class="lead">We scan over 2,000 public tenders a day in 24 languages and send you only the ones for language service providers: who is buying, what, how much, which languages and the deadline.</p>
   <a class="cta js-form" href="https://docs.google.com/forms/d/e/1FAIpQLSeIVQ_epYYnhEh0Q_LgeVso2cpjq4tJr6oXXksBDfOlewlBGA/viewform">Get Monday's list</a>
-  <div class="note">Every Monday in your inbox, so you don't have to search TED and national portals in 10 languages. Free until 27 December, then $29/month. Cancel any time.</div>
+  <div class="note">Every Monday in your inbox, so you don't have to search TED and national portals in 10 languages. <span class="free-only">Free until 27 December, then $29/month. Cancel any time.</span><span class="paid-only" hidden>First 7 days free, then $29/month. Cancel any time in PayPal.</span></div>
   <div class="stats">
     <div class="stat"><b>28</b><span>open tenders on 14 December</span></div>
     <div class="stat"><b>19</b><span>of them not in English</span></div>
@@ -283,10 +284,13 @@
   <p class="center" style="margin-top:24px"><a class="cta js-form" href="https://docs.google.com/forms/d/e/1FAIpQLSeIVQ_epYYnhEh0Q_LgeVso2cpjq4tJr6oXXksBDfOlewlBGA/viewform">Get Monday's list</a></p>
 </section>
 
-<section>
+<section id="subscribe">
   <h2>Price</h2>
   <div class="price">
-    <div class="plan main"><span class="tag">Until 27 December</span><b class="p">Free</b>Get the full list every Monday at no cost. From 28 December it is <b>USD 29 a month</b>. Cancel any time.</div>
+    <div class="plan main free-only"><span class="tag">Until 27 December</span><b class="p">Free</b>Get the full list every Monday at no cost. From 28 December it is <b>USD 29 a month</b>. Cancel any time.</div>
+    <div class="plan main paid-only" hidden><span class="tag">First 7 days free</span><b class="p">USD 29 a month</b>The full list every Monday. Nothing is charged in the first 7 days. Cancel any time in PayPal.
+      <div id="paypal-button-container-P-9P625100D29035916NMP275Y" style="margin-top:14px"></div>
+    </div>
   </div>
 </section>
 
@@ -304,11 +308,46 @@
 </div>
 <script>
 (function () {
-  var src = new URLSearchParams(location.search).get('utm_source');
-  if (!src) return;
-  document.querySelectorAll('a.js-form').forEach(function (a) {
-    a.href = a.href.split('?')[0] + '?usp=pp_url&entry.1318299392=' + encodeURIComponent(src);
-  });
+  var q = new URLSearchParams(location.search);
+  var src = q.get('utm_source') || '';
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeIVQ_epYYnhEh0Q_LgeVso2cpjq4tJr6oXXksBDfOlewlBGA/viewform';
+  var PLAN = 'P-9P625100D29035916NMP275Y';
+  function formLink(tag) { return FORM + '?usp=pp_url&entry.1318299392=' + encodeURIComponent(tag); }
+
+  // Until 20 December: free sign-up form. From 21 December: PayPal, 7 free days end on 28 December or later.
+  var paid = q.get('pay') === '1' || Date.now() >= Date.UTC(2026, 11, 21);
+
+  if (!paid) {
+    if (src) document.querySelectorAll('a.js-form').forEach(function (a) { a.href = formLink(src); });
+    return;
+  }
+
+  document.querySelectorAll('.free-only').forEach(function (el) { el.hidden = true; });
+  document.querySelectorAll('.paid-only').forEach(function (el) { el.hidden = false; });
+  document.querySelectorAll('a.js-form').forEach(function (a) { a.href = '#subscribe'; a.textContent = 'Start 7 days free'; });
+
+  var box = document.getElementById('paypal-button-container-' + PLAN);
+  var sdk = document.createElement('script');
+  sdk.src = 'https://www.paypal.com/sdk/js?client-id=BAAhKVPbE9fwOoxuWBp1EpVNz5GUNWZmxjpuZ0yNZfVeFtFew2Cfgqhd_ip13AYEr2BxSsDE0TaQpvp1Tg&vault=true&intent=subscription';
+  sdk.setAttribute('data-sdk-integration-source', 'button-factory');
+  sdk.onload = function () {
+    paypal.Buttons({
+      style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'subscribe' },
+      createSubscription: function (data, actions) {
+        return actions.subscription.create({ plan_id: PLAN });
+      },
+      onApprove: function (data) {
+        var tag = 'paypal ' + data.subscriptionID + (src ? ' ' + src : '');
+        box.innerHTML = '<p style="font-size:17px;margin:0 0 8px"><b>Thank you, you are subscribed.</b> The first 7 days are free, then USD 29 a month. You can cancel any time in PayPal.</p>' +
+          '<p style="margin:0 0 12px">One last step: tell us which email should get Monday\'s list.</p>' +
+          '<a class="cta" href="' + formLink(tag) + '">Send my email</a>';
+      }
+    }).render('#paypal-button-container-' + PLAN);
+  };
+  sdk.onerror = function () {
+    box.innerHTML = '<a class="cta" href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=' + PLAN + '">Subscribe with PayPal</a>';
+  };
+  document.head.appendChild(sdk);
 })();
 </script>
 </body>
