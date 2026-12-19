@@ -1,7 +1,7 @@
 {
  "en": {
-  "meta_title": "Translation and interpreting tenders: weekly list in plain English",
-  "meta_desc": "{n} open translation and interpreting tenders on {checked}, {total} in stated value. One email every Monday in plain English. $29 a month, first 7 days free.",
+  "meta_title": "Translation tenders: weekly EU, UK and US list for agencies",
+  "meta_desc": "Public tenders for translation agencies: {n} open on {checked}, {total} in stated value. One email every Monday. $29 a month, first 7 days free.",
   "og_title": "{n} open translation and interpreting tenders this week",
   "og_desc": "One email every Monday: each tender in plain English with buyer, deadline and value. $29 a month, first 7 days free.",
   "eyebrow": "Checked on {checked}",
@@ -56,6 +56,18 @@
   "faq_h2": "Questions",
   "faq": [
    [
+    "What is Translation Tenders Weekly?",
+    "A paid weekly email for translation and interpreting agencies. It lists open public tenders from TED, UK Find a Tender, Contracts Finder and SAM.gov, each summarised in plain English with the buyer, the deadline and the value when the notice states one."
+   ],
+   [
+    "How many translation tenders are open right now?",
+    "On {checked}, {n} translation and interpreting tenders were open: {from_ted} from TED and {from_uk} from UK Find a Tender. The {valued} that state a clear value add up to {total}."
+   ],
+   [
+    "How much does it cost?",
+    "$29 a month. The first 7 days are free, and there is no minimum term."
+   ],
+   [
     "Where do the tenders come from?",
     "From official procurement portals: TED (all EU and EEA countries, contracts above the EU thresholds), UK Find a Tender and Contracts Finder, and SAM.gov in the United States."
    ],
@@ -86,7 +98,7 @@
   "thanks_btn": "Send my email"
  },
  "fr": {
-  "meta_title": "Appels d'offres de traduction et d'interprétation : liste hebdomadaire en anglais",
+  "meta_title": "Appels d'offres de traduction : UE, Royaume-Uni, États-Unis",
   "meta_desc": "{n} appels d'offres de traduction et d'interprétation ouverts au {checked}, {total} de montant annoncé. Un e-mail chaque lundi, en anglais clair. 29 $ par mois, 7 premiers jours gratuits.",
   "og_title": "{n} appels d'offres de traduction et d'interprétation ouverts cette semaine",
   "og_desc": "Un e-mail chaque lundi : chaque appel d'offres résumé en anglais clair, avec l'acheteur, la date limite et le montant. 29 $ par mois, 7 premiers jours gratuits.",
@@ -142,6 +154,18 @@
   "faq_h2": "Questions",
   "faq": [
    [
+    "Qu'est-ce que Translation Tenders Weekly ?",
+    "Un e-mail hebdomadaire payant pour les agences de traduction et d'interprétation. Il recense les appels d'offres publics ouverts sur TED, UK Find a Tender, Contracts Finder et SAM.gov, chacun résumé en anglais clair, avec l'acheteur, la date limite et le montant quand l'avis l'indique."
+   ],
+   [
+    "Combien d'appels d'offres de traduction sont ouverts en ce moment ?",
+    "Au {checked}, {n} appels d'offres de traduction et d'interprétation étaient ouverts : {from_ted} sur TED et {from_uk} sur UK Find a Tender. Les {valued} qui indiquent clairement un montant totalisent {total}."
+   ],
+   [
+    "Combien coûte l'abonnement ?",
+    "29 $ par mois. Les 7 premiers jours sont gratuits et il n'y a pas de durée minimale."
+   ],
+   [
     "D'où viennent les appels d'offres ?",
     "Des portails officiels de marchés publics : TED (tous les pays de l'UE et de l'EEE, marchés au-dessus des seuils européens), UK Find a Tender et Contracts Finder, et SAM.gov aux États-Unis."
    ],
@@ -172,7 +196,7 @@
   "thanks_btn": "Envoyer mon adresse e-mail"
  },
  "es": {
-  "meta_title": "Licitaciones de traducción e interpretación: lista semanal en inglés",
+  "meta_title": "Licitaciones públicas de traducción: UE, Reino Unido y EE. UU.",
   "meta_desc": "{n} licitaciones de traducción e interpretación abiertas a {checked}, {total} de importe declarado. Un correo cada lunes en inglés sencillo. 29 USD al mes, primeros 7 días gratis.",
   "og_title": "{n} licitaciones de traducción e interpretación abiertas esta semana",
   "og_desc": "Un correo cada lunes: cada licitación resumida en inglés sencillo, con comprador, plazo e importe. 29 USD al mes, primeros 7 días gratis.",
@@ -228,6 +252,18 @@
   "faq_h2": "Preguntas",
   "faq": [
    [
+    "¿Qué es Translation Tenders Weekly?",
+    "Un correo semanal de pago para agencias de traducción e interpretación. Reúne las licitaciones públicas abiertas de TED, UK Find a Tender, Contracts Finder y SAM.gov, cada una resumida en inglés sencillo, con el comprador, el plazo y el importe cuando el anuncio lo indica."
+   ],
+   [
+    "¿Cuántas licitaciones de traducción hay abiertas ahora?",
+    "A {checked} había {n} licitaciones de traducción e interpretación abiertas: {from_ted} de TED y {from_uk} de UK Find a Tender. Las {valued} que indican un importe claro suman {total}."
+   ],
+   [
+    "¿Cuánto cuesta?",
+    "29 USD al mes. Los primeros 7 días son gratis y no hay plazo mínimo."
+   ],
+   [
     "¿De dónde salen las licitaciones?",
     "De portales oficiales de contratación pública: TED (todos los países de la UE y del EEE, contratos por encima de los umbrales europeos), UK Find a Tender y Contracts Finder, y SAM.gov en Estados Unidos."
    ],
@@ -258,7 +294,7 @@
   "thanks_btn": "Enviar mi correo"
  },
  "ru": {
-  "meta_title": "Тендеры на перевод: еженедельный список на простом английском",
+  "meta_title": "Тендеры на перевод: госзакупки ЕС, Великобритании и США",
   "meta_desc": "{n} {open_tenders} на письменный и устный перевод на {checked}, заявленная сумма {total}. Одно письмо каждый понедельник на простом английском. $29 в месяц, первые 7 дней бесплатно.",
   "og_title": "Открытые тендеры на письменный и устный перевод на этой неделе: {n}",
   "og_desc": "Одно письмо каждый понедельник: каждый тендер коротко на простом английском, с заказчиком, сроком подачи заявок и суммой. $29 в месяц, первые 7 дней бесплатно.",
@@ -314,6 +350,18 @@
   "faq_h2": "Вопросы",
   "faq": [
    [
+    "Что такое Translation Tenders Weekly?",
+    "Платная еженедельная рассылка для бюро письменного и устного перевода. В ней открытые государственные тендеры с TED, UK Find a Tender, Contracts Finder и SAM.gov. Каждый тендер пересказан простым английским: заказчик, срок подачи заявок и сумма, если она указана в объявлении."
+   ],
+   [
+    "Сколько тендеров на перевод открыто сейчас?",
+    "На {checked} открыто тендеров на письменный и устный перевод: {n}. С TED: {from_ted}, с UK Find a Tender: {from_uk}. Объявления с ясно указанной стоимостью (их {valued}) дают в сумме {total}."
+   ],
+   [
+    "Сколько стоит подписка?",
+    "$29 в месяц. Первые 7 дней бесплатно, обязательного срока нет."
+   ],
+   [
     "Откуда берутся тендеры?",
     "С официальных порталов госзакупок: TED (все страны ЕС и ЕЭЗ, контракты выше порогов ЕС), UK Find a Tender и Contracts Finder, а также SAM.gov в США."
    ],
@@ -344,7 +392,7 @@
   "thanks_btn": "Указать адрес"
  },
  "zh": {
-  "meta_title": "笔译与口译招标：每周一份英文清单",
+  "meta_title": "翻译招标：欧盟、英国和美国笔译与口译公共采购每周清单",
   "meta_desc": "截至{checked}，共有{n}个笔译与口译招标尚未截止，已披露金额合计{total}。每周一发送一封简明英文邮件。每月29美元，前7天免费。",
   "og_title": "本周{n}个未截止的笔译与口译招标",
   "og_desc": "每周一一封邮件：用简明英文概述每个招标，列出采购方、截止日期和金额。每月29美元，前7天免费。",
@@ -400,6 +448,18 @@
   "faq_h2": "常见问题",
   "faq": [
    [
+    "Translation Tenders Weekly 是什么？",
+    "面向笔译和口译公司的付费每周邮件。它汇总 TED、UK Find a Tender、Contracts Finder 和 SAM.gov 上尚未截止的公共采购招标，每个招标都用简明英文概述，列出采购方和截止日期，公告注明金额的还会列出金额。"
+   ],
+   [
+    "目前有多少个翻译招标尚未截止？",
+    "截至{checked}，共有{n}个笔译与口译招标尚未截止：{from_ted}个来自 TED，{from_uk}个来自 UK Find a Tender。其中{valued}个金额明确的招标合计{total}。"
+   ],
+   [
+    "费用是多少？",
+    "每月29美元。前7天免费，没有最低订阅期。"
+   ],
+   [
     "招标信息从哪里来？",
     "来自官方公共采购门户：TED（所有欧盟和欧洲经济区国家、超过欧盟门槛的合同）、UK Find a Tender 和 Contracts Finder，以及美国的 SAM.gov。"
    ],
@@ -430,7 +490,7 @@
   "thanks_btn": "填写邮箱"
  },
  "ar": {
-  "meta_title": "مناقصات الترجمة التحريرية والشفوية: قائمة أسبوعية بإنجليزية مبسّطة",
+  "meta_title": "مناقصات الترجمة أسبوعيًا: الاتحاد الأوروبي وبريطانيا والولايات المتحدة",
   "meta_desc": "{n_tenders} مفتوحة للترجمة التحريرية والشفوية حتى {checked}، بقيمة معلنة إجمالية {total}. رسالة واحدة كل يوم اثنين بإنجليزية مبسّطة. 29 دولارًا شهريًا، وأول 7 أيام مجانًا.",
   "og_title": "مناقصات الترجمة التحريرية والشفوية المفتوحة هذا الأسبوع: {n}",
   "og_desc": "رسالة واحدة كل يوم اثنين: ملخّص لكل مناقصة بإنجليزية مبسّطة مع الجهة المشترية والموعد النهائي والقيمة. 29 دولارًا شهريًا، وأول 7 أيام مجانًا.",
@@ -485,6 +545,18 @@
   "contact": "لديك سؤال قبل الاشتراك؟ راسلني على <a href='https://www.linkedin.com/in/realrakhat'>LinkedIn</a>.",
   "faq_h2": "أسئلة شائعة",
   "faq": [
+   [
+    "ما هي Translation Tenders Weekly؟",
+    "رسالة بريدية أسبوعية مدفوعة لمكاتب الترجمة التحريرية والشفوية. تجمع المناقصات العامة المفتوحة من TED و UK Find a Tender و Contracts Finder و SAM.gov، وكل مناقصة ملخّصة بإنجليزية مبسّطة مع الجهة المشترية والموعد النهائي والقيمة عندما يذكرها الإعلان."
+   ],
+   [
+    "كم عدد مناقصات الترجمة المفتوحة الآن؟",
+    "حتى {checked}، عدد مناقصات الترجمة التحريرية والشفوية المفتوحة: {n}. من TED‏: {from_ted}، ومن UK Find a Tender‏: {from_uk}. إجمالي المناقصات ذات القيمة الواضحة (عددها {valued}): {total}."
+   ],
+   [
+    "كم يكلّف الاشتراك؟",
+    "29 دولارًا شهريًا. أول 7 أيام مجانًا، ولا توجد مدة إلزامية."
+   ],
    [
     "من أين تأتي المناقصات؟",
     "من بوابات المشتريات الحكومية الرسمية: TED (كل دول الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية، للعقود التي تتجاوز العتبات المالية الأوروبية)، و UK Find a Tender و Contracts Finder، و SAM.gov في الولايات المتحدة."

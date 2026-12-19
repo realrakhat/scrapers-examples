@@ -32,3 +32,19 @@ Tender cards, the email preview and the full list stay in English in every langu
 ## Facts that live in the copy
 
 `i18n.json` states where the two test agencies are (Finland and Ireland) and the price ($29 a month, 7 days free). `about` in `tenders.json` holds the number of scrapers, the number of agencies, the date the first one joined and an optional `photo` path relative to `docs/translation-tenders/`.
+
+## Search and AI-search files
+
+The live build (`python3 build.py`, not `--preview`) also writes three files to `docs/`, the site root:
+
+| File | What it is |
+|---|---|
+| `docs/sitemap.xml` | The six language URLs with hreflang alternates; `lastmod` is the check date |
+| `docs/robots.txt` | Allows every crawler, AI search crawlers included, and points to the sitemap |
+| `docs/llms.txt` | A short plain-text description of the service with this week's numbers |
+
+Each page carries one schema.org JSON-LD graph (WebSite, WebPage, Person, Product with the $29 monthly Offer, FAQPage), built in `json_ld()` from the same copy and data as the visible page. There are no ratings or reviews in it, because there are none yet.
+
+On github.io this is a project site, so crawlers do not read `robots.txt` and `llms.txt` at `/scrapers-examples/`; they only look at the host root. With no root `robots.txt` nothing is blocked. Both files start to work as soon as the site gets its own domain.
+
+`docs/translation-tenders/og.png` is the link preview image (1200x630). Its source is `og.html`; it has no weekly numbers, so it only needs a new render when the brand line or the price changes.

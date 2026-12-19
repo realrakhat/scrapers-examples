@@ -23,6 +23,10 @@ from datetime import date
 HERE = pathlib.Path(__file__).resolve().parent
 DOCS = HERE.parent.parent / "docs"
 SITE = "https://realrakhat.github.io/scrapers-examples/"
+LIVE = SITE + "translation-tenders/"
+BRAND = "Translation Tenders Weekly"
+PRICE, PRICE_SHORT = "29.00", "29"
+OG_LOCALES = {"en": "en_US", "fr": "fr_FR", "es": "es_ES", "ru": "ru_RU", "zh": "zh_CN", "ar": "ar_AR"}
 SOON_DAYS = 10
 EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -127,6 +131,86 @@ def french_spaces(s):
             t = t.replace(f" {mark}", f"\u00a0{mark}")
         parts[i] = t.replace("29 $", "29\u00a0$").replace(" M€", "\u00a0M€")
     return "".join(parts)
+
+
+def plain(s):
+    """Copy as plain text for structured data: no tags, no entities."""
+    return html.unescape(re.sub(r"<[^>]+>", "", s))
+
+
+def json_ld(lang, url, text, faq, checked, about):
+    """schema.org graph: the page, the service and its price, the person who makes it, and the FAQ."""
+    person = {"@type": "Person", "@id": LIVE + "#person", "name": "Rakhat Bugubayev", "jobTitle": "Independent developer",
+              "url": "https://www.linkedin.com/in/realrakhat",
+              "sameAs": ["https://www.linkedin.com/in/realrakhat", "https://apify.com/realrakhat", "https://github.com/realrakhat"]}
+    if about.get("photo"):
+        person["image"] = LIVE + about["photo"]
+    return {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": LIVE + "#website", "url": LIVE, "name": BRAND,
+         "inLanguage": [hl for hl, _, _, _ in LANGS.values()], "publisher": {"@id": LIVE + "#person"}},
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": plain(text["meta_title"]),
+         "description": plain(text["meta_desc"]), "inLanguage": lang, "isPartOf": {"@id": LIVE + "#website"},
+         "about": {"@id": LIVE + "#product"}, "dateModified": checked,
+         "primaryImageOfPage": {"@type": "ImageObject", "url": LIVE + "og.png", "width": 1200, "height": 630}},
+        person,
+        {"@type": "Product", "@id": LIVE + "#product", "name": BRAND, "description": plain(text["og_desc"]),
+         "category": "Weekly list of public tenders for translation and interpreting agencies", "image": LIVE + "og.png",
+         "brand": {"@type": "Brand", "name": BRAND},
+         "offers": {"@type": "Offer", "url": url + "#subscribe", "price": PRICE, "priceCurrency": "USD",
+                    "availability": "https://schema.org/InStock", "description": plain(text["trial"]),
+                    "seller": {"@id": LIVE + "#person"},
+                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": PRICE, "priceCurrency": "USD",
+                                           "billingIncrement": 1, "unitCode": "MON"}}},
+        {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang, "isPartOf": {"@id": url + "#webpage"}, "mainEntity": [
+            {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in faq]},
+    ]}
+
+
+def site_files(data, text, ctx):
+    """sitemap.xml, robots.txt and llms.txt for the live site (docs/ is the site root)."""
+    checked = data["checked"]
+    urls = {hl: LIVE + f for hl, _, f, _ in LANGS.values()}
+    alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{hl}" href="{u}"/>' for hl, u in urls.items())
+    alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{LIVE}"/>'
+    sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+               + "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{checked}</lastmod>{alts}\n  </url>\n" for u in urls.values())
+               + "</urlset>\n")
+    (DOCS / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+
+    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+            "PerplexityBot", "Perplexity-User", "Google-Extended"]
+    robots = ("# Every crawler may read this site, AI search crawlers included.\n"
+              "User-agent: *\nAllow: /\n\n"
+              + "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\n"
+              + f"Sitemap: {SITE}sitemap.xml\n")
+    (DOCS / "robots.txt").write_text(robots, encoding="utf-8")
+
+    c = ctx
+    llms = f"""# {BRAND}
+
+> A paid weekly email for translation and interpreting agencies. It lists open public tenders from the EU, the UK and the US, each summarised in plain English with the buyer, the deadline and the value when the notice states one. ${PRICE_SHORT} a month, first 7 days free, no minimum term.
+
+Facts as checked on {c["checked"]}:
+
+- {c["n"]} translation and interpreting tenders were open: {c["from_ted"]} from TED and {c["from_uk"]} from UK Find a Tender, in {c["countries"]} countries and {c["eu_bodies"]} EU bodies.
+- SAM.gov had {c["us"]} open US notices, which are not counted in the {c["n"]}.
+- The {c["valued"]} tenders that state a clear value add up to {c["total"]}.
+- {c["removed"]} notices filed under the same procurement codes (CPV 79530000 translation services and 79540000 interpretation services) were left out: they buy something else or are older copies of a tender.
+- Sources: TED (EU and EEA, contracts above the EU thresholds), UK Find a Tender, Contracts Finder and SAM.gov. National portals below the EU thresholds are not covered.
+- The email is in English and goes out every Monday.
+- Price: ${PRICE_SHORT} a month. The first 7 days are free. Subscribers cancel in their PayPal or Gumroad account.
+- Made by Rakhat Bugubayev, an independent developer who maintains {c["actors"]} public-data scrapers on Apify.
+
+## Pages
+
+""" + "".join(f"- [{name}]({LIVE}{f}): landing page with sample tenders, price and FAQ ({hl})\n" for hl, _, f, name in LANGS.values()) + f"""
+## Contact
+
+- [Rakhat Bugubayev on LinkedIn](https://www.linkedin.com/in/realrakhat)
+- [Scrapers on Apify Store](https://apify.com/realrakhat)
+"""
+    (DOCS / "llms.txt").write_text(llms, encoding="utf-8")
 
 
 def main():
@@ -250,7 +334,12 @@ def main():
         hreflangs += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{base}">'
         structural = {
             "LANG": html_lang, "DIR": direction, "CANONICAL": SITE + base + folder, "HREFLANGS": hreflangs,
-            "ROBOTS": '<meta name="robots" content="noindex">\n' if preview else "",
+            "ROBOTS": ('<meta name="robots" content="noindex">\n' if preview else
+                       '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">\n'),
+            "OG_LOCALE": OG_LOCALES[lang],
+            "OG_LOCALE_ALT": "\n".join(f'<meta property="og:locale:alternate" content="{v}">'
+                                       for k, v in OG_LOCALES.items() if k != lang),
+            "OG_IMAGE": LIVE + "og.png",
             "SWITCHER": switcher, "N": n, "TOTAL": french_spaces(loc_total(lang, millions)),
             "TOTAL_EN": loc_total("en", millions), "REMOVED": removed, "MAIL_REST": n - len(mail),
             "MAIL_ITEMS": "\n".join(mail), "CARDS": "\n".join(cards), "ROWS": "\n".join(rows),
@@ -258,9 +347,8 @@ def main():
             "FACE": face.format(src=e(up + ("../" if preview else "") + about["photo"])) if about.get("photo") else face,
             "FIRST_JOINED": loc_date(lang, about["first_joined"], year=False), "AGENCIES": about["agencies"],
             "FAQ_HTML": "\n".join(f"    <details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq),
-            "FAQ_JSONLD": json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
-                ensure_ascii=False, indent=1),
+            "JSONLD": json.dumps(json_ld(html_lang, SITE + base + folder, text, faq, checked, about),
+                                 ensure_ascii=False, indent=1).replace("</", "<\\/"),
             "JS_STRINGS": json.dumps({k: text[k] for k in ("thanks_1", "thanks_2", "thanks_btn")}, ensure_ascii=False),
         }
         page = tpl
@@ -274,6 +362,8 @@ def main():
         out = out_root / folder / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
+        if lang == "en" and not preview:
+            site_files(data, text, ctx)
 
     print(f"{out_root.relative_to(DOCS.parent)}: {len(LANGS)} languages, {n} open tenders ({from_ted} TED, {from_uk} UK), "
           f"EUR {millions}M ({len(valued)} with a value, EUR {total_eur:,.0f}), {len(new)} new this week, "
