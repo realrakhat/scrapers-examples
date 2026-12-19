@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translation and interpreting tenders: weekly list in plain English</title>
+<meta name="description" content="{{N}} open translation and interpreting tenders on {{CHECKED_LONG}}, {{TOTAL}} in total. One email every Monday in plain English. $29 a month, first 7 days free.">
+<link rel="canonical" href="https://realrakhat.github.io/scrapers-examples/translation-tenders/">
+<meta property="og:title" content="{{N}} open translation and interpreting tenders this week, {{TOTAL}} in total">
+<meta property="og:description" content="One email every Monday: each tender in plain English with value, deadline and lots. $29 a month, first 7 days free.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d1b2a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1b2a'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h10' stroke='%237ee0b8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy:#0d1b2a; --navy-2:#15293f; --ink:#16212e; --muted:#5b6777; --line:#e2e7ee; --soft:#f4f6f9;
+    --mint:#7ee0b8; --green:#0b7a55; --green-dark:#086446; --amber-bg:#fff4e0; --amber:#8a4b00; --new-bg:#e6f6ef; --new:#0b6b4b;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --radius:14px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { margin:0; font:17px/1.6 var(--sans); color:var(--ink); background:#fff; }
+  a { color:var(--green); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
+  .narrow { max-width:760px; }
+
+  /* top bar and hero */
+  .hero { background:var(--navy); background-image:radial-gradient(900px 420px at 85% -10%, #1d3a57 0%, rgba(29,58,87,0) 70%); color:#fff; padding:0 0 92px; }
+  .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:20px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:650; font-size:16px; letter-spacing:.01em; color:#fff; text-decoration:none; white-space:nowrap; }
+  .brand svg { flex:none; }
+  .bar .small-cta { color:#fff; text-decoration:none; font-weight:600; font-size:15px; padding:9px 16px; border:1px solid rgba(255,255,255,.28); border-radius:999px; white-space:nowrap; }
+  .bar .small-cta:hover { border-color:#fff; }
+  .hero-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:52px; align-items:center; padding-top:44px; }
+  .eyebrow { display:inline-block; font-size:13.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--mint); margin:0 0 18px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(33px, 4.6vw, 50px); line-height:1.12; letter-spacing:-.015em; margin:0 0 20px; text-wrap:balance; }
+  h1 .n { color:var(--mint); white-space:nowrap; }
+  .lead { font-size:19px; line-height:1.55; color:#c9d4e0; margin:0 0 30px; max-width:560px; }
+  .cta { display:inline-block; background:var(--mint); color:#062a1e; text-decoration:none; font-weight:700; font-size:18px; padding:15px 28px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+  .cta:hover { background:#98ecc9; }
+  .cta-note { font-size:15px; color:#a9b8c8; margin:14px 0 0; }
+
+  /* email preview */
+  .mail { background:#fff; color:var(--ink); border-radius:16px; box-shadow:0 24px 60px rgba(0,0,0,.38); overflow:hidden; font-size:14.5px; line-height:1.45; }
+  .mail-head { padding:16px 20px 14px; border-bottom:1px solid var(--line); }
+  .mail-from { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:13px; margin:0 0 8px; }
+  .avatar { flex:none; width:30px; height:30px; border-radius:50%; background:var(--navy); color:var(--mint); font-weight:700; font-size:12px; display:flex; align-items:center; justify-content:center; letter-spacing:.02em; }
+  .mail-subject { font-weight:700; font-size:16px; margin:0; }
+  .mail-body { padding:6px 20px 16px; }
+  .mail-item { padding:12px 0; border-bottom:1px solid var(--line); }
+  .mail-item b { display:block; font-size:14.5px; margin:0 0 3px; }
+  .mail-item span { color:var(--muted); font-size:13.5px; }
+  .mail-more { color:var(--muted); font-size:13.5px; padding:12px 0 0; margin:0; }
+
+  /* stats */
+  .stats { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-top:-46px; position:relative; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; box-shadow:0 6px 22px rgba(13,27,42,.07); }
+  .stat b { display:block; font-family:var(--serif); font-size:38px; line-height:1.1; font-weight:600; color:var(--navy); }
+  .stat span { color:var(--muted); font-size:15px; line-height:1.4; display:block; margin-top:4px; }
+
+  section { padding:72px 0 0; }
+  h2 { font-family:var(--serif); font-weight:600; font-size:clamp(27px, 3.4vw, 36px); line-height:1.18; letter-spacing:-.01em; margin:0 0 10px; }
+  .sub { color:var(--muted); margin:0 0 28px; max-width:680px; }
+
+  /* tender cards */
+  .cards { display:grid; gap:14px; }
+  .card { border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; background:#fff; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+  .chip { font-size:12.5px; font-weight:650; padding:3px 10px; border-radius:999px; background:var(--soft); color:#3a4757; }
+  .chip.soon { background:var(--amber-bg); color:var(--amber); }
+  .chip.new { background:var(--new-bg); color:var(--new); }
+  .chip.closed { background:#eceff3; color:#5b6777; }
+  .card h3 { font-size:19px; line-height:1.3; margin:0 0 4px; }
+  .orig { color:var(--muted); font-size:14px; font-style:italic; margin:0 0 10px; }
+  .card p { margin:0 0 14px; font-size:16px; }
+  .facts { display:flex; flex-wrap:wrap; gap:8px 26px; align-items:baseline; font-size:15px; border-top:1px solid var(--line); padding-top:12px; }
+  .facts .k { color:var(--muted); font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; display:block; }
+  .facts b { font-weight:650; }
+  .facts a { margin-left:auto; font-size:14.5px; white-space:nowrap; }
+  .is-closed h3, .is-closed p, .is-closed .facts b { color:var(--muted); }
+
+  details.all { margin-top:18px; border:1px solid var(--line); border-radius:var(--radius); background:var(--soft); }
+  details.all > summary { cursor:pointer; list-style:none; padding:16px 22px; font-weight:650; font-size:17px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  details.all > summary::-webkit-details-marker { display:none; }
+  details.all > summary::after { content:"+"; font-size:24px; line-height:1; color:var(--green); font-weight:400; }
+  details.all[open] > summary::after { content:"\2212"; }
+  .rows { margin:0; padding:0 22px 8px; list-style:none; }
+  .rows li { display:grid; grid-template-columns:minmax(0,1fr) 150px 100px; gap:6px 18px; padding:13px 0; border-top:1px solid var(--line); font-size:15px; align-items:baseline; }
+  .rows a { color:var(--ink); text-decoration:none; font-weight:600; }
+  .rows a:hover { text-decoration:underline; }
+  .rows .c { color:var(--muted); font-weight:400; }
+  .rows .v, .rows .d { color:#3a4757; white-space:nowrap; }
+  .rows .d { text-align:right; }
+  .filter-note { margin:18px 0 0; padding:16px 22px; border-left:3px solid var(--mint); background:var(--soft); border-radius:0 var(--radius) var(--radius) 0; font-size:15.5px; color:#3a4757; }
+
+  .sources-note { margin:12px 0 0; font-size:14.5px; color:var(--muted); }
+
+  /* steps */
+  .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; counter-reset:s; margin-top:26px; }
+  .step { counter-increment:s; border-top:2px solid var(--navy); padding-top:16px; }
+  .step::before { content:counter(s); font-family:var(--serif); font-size:30px; color:var(--green); display:block; line-height:1; margin-bottom:10px; }
+  .step b { display:block; font-size:18px; margin-bottom:4px; }
+  .step span { color:#3a4757; font-size:16px; }
+
+  /* price */
+  .price-band { background:var(--soft); margin-top:72px; padding:72px 0; }
+  .price-band section { padding:0; }
+  .plan { background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 10px 34px rgba(13,27,42,.08); padding:34px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,340px); gap:38px; align-items:center; margin-top:26px; }
+  .amount { font-family:var(--serif); font-size:60px; line-height:1; font-weight:600; color:var(--navy); }
+  .amount small { font-family:var(--sans); font-size:18px; color:var(--muted); font-weight:500; }
+  .trial { display:inline-block; margin:14px 0 18px; background:var(--new-bg); color:var(--new); font-weight:650; font-size:15px; padding:5px 12px; border-radius:999px; }
+  .plan ul { margin:0; padding:0; list-style:none; }
+  .plan li { padding:5px 0 5px 28px; position:relative; font-size:16px; }
+  .plan li::before { content:""; position:absolute; left:2px; top:12px; width:14px; height:8px; border-left:2.5px solid var(--green); border-bottom:2.5px solid var(--green); transform:rotate(-45deg); }
+  .pay { display:grid; gap:12px; }
+  .btn { display:block; text-align:center; text-decoration:none; font-weight:700; font-size:17px; padding:14px 18px; border-radius:10px; }
+  .btn.primary { background:var(--green); color:#fff; }
+  .btn.primary:hover { background:var(--green-dark); }
+  .btn.card-pay { background:var(--navy); color:#fff; }
+  .btn.card-pay:hover { background:var(--navy-2); }
+  .pay-note { font-size:14px; color:var(--muted); margin:2px 0 0; line-height:1.5; }
+  #paypal-box { min-height:50px; }
+  .thanks { font-size:16px; margin:0 0 10px; }
+
+  /* maker */
+  .maker { display:grid; grid-template-columns:auto minmax(0,1fr); gap:26px; align-items:start; margin-top:22px; }
+  .face { width:96px; height:96px; border-radius:50%; background:var(--navy); color:var(--mint); font-family:var(--serif); font-size:34px; display:flex; align-items:center; justify-content:center; }
+  img.face { object-fit:cover; display:block; }
+  .maker p { margin:0 0 14px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:15.5px; font-weight:600; }
+  .proof { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin:6px 0 20px; }
+  .proof div { border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:14.5px; color:var(--muted); line-height:1.4; }
+  .proof b { display:block; color:var(--navy); font-size:20px; font-family:var(--serif); }
+
+  /* faq */
+  .faq details { border-bottom:1px solid var(--line); padding:16px 0; }
+  .faq summary { cursor:pointer; font-weight:650; font-size:17.5px; list-style:none; display:flex; justify-content:space-between; gap:14px; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; color:var(--green); font-size:22px; line-height:1; font-weight:400; }
+  .faq details[open] summary::after { content:"\2212"; }
+  .faq p { margin:10px 0 0; color:#3a4757; }
+
+  .final { text-align:center; padding:72px 0 0; }
+  .final .cta { background:var(--green); color:#fff; box-shadow:none; }
+  .final .cta:hover { background:var(--green-dark); }
+  .final p { color:var(--muted); font-size:15px; margin:12px 0 0; }
+  footer { margin-top:72px; padding:28px 0 46px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+  [hidden] { display:none !important; }
+  :focus-visible { outline:3px solid #f5b53d; outline-offset:2px; }
+
+  @media (max-width: 480px) { .bar .small-cta { display:none; } }
+  @media (max-width: 860px) {
+    body { font-size:16.5px; }
+    .hero { padding-bottom:78px; }
+    .hero-grid { grid-template-columns:1fr; gap:34px; padding-top:22px; }
+    .lead { font-size:17.5px; }
+    .stats { grid-template-columns:1fr; gap:10px; }
+    .stat { display:flex; align-items:center; gap:16px; padding:14px 18px; }
+    .stat b { font-size:32px; min-width:56px; }
+    .stat span { margin:0; }
+    section { padding-top:56px; }
+    .steps { grid-template-columns:1fr; }
+    .plan { grid-template-columns:1fr; padding:24px 20px; gap:24px; }
+    .amount { font-size:52px; }
+    .price-band { margin-top:56px; padding:56px 0; }
+    .maker { grid-template-columns:1fr; gap:16px; }
+    .face { width:76px; height:76px; font-size:28px; }
+    .proof { grid-template-columns:1fr; }
+    .rows li { grid-template-columns:1fr auto; }
+    .rows .t { grid-column:1 / -1; }
+    .rows .d { text-align:right; }
+    .facts a { margin-left:0; width:100%; }
+    .cta { display:block; text-align:center; }
+    .final .cta { display:inline-block; }
+  }
+</style>
+<script type="application/ld+json">
+{{FAQ_JSONLD}}
+</script>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#top" aria-label="Translation Tenders Weekly">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15293f"/><path d="M8 10h16M8 16h16M8 22h10" stroke="#7ee0b8" stroke-width="2.6" stroke-linecap="round"/></svg>
+        Translation Tenders Weekly
+      </a>
+      <a class="small-cta" href="#subscribe">$29 a month</a>
+    </div>
+    <div class="hero-grid" id="top">
+      <div>
+        <span class="eyebrow">Checked on {{CHECKED_LONG}}</span>
+        <h1><span class="n">{{N}} open</span> translation and interpreting tenders this week. <span class="n">{{TOTAL}}</span> in total.</h1>
+        <p class="lead">Each week I pull the translation and interpreting notices from TED, the UK portals and SAM.gov, remove the look-alikes, and email you the rest every Monday in plain English.</p>
+        <a class="cta" href="#subscribe">Start 7 days free</a>
+        <p class="cta-note">Then $29 a month. Stop any time.</p>
+      </div>
+      <div class="mail" aria-label="Preview of Monday's email">
+        <div class="mail-head">
+          <div class="mail-from"><span class="avatar">RB</span><span>Rakhat Bugubayev · Monday</span></div>
+          <p class="mail-subject">This week: {{N}} open translation tenders, {{TOTAL}} in total</p>
+        </div>
+        <div class="mail-body">
+{{MAIL_ITEMS}}
+          <p class="mail-more">and {{MAIL_REST}} more, each with value, deadline, lots and a link to the official notice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>{{N}}</b><span>open tenders on {{CHECKED_SHORT}}, in {{WHERE}}</span></div>
+    <div class="stat"><b>{{NEW}}</b><span>of them published this week, {{WEEK}}</span></div>
+    <div class="stat"><b>{{REMOVED}}</b><span>look-alike notices removed before the list reached you</span></div>
+  </div>
+
+  <section id="sample">
+    <h2>What Monday's email looks like</h2>
+    <p class="sub">{{FEATURED_N_WORD}} of the {{N}} tenders open on {{CHECKED_LONG}}. Values are as stated by the buyer.</p>
+    <div class="cards">
+{{CARDS}}
+    </div>
+    <details class="all">
+      <summary>See all {{N}} open tenders</summary>
+      <ul class="rows">
+{{ROWS}}
+      </ul>
+    </details>
+    <p class="filter-note">{{FILTER_NOTE}}</p>
+    <p class="sources-note">{{SOURCES_NOTE}}</p>
+  </section>
+
+  <section>
+    <h2>How the list is made</h2>
+    <div class="steps">
+      <div class="step"><b>Collect</b><span>Each week my scrapers pull every notice filed under a translation or interpreting code on TED (EU and EEA), UK Find a Tender, Contracts Finder and SAM.gov.</span></div>
+      <div class="step"><b>Filter</b><span>I remove notices that buy something else and keep the latest version when a buyer republishes with a new deadline.</span></div>
+      <div class="step"><b>Summarise</b><span>On Monday you get one email. Each tender has the buyer, value, deadline, languages, lots and a link to the official notice.</span></div>
+    </div>
+  </section>
+</div>
+
+<div class="price-band" id="subscribe">
+  <div class="wrap">
+    <section>
+      <h2>One plan, one price</h2>
+      <div class="plan">
+        <div>
+          <div class="amount">$29 <small>a month</small></div>
+          <span class="trial">First 7 days free</span>
+          <ul>
+            <li>Every open tender in the list, not a sample of five</li>
+            <li>One email every Monday</li>
+            <li>Deadlines checked against the official notice each week</li>
+            <li>No minimum term: stop any time</li>
+          </ul>
+        </div>
+        <div class="pay">
+          <div id="paypal-box"><a class="btn primary" href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-9P625100D29035916NMP275Y">Subscribe with PayPal</a></div>
+          <a class="btn card-pay" href="https://rakhatov3.gumroad.com/l/tenders">Pay by card with Gumroad</a>
+          <p class="pay-note">Same list and price either way. You enter payment details today and the first $29 is charged after the 7 free days.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <section>
+    <h2>Who makes it</h2>
+    <div class="maker">
+      {{FACE}}
+      <div>
+        <p>I'm Rakhat Bugubayev, an independent developer. I build and maintain {{ACTORS}} public-data scrapers on Apify, including the TED and UK tender scrapers this list runs on.</p>
+        <p>The list is new, so here are the real numbers.</p>
+        <div class="proof">
+          <div><b>{{FIRST_JOINED}}</b>the first agency joined</div>
+          <div><b>{{AGENCIES}} agencies</b>get the list today, in {{AGENCY_COUNTRIES}}</div>
+          <div><b>{{ISSUES_SOURCES}} sources</b>TED, Find a Tender, Contracts Finder, SAM.gov</div>
+        </div>
+        <p>Questions before you subscribe? {{CONTACT}}</p>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/realrakhat" rel="me">LinkedIn</a>
+          <a href="https://apify.com/realrakhat" rel="me">Apify Store</a>
+          <a href="https://github.com/realrakhat" rel="me">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+{{FAQ_HTML}}
+  </section>
+
+  <div class="final">
+    <a class="cta" href="#subscribe">Start 7 days free</a>
+    <p>$29 a month after that. Stop any time.</p>
+  </div>
+
+  <footer>
+    Translation Tenders Weekly is made by Rakhat Bugubayev. Data from TED, UK Find a Tender, Contracts Finder and SAM.gov. Summaries are for convenience: check the official notice before you bid.
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Tenders whose deadline has passed since the last update are marked as closed.
+  var today = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll('[data-deadline]').forEach(function (el) {
+    if (el.getAttribute('data-deadline') >= today) return;
+    el.classList.add('is-closed');
+    var chips = el.querySelector('.chips');
+    if (chips) chips.innerHTML = '<span class="chip closed">Closed</span>';
+    var d = el.querySelector('.d');
+    if (d) d.textContent = 'Closed';
+  });
+
+  var q = new URLSearchParams(location.search);
+  var src = q.get('utm_source') || '';
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeIVQ_epYYnhEh0Q_LgeVso2cpjq4tJr6oXXksBDfOlewlBGA/viewform';
+  var PLAN = 'P-9P625100D29035916NMP275Y';
+  var box = document.getElementById('paypal-box');
+
+  // The plain PayPal link above works without scripts. With the PayPal SDK the checkout opens on this page
+  // and the buyer is asked which email should get the list.
+  function loadPayPal() {
+    var sdk = document.createElement('script');
+    sdk.src = 'https://www.paypal.com/sdk/js?client-id=BAAhKVPbE9fwOoxuWBp1EpVNz5GUNWZmxjpuZ0yNZfVeFtFew2Cfgqhd_ip13AYEr2BxSsDE0TaQpvp1Tg&vault=true&intent=subscription';
+    sdk.setAttribute('data-sdk-integration-source', 'button-factory');
+    sdk.onload = function () {
+      if (!window.paypal || !paypal.Buttons) return;
+      var holder = document.createElement('div');
+      paypal.Buttons({
+        style: { shape: 'rect', color: 'gold', layout: 'horizontal', label: 'subscribe', height: 50, tagline: false },
+        createSubscription: function (data, actions) {
+          return actions.subscription.create({ plan_id: PLAN });
+        },
+        onApprove: function (data) {
+          var tag = 'paypal ' + data.subscriptionID + (src ? ' ' + src : '');
+          box.innerHTML = '<p class="thanks"><b>Thank you, you are subscribed.</b> The first 7 days are free, then $29 a month. You can stop any time in PayPal.</p>' +
+            '<p class="thanks">One last step: tell me which email should get Monday\'s list.</p>' +
+            '<a class="btn primary" href="' + FORM + '?usp=pp_url&entry.1318299392=' + encodeURIComponent(tag) + '">Send my email</a>';
+        }
+      }).render(holder).then(function () {
+        box.innerHTML = '';
+        box.appendChild(holder);
+      }).catch(function () {});
+    };
+    document.head.appendChild(sdk);
+  }
+  if (document.readyState === 'complete') loadPayPal(); else window.addEventListener('load', loadPayPal);
+})();
+</script>
+</body>
+</html>

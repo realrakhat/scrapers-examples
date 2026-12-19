@@ -1,0 +1,470 @@
+{
+ "_readme": "Data for the Translation Tenders Weekly landing page. Edit this file, then run: python3 build.py",
+ "checked": "2026-12-19",
+ "week": {
+  "from": "2026-12-14",
+  "to": "2026-12-18"
+ },
+ "source_run": {
+  "actor": "realrakhat/ted-tenders-scraper",
+  "input": {
+   "cpvCodes": [
+    "7953",
+    "7954"
+   ],
+   "daysBack": 45,
+   "onlyOpen": true,
+   "stage": "tender"
+  },
+  "notices": 55
+ },
+ "duplicates": [
+  "801097-2026",
+  "814279-2026",
+  "865963-2026"
+ ],
+ "noise": [
+  "793337-2026",
+  "795990-2026",
+  "796540-2026",
+  "812933-2026",
+  "815284-2026",
+  "832189-2026",
+  "832599-2026",
+  "833672-2026",
+  "836617-2026",
+  "836704-2026",
+  "837536-2026",
+  "838639-2026",
+  "846914-2026",
+  "848361-2026",
+  "852081-2026",
+  "854061-2026",
+  "857125-2026",
+  "867444-2026",
+  "872235-2026"
+ ],
+ "noise_examples": "trade missions, museum audio guides and council livestreams",
+ "fx": {
+  "date": "2026-12-10",
+  "source": "ECB reference rates",
+  "per_eur": {
+   "NOK": 10.648,
+   "PLN": 4.4595,
+   "SEK": 11.2745,
+   "GBP": 0.83418
+  }
+ },
+ "featured": [
+  "858536-2026",
+  "824037-2026",
+  "868961-2026",
+  "868131-2026",
+  "858997-2026"
+ ],
+ "tenders": [
+  {
+   "id": "813658-2026",
+   "title": "City of Munich Health Department: interpreting service",
+   "original": "Abschluss eines Vertrages für Dolmetscherdienste des Gesundheitsreferates München",
+   "country": "Germany",
+   "deadline": "2026-12-21",
+   "published": "2026-11-23",
+   "summary": "Interpreting for the health department and for health facilities it subsidises.",
+   "value": 574789.93,
+   "currency": "EUR"
+  },
+  {
+   "id": "826171-2026",
+   "title": "Coallia, France: translation and interpreting for social services",
+   "original": "Prestations de traduction et d'interprétariat en milieu social",
+   "country": "France",
+   "deadline": "2026-12-21",
+   "published": "2026-11-27",
+   "summary": "Translation and community interpreting for Coallia, a French non-profit that runs social housing and migrant support services.",
+   "tag": "3 lots"
+  },
+  {
+   "id": "818490-2026",
+   "title": "Centre Pompidou, Paris: simultaneous and consecutive interpreting",
+   "original": "Prestations d'interprétation simultanée ou consécutive destinées aux publics des manifestations programmées par le Centre Pompidou",
+   "country": "France",
+   "deadline": "2026-12-28",
+   "published": "2026-11-25",
+   "summary": "Interpreting for public events at the Centre Pompidou and for its online audiences.",
+   "tag": "Framework"
+  },
+  {
+   "id": "858997-2026",
+   "title": "Justice administration of Galicia, Spain: translation, interpreting and sign language",
+   "original": "Servicio de traducción e interpretación oral, interpretación en lenguaje de signos y adaptación de documentación a lectura fácil",
+   "country": "Spain",
+   "deadline": "2026-12-28",
+   "published": "2026-12-10",
+   "summary": "Translation, oral interpreting, sign language interpreting and easy-read adaptation of documents for the courts of Galicia.",
+   "value": 1328925.62,
+   "currency": "EUR"
+  },
+  {
+   "id": "821517-2026",
+   "title": "Røros region municipalities, Norway: interpreting framework",
+   "original": "HO-26-07 Framework agreement Interpretation Services",
+   "country": "Norway",
+   "deadline": "2026-12-29",
+   "published": "2026-11-26",
+   "summary": "Joint purchase run by Abakus AS for Røros, Alvdal, Os and other municipalities in the region.",
+   "value": 3500000,
+   "currency": "NOK",
+   "tag": "Joint purchase"
+  },
+  {
+   "id": "824014-2026",
+   "title": "Wuppertal Police: framework for interpreting and translation",
+   "original": "Dolmetscher- und Übersetzerleistungen",
+   "country": "Germany",
+   "deadline": "2026-12-30",
+   "published": "2026-11-26",
+   "summary": "Open procedure for a framework agreement with several suppliers for interpreting and translation for the police headquarters.",
+   "tag": "Several suppliers"
+  },
+  {
+   "id": "828107-2026",
+   "title": "Jobcenter Bielefeld, Germany: telephone interpreting framework",
+   "original": "Rahmenvertrag Telefondolmetscher",
+   "country": "Germany",
+   "deadline": "2027-01-04",
+   "published": "2026-11-27",
+   "summary": "Framework agreement for telephone interpreting for the Bielefeld job centre.",
+   "value": 450000,
+   "currency": "EUR",
+   "tag": "Framework"
+  },
+  {
+   "id": "876782-2026",
+   "title": "Latvian Interior Ministry institutions: oral and written translation for 3 years",
+   "original": "Mutiskās un rakstiskās tulkošanas pakalpojumi IeM iestāžu vajadzībām uz 3 gadiem",
+   "country": "Latvia",
+   "deadline": "2027-01-05",
+   "published": "2026-12-17",
+   "summary": "Interpreting and translation for the State Police, State Border Guard, Internal Security Bureau and other Interior Ministry bodies, bought by the Provision State Agency.",
+   "tag": "Deadline extended"
+  },
+  {
+   "id": "815993-2026",
+   "title": "La Rioja regional government: court interpreting, translation and transcription",
+   "original": "Servicio de traducción e interpretación para los órganos judiciales de la Comunidad Autónoma de La Rioja",
+   "country": "Spain",
+   "deadline": "2027-01-07",
+   "published": "2026-11-24",
+   "summary": "Interpreting of oral statements, written translation and transcription of audio recordings in languages and dialects other than Spanish, for the regional courts.",
+   "value": 524263.17,
+   "currency": "EUR"
+  },
+  {
+   "id": "828287-2026",
+   "title": "Croatian Agency for Science and Higher Education: translation, proofreading and interpreting",
+   "original": "Usluge pismenog prijevoda i lekture te usmenog prijevoda",
+   "country": "Croatia",
+   "deadline": "2027-01-07",
+   "published": "2026-11-30",
+   "summary": "Lot 1: written translation and proofreading. Lot 2: interpreting.",
+   "value": 380780,
+   "currency": "EUR",
+   "tag": "2 lots"
+  },
+  {
+   "id": "819217-2026",
+   "title": "Vestfold County, Norway: interpreting framework",
+   "original": "Framework agreement interpretation services",
+   "country": "Norway",
+   "deadline": "2027-01-11",
+   "published": "2026-11-25",
+   "summary": "Framework agreement for interpreting services for Vestfold County Council.",
+   "value": 6000000,
+   "currency": "NOK",
+   "tag": "Framework"
+  },
+  {
+   "id": "863388-2026",
+   "title": "Saarland Interior Ministry, Germany: video and audio interpreting for asylum authorities",
+   "original": "Video- und Audiodolmetschen für Aufgaben des Gemeinsamen Europäischen Asylsystems (GEAS) durch saarländische Behörden ab 2027",
+   "country": "Germany",
+   "deadline": "2027-01-11",
+   "published": "2026-12-11",
+   "summary": "The state of Saarland wants a video and audio interpreting service, delivered as an IT application, for its authorities under the reformed Common European Asylum System. Starts in 2027.",
+   "tag": "Remote interpreting"
+  },
+  {
+   "id": "824037-2026",
+   "title": "European Central Bank: legal translation into 7 EU languages",
+   "original": "Provision of legal translation and other related activities in several EU official languages",
+   "country": "EU body",
+   "deadline": "2027-01-13",
+   "published": "2026-11-26",
+   "summary": "Remote and on-site legal translation into Bulgarian, French, Croatian, Hungarian, Polish, Romanian and Slovenian. One lot per language, so you can bid for a single language.",
+   "value": 1450000,
+   "currency": "EUR",
+   "tag": "Open procedure",
+   "place": "Frankfurt"
+  },
+  {
+   "id": "854659-2026",
+   "title": "Polish armed forces: Ukrainian and Polish interpreting, up to 14,350 hours",
+   "original": "Usługę tłumaczenia ustnego z języka ukraińskiego na język polski i z języka polskiego na język ukraiński podczas realizacji zadań szkoleniowych przez COMBINED ARMS TRAINING COMMAND",
+   "country": "Poland",
+   "deadline": "2027-01-13",
+   "published": "2026-12-09",
+   "summary": "Five interpreters for training courses run by the Combined Arms Training Command, part of the EU military assistance mission for Ukraine. Up to 14,350 hours in total.",
+   "value": 1205400,
+   "currency": "PLN",
+   "tag": "Ukrainian and Polish"
+  },
+  {
+   "id": "117833-2026",
+   "source": "UK Find a Tender",
+   "url": "https://www.find-tender.service.gov.uk/Notice/117833-2026",
+   "title": "Welsh Parliament (Senedd Cymru): Welsh and English translation, transcription and interpreting framework",
+   "original": "Welsh and English Translation, Transcription & Interpretation Framework",
+   "country": "United Kingdom",
+   "deadline": "2027-01-14",
+   "published": "2026-12-11",
+   "summary": "The Senedd Commission is re-tendering its framework for written translation, simultaneous interpreting and transcription between Welsh and English. Scheduled and ad hoc work, split into 9 lots, from June 2027 to May 2031.",
+   "value": 1795600,
+   "currency": "GBP",
+   "tag": "9 lots"
+  },
+  {
+   "id": "844790-2026",
+   "title": "Netherlands Immigration Service (IND): 8 million words a year",
+   "original": "Vertaaldienstverlening ten behoeve van de IND",
+   "country": "Netherlands",
+   "deadline": "2027-01-14",
+   "published": "2026-12-04",
+   "summary": "Translation services for the Immigration and Naturalisation Service, bought by the Ministry of Justice and Security. Lot 1 is 8 million words a year, lot 2 is 525,000 words a year.",
+   "volume": "8,000,000 + 525,000 words a year",
+   "tag": "2 lots"
+  },
+  {
+   "id": "879018-2026",
+   "title": "Finnish Institute of Occupational Health: subtitling, translation and language editing",
+   "original": "Kielenhuoltopalvelut Työterveyslaitokselle",
+   "country": "Finland",
+   "deadline": "2027-01-14",
+   "published": "2026-12-17",
+   "summary": "Video subtitling and translation (about EUR 40K over four years) and written translation and language editing (about EUR 200K over four years).",
+   "value": 280000,
+   "currency": "EUR"
+  },
+  {
+   "id": "859998-2026",
+   "title": "Berlin House of Representatives: sign language interpreting and subtitling of plenary livestreams",
+   "original": "Gebärdensprachdolmetschung und Untertitelung des Video-Livestreams der Plenarsitzungen des Abgeordnetenhauses von Berlin",
+   "country": "Germany",
+   "deadline": "2027-01-15",
+   "published": "2026-12-10",
+   "summary": "German Sign Language interpreting and subtitling for the video livestream of plenary sessions."
+  },
+  {
+   "id": "873644-2026",
+   "title": "University of Barcelona: framework for proofreading, translation and language advice",
+   "original": "2026/19 Acuerdo marco de los servicios de corrección y traducción de textos y de asesoramiento lingüístico",
+   "country": "Spain",
+   "deadline": "2027-01-15",
+   "published": "2026-12-16",
+   "summary": "Correction and translation of informative, administrative, legal and academic texts, plus terminology work and language reports. Split into lots.",
+   "tag": "Framework"
+  },
+  {
+   "id": "791282-2026",
+   "title": "Irish Health Service (HSE): digital interpreting for patients",
+   "original": "Digital Interpretation Services",
+   "country": "Ireland",
+   "deadline": "2027-01-18",
+   "published": "2026-11-13",
+   "summary": "Digital interpreting between staff and patients with limited English across HSE hospitals and community sites. Initial 12-month term with an option to extend.",
+   "value": 200000,
+   "currency": "EUR",
+   "tag": "12 months + extension"
+  },
+  {
+   "id": "858318-2026",
+   "title": "Sámi University College, Norway: Sámi interpreting and translation",
+   "original": "Interpretation and translation services, Sámi allaskuvla / Sami University College",
+   "country": "Norway",
+   "deadline": "2027-01-18",
+   "published": "2026-12-10",
+   "summary": "Interpreting and translation for North Sámi, Lule Sámi and South Sámi.",
+   "value": 2400000,
+   "currency": "NOK"
+  },
+  {
+   "id": "868961-2026",
+   "title": "InfoFinland, Finland: translation from Finnish into 12 languages",
+   "original": "Valtakunnallisten monikielisten viranomaissisältöjen käännökset",
+   "country": "Finland",
+   "deadline": "2027-01-18",
+   "published": "2026-12-15",
+   "summary": "Translation of the InfoFinland web service for immigrants from Finnish into Swedish, English, Estonian, Ukrainian, Spanish, French, Russian, Turkish, Arabic, Farsi, Mandarin Chinese and Thai. Vietnamese, Somali and Tagalog are optional. One contract, not split into lots.",
+   "volume": "about 30,000 words a year per language",
+   "tag": "12 languages"
+  },
+  {
+   "id": "872407-2026",
+   "title": "Vantaa and Kerava wellbeing services county, Finland: urgent interpreting",
+   "original": "Pikatulkkauspalvelujen hankinta",
+   "country": "Finland",
+   "deadline": "2027-01-18",
+   "published": "2026-12-16",
+   "summary": "One supplier for on-demand interpreting, 2 years from 1 March 2027 plus two 1-year options.",
+   "value": 4000000,
+   "currency": "EUR"
+  },
+  {
+   "id": "874813-2026",
+   "title": "Vantaa and Kerava wellbeing services county, Finland: interpreting frameworks",
+   "original": "Läsnäolo-, etä-, ilmoitus- ja erityisryhmien tulkkauspalvelujen hankinta",
+   "country": "Finland",
+   "deadline": "2027-01-18",
+   "published": "2026-12-16",
+   "summary": "Lot 1: on-site, remote and short-message interpreting. Lot 2: interpreting for special groups. Up to three suppliers per lot. Republished on 16 December with a later deadline.",
+   "value": 5800000,
+   "currency": "EUR",
+   "tag": "2 lots"
+  },
+  {
+   "id": "882864-2026",
+   "title": "Canal Sur, Spain: Spanish Sign Language interpreting for TV programmes",
+   "original": "SERVICIO DE INTERPRETACIÓN DE LENGUA DE SIGNOS ESPAÑOLA (ILSE) PARA LOS PROGRAMAS DE CANAL SUR RADIO Y TELEVISIÓN, S.A.",
+   "country": "Spain",
+   "deadline": "2027-01-18",
+   "published": "2026-12-18",
+   "summary": "Spanish Sign Language interpreting for the programmes of Canal Sur Radio y Televisión, Andalusia's public broadcaster.",
+   "value": 1254240,
+   "currency": "EUR"
+  },
+  {
+   "id": "858536-2026",
+   "title": "Irish Health Service (HSE): translation and interpreting for primary care, South-East",
+   "original": "Request for Translation and Interpretation Service for HSE DSE Primary Care South-East",
+   "country": "Ireland",
+   "deadline": "2027-01-20",
+   "published": "2026-12-10",
+   "summary": "Translation and interpreting for HSE primary care services in the South-East of Ireland.",
+   "value": 4000000,
+   "currency": "EUR"
+  },
+  {
+   "id": "863463-2026",
+   "title": "Varberg municipality, Sweden: interpreting agency services",
+   "original": "Tolkförmedlingstjänster",
+   "country": "Sweden",
+   "deadline": "2027-01-27",
+   "published": "2026-12-11",
+   "summary": "Framework for remote, face-to-face and on-demand interpreting for the municipality's services.",
+   "value_note": "see notice",
+   "tag": "Framework"
+  },
+  {
+   "id": "882809-2026",
+   "title": "Azienda Sanitaria Zero, Italy: telephone interpreting",
+   "original": "Interpretariato telef. (023_2024)",
+   "country": "Italy",
+   "deadline": "2027-01-27",
+   "published": "2026-12-18",
+   "summary": "Telephone interpreting for an Italian regional health agency. The notice gives only a title, so the scope is in the tender documents.",
+   "value": 3984120,
+   "currency": "EUR"
+  },
+  {
+   "id": "830161-2026",
+   "title": "UWV: sign language interpreting service from July 2027",
+   "original": "Bemiddelingsdienst gebarentolkvoorziening",
+   "country": "Netherlands",
+   "deadline": "2027-01-29",
+   "published": "2026-11-30",
+   "summary": "The Dutch employee insurance agency needs a provider that matches sign language interpreters with users and organisations and supports the whole service from 1 July 2027.",
+   "value": 14500000,
+   "currency": "EUR"
+  },
+  {
+   "id": "831347-2026",
+   "title": "Irish Electoral Commission: Irish translation and editing framework",
+   "original": "Request for Tenders for the provision of Irish Translation and Editor Services",
+   "country": "Ireland",
+   "deadline": "2027-02-01",
+   "published": "2026-11-30",
+   "summary": "Multi-supplier framework agreement for Irish-language translation and editing.",
+   "value": 300000,
+   "currency": "EUR",
+   "tag": "Multi-supplier"
+  },
+  {
+   "id": "883349-2026",
+   "title": "SMA Campania, Italy: linguistic and cultural mediation for 24 months",
+   "original": "Servizio di Mediazione Linguistica Culturale 24 MESI",
+   "country": "Italy",
+   "deadline": "2027-02-05",
+   "published": "2026-12-18",
+   "summary": "Linguistic and cultural mediation service for 24 months. The notice gives only a title, so the scope is in the tender documents.",
+   "value": 340000,
+   "currency": "EUR",
+   "tag": "24 months"
+  },
+  {
+   "id": "817373-2026",
+   "title": "Dutch Ministry of Justice and Security: interpreting for displaced Ukrainians",
+   "original": "EA Tolkdienstverlening t.b.v. NOO",
+   "country": "Netherlands",
+   "deadline": "2027-02-08",
+   "published": "2026-11-24",
+   "summary": "Interpreting between Ukrainian or Russian and Dutch or English in basic healthcare for displaced Ukrainians, with conversation and sign language interpreters when needed. About 280,000 travel kilometres a year.",
+   "volume": "about 17,000 interpreter hours a year",
+   "tag": "Ukrainian and Russian"
+  },
+  {
+   "id": "868131-2026",
+   "title": "Eurojust: simultaneous, consecutive and whispered interpreting",
+   "original": "Provision of Interpretation services to Eurojust",
+   "country": "EU body",
+   "deadline": "2027-02-19",
+   "published": "2026-12-14",
+   "summary": "Professional interpreting for the EU Agency for Criminal Justice Cooperation: simultaneous, consecutive and whispered.",
+   "value": 15300000,
+   "currency": "EUR",
+   "place": "The Hague"
+  },
+  {
+   "id": "880896-2026",
+   "title": "European Public Prosecutor's Office (EPPO): interpreting",
+   "original": "Provision of Interpretation services",
+   "country": "EU body",
+   "deadline": "2027-02-25",
+   "published": "2026-12-18",
+   "summary": "Interpreting services for the EU's public prosecutor. Open procedure; the notice gives the place of performance as anywhere.",
+   "value": 400000,
+   "currency": "EUR",
+   "place": "Luxembourg"
+  }
+ ],
+ "about": {
+  "actors": 28,
+  "agencies": 2,
+  "agency_countries": "Finland and Ireland",
+  "first_joined": "2026-12-10",
+  "contact_html": "Message me on <a href=\"https://www.linkedin.com/in/realrakhat\">LinkedIn</a>.",
+  "photo": ""
+ },
+ "other_sources_note": "SAM.gov had 3 open US notices this week. Two are set aside for US small businesses and one is market research, so they are not in the count.",
+ "uk_run": {
+  "actor": "realrakhat/uk-tenders-scraper",
+  "input": {
+   "cpvCodes": [
+    "7953",
+    "7954"
+   ],
+   "daysBack": 35,
+   "onlyOpen": true,
+   "stage": "tender"
+  }
+ }
+}
