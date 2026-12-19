@@ -48,3 +48,5 @@ Each page carries one schema.org JSON-LD graph (WebSite, WebPage, Person, Produc
 On github.io this is a project site, so crawlers do not read `robots.txt` and `llms.txt` at `/scrapers-examples/`; they only look at the host root. With no root `robots.txt` nothing is blocked. Both files start to work as soon as the site gets its own domain.
 
 `docs/translation-tenders/og.png` is the link preview image (1200x630). Its source is `og.html`; it has no weekly numbers, so it only needs a new render when the brand line or the price changes.
+
+`docs/google18e9d1e7a3d2b907.html` proves ownership of the site in Google Search Console (property `https://realrakhat.github.io/scrapers-examples/`). Do not delete it: the verification lapses without it.
