@@ -214,7 +214,9 @@ def main():
 
     base = "translation-tenders/" + ("preview/" if preview else "")
     out_root = DOCS / base
-    face = ('<img class="face" src="{src}" alt="Rakhat Bugubayev" width="96" height="96">' if about.get("photo")
+    if about.get("photo") and not (DOCS / "translation-tenders" / about["photo"]).is_file():
+        sys.exit(f"build stopped: photo {about['photo']} is not in docs/translation-tenders/")
+    face = ('<img class="face" src="{src}" alt="Rakhat Bugubayev" width="96" height="96" loading="lazy" decoding="async">' if about.get("photo")
             else '<div class="face" aria-hidden="true">RB</div>')
 
     for lang, (html_lang, direction, folder, _) in LANGS.items():
@@ -253,7 +255,7 @@ def main():
             "TOTAL_EN": loc_total("en", millions), "REMOVED": removed, "MAIL_REST": n - len(mail),
             "MAIL_ITEMS": "\n".join(mail), "CARDS": "\n".join(cards), "ROWS": "\n".join(rows),
             "MAIL_CAPTION": f'        <p class="mail-caption">{text["mail_caption"]}</p>' if text["mail_caption"] else "",
-            "FACE": face.format(src=e(up + about["photo"])) if about.get("photo") else face,
+            "FACE": face.format(src=e(up + ("../" if preview else "") + about["photo"])) if about.get("photo") else face,
             "FIRST_JOINED": loc_date(lang, about["first_joined"], year=False), "AGENCIES": about["agencies"],
             "FAQ_HTML": "\n".join(f"    <details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq),
             "FAQ_JSONLD": json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
