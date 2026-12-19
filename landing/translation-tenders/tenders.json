@@ -1,5 +1,5 @@
 {
- "_readme": "Data for the Translation Tenders Weekly landing page. Edit this file, then run: python3 build.py",
+ "_readme": "Data for the Translation Tenders Weekly landing page. Edit this file, then run: python3 build.py (see README.md)",
  "checked": "2026-12-19",
  "week": {
   "from": "2026-12-14",
@@ -44,7 +44,6 @@
   "867444-2026",
   "872235-2026"
  ],
- "noise_examples": "trade missions, museum audio guides and council livestreams",
  "fx": {
   "date": "2026-12-10",
   "source": "ECB reference rates",
@@ -63,6 +62,20 @@
   "858997-2026"
  ],
  "tenders": [
+  {
+   "id": "111439-2026",
+   "source": "UK Find a Tender",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111439-2026",
+   "title": "Ceredigion County Council, Wales: Welsh and English translation and interpreting framework",
+   "original": "Ceredigion - Welsh <> English Translation Services Framework",
+   "country": "United Kingdom",
+   "deadline": "2026-12-21",
+   "published": "2026-11-25",
+   "summary": "The council is reopening its open framework so that new suppliers can join. Lot 1 is text translation, lot 2 is interpreting. Suppliers admitted now stay on the framework from January 2027 to December 2033.",
+   "value": 400000,
+   "currency": "GBP",
+   "tag": "2 lots"
+  },
   {
    "id": "813658-2026",
    "title": "City of Munich Health Department: interpreting service",
@@ -146,8 +159,8 @@
    "country": "Latvia",
    "deadline": "2027-01-05",
    "published": "2026-12-17",
-   "summary": "Interpreting and translation for the State Police, State Border Guard, Internal Security Bureau and other Interior Ministry bodies, bought by the Provision State Agency.",
-   "tag": "Deadline extended"
+   "summary": "Interpreting and translation for the State Police, State Border Guard, Internal Security Bureau and other Interior Ministry bodies, bought by the Provision State Agency. Republished on 17 December with a deadline of 5 January.",
+   "republished": true
   },
   {
    "id": "815993-2026",
@@ -251,9 +264,10 @@
    "country": "Finland",
    "deadline": "2027-01-14",
    "published": "2026-12-17",
-   "summary": "Video subtitling and translation (about EUR 40K over four years) and written translation and language editing (about EUR 200K over four years).",
+   "summary": "Video subtitling and translation (about EUR 40K over four years), written translation and language editing (about EUR 200K) and transcription of audio files (about EUR 40K).",
    "value": 280000,
-   "currency": "EUR"
+   "currency": "EUR",
+   "republished": true
   },
   {
    "id": "859998-2026",
@@ -281,7 +295,7 @@
    "country": "Ireland",
    "deadline": "2027-01-18",
    "published": "2026-11-13",
-   "summary": "Digital interpreting between staff and patients with limited English across HSE hospitals and community sites. Initial 12-month term with an option to extend.",
+   "summary": "Digital interpreting between staff and patients with limited English across HSE hospitals and community sites, for routine tasks such as registration and appointments. The main code is IT services, so the buyer may expect a software tool. Initial 12-month term with an option to extend.",
    "value": 200000,
    "currency": "EUR",
    "tag": "12 months + extension"
@@ -329,7 +343,8 @@
    "summary": "Lot 1: on-site, remote and short-message interpreting. Lot 2: interpreting for special groups. Up to three suppliers per lot. Republished on 16 December with a later deadline.",
    "value": 5800000,
    "currency": "EUR",
-   "tag": "2 lots"
+   "tag": "2 lots",
+   "republished": true
   },
   {
    "id": "882864-2026",
@@ -449,12 +464,9 @@
  "about": {
   "actors": 28,
   "agencies": 2,
-  "agency_countries": "Finland and Ireland",
   "first_joined": "2026-12-10",
-  "contact_html": "Message me on <a href=\"https://www.linkedin.com/in/realrakhat\">LinkedIn</a>.",
   "photo": ""
  },
- "other_sources_note": "SAM.gov had 3 open US notices this week. Two are set aside for US small businesses and one is market research, so they are not in the count.",
  "uk_run": {
   "actor": "realrakhat/uk-tenders-scraper",
   "input": {
@@ -465,6 +477,13 @@
    "daysBack": 35,
    "onlyOpen": true,
    "stage": "tender"
-  }
- }
+  },
+  "notices": 3
+ },
+ "us_notices": 3,
+ "since": "2026-11-04",
+ "uk_noise": [
+  "117604-2026"
+ ],
+ "since_uk": "2026-11-14"
 }

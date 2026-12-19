@@ -1,46 +1,47 @@
 #!/usr/bin/env python3
-"""Build docs/translation-tenders/index.html from tenders.json and template.html.
+"""Build the Translation Tenders Weekly landing page in six languages.
 
-Every number on the page (open tenders, total value, new this week, removed notices) is
-computed here from tenders.json, so the headline and the cards cannot disagree.
+Inputs, all in this folder:
+  tenders.json  the week's data (tenders, check date, removed notices, facts about the author)
+  i18n.json     page copy per language, with {placeholders} for the numbers
+  page.html     the layout
 
-Weekly update: replace "checked", "week", "tenders", "duplicates" and "noise" in tenders.json
-with the fresh run, then run:  python3 build.py
-The build stops if a tender in the file is already closed or a featured id is missing.
+Every number on the page is computed here from tenders.json, so the headline, the tiles,
+the cards and the six language versions cannot disagree. The build stops if the data does
+not add up (closed tender, missing featured id, counts that do not match the run).
+
+  python3 build.py             -> docs/translation-tenders/ (live page)
+  python3 build.py --preview   -> docs/translation-tenders/preview/ (not indexed, for review)
 """
 import html
 import json
 import pathlib
+import re
 import sys
 from datetime import date
 
 HERE = pathlib.Path(__file__).resolve().parent
-OUT = HERE.parent.parent / "docs" / "translation-tenders" / "index.html"
-MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August",
-               "September", "October", "November", "December"]
-WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+DOCS = HERE.parent.parent / "docs"
+SITE = "https://realrakhat.github.io/scrapers-examples/"
 SOON_DAYS = 10
+EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
-FAQ = [
-    ("Where do the tenders come from?",
-     "From official procurement portals: TED (all EU and EEA countries, contracts above the EU thresholds), "
-     "UK Find a Tender and Contracts Finder, and SAM.gov in the United States."),
-    ("Do you cover national portals?",
-     "Not yet. Smaller contracts that a buyer publishes only on a national portal, below the EU thresholds, "
-     "are not in the list."),
-    ("How is this different from free TED alerts?",
-     "A TED alert sends every notice filed under a code, in the buyer's language. This week that was {raw} notices, "
-     "and {removed} of them were {noise_examples} or older copies. I remove those and write up the rest "
-     "in English with value, deadline and lots."),
-    ("Which services are covered?",
-     "Written translation and interpreting, including telephone, video and sign language interpreting. "
-     "Subtitling, transcription and proofreading are included when the buyer files them under the same codes."),
-    ("When am I charged?",
-     "You enter payment details when you subscribe. The first $29 is charged after the 7 free days, then once a month."),
-    ("How do I stop?",
-     "Cancel in your PayPal or Gumroad account. There is no minimum term. I use your email only to send the list."),
-]
+MONTHS = {
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+    "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    "ru": ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
+    "ar": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+}
+# code: (html lang, text direction, folder, name in the switcher)
+LANGS = {
+    "en": ("en", "ltr", "", "English"),
+    "fr": ("fr", "ltr", "fr/", "Français"),
+    "es": ("es", "ltr", "es/", "Español"),
+    "ru": ("ru", "ltr", "ru/", "Русский"),
+    "zh": ("zh-Hans", "ltr", "zh/", "中文"),
+    "ar": ("ar", "rtl", "ar/", "العربية"),
+}
 
 
 def e(s):
@@ -51,21 +52,55 @@ def d(iso):
     return date.fromisoformat(iso)
 
 
-def short(iso, year=True):
+def loc_date(lang, iso, year=True):
     x = d(iso)
-    return f"{x.day} {MONTHS[x.month - 1]}" + (f" {x.year}" if year else "")
+    if lang == "zh":
+        return (f"{x.year}年" if year else "") + f"{x.month}月{x.day}日"
+    m = MONTHS[lang][x.month - 1]
+    day = "1er" if lang == "fr" and x.day == 1 else x.day
+    core = f"{day} de {m}" if lang == "es" else f"{day} {m}"
+    if not year:
+        return core
+    return f"{core} de {x.year}" if lang == "es" else f"{core} {x.year}"
 
 
-def long(iso):
+def loc_total(lang, millions):
+    zh = f"{millions / 100:g}亿欧元" if millions >= 100 else f"{millions * 100}万欧元"
+    ar = f"{millions} {'ملايين' if 3 <= millions % 100 <= 10 else 'مليون'} يورو"
+    return {
+        "en": f"EUR {millions}M", "fr": f"{millions} M€", "es": f"{millions} M€",
+        "ru": f"{millions} млн евро", "zh": zh, "ar": ar,
+    }[lang]
+
+
+def ru_from(iso):
+    """'с 4 ноября', but 'со 2 ноября'"""
+    return ("со " if d(iso).day == 2 else "с ") + loc_date("ru", iso, year=False)
+
+
+def ru_plural(n, one, few, many):
+    n10, n100 = n % 10, n % 100
+    if n10 == 1 and n100 != 11:
+        return one
+    if 2 <= n10 <= 4 and not 12 <= n100 <= 14:
+        return few
+    return many
+
+
+def ar_counted(n, plural_3_10, singular_11_up):
+    """Arabic: 3 to 10 take the plural, 11 and above the singular."""
+    return f"{n} {plural_3_10 if 3 <= n % 100 <= 10 else singular_11_up}"
+
+
+def en_short(iso, year=True):
     x = d(iso)
-    return f"{x.day} {MONTHS_LONG[x.month - 1]} {x.year}"
+    return f"{x.day} {EN_MONTHS[x.month - 1]}" + (f" {x.year}" if year else "")
 
 
 def compact(n):
     """1450000 -> 1.45M, 574789 -> 575K, 4000000 -> 4M"""
     if n >= 1_000_000:
-        s = f"{n / 1_000_000:.2f}".rstrip("0").rstrip(".")
-        return s + "M"
+        return f"{n / 1_000_000:.2f}".rstrip("0").rstrip(".") + "M"
     if n >= 1_000:
         return f"{round(n / 1_000)}K"
     return str(round(n))
@@ -83,50 +118,76 @@ def url(t):
     return t.get("url") or f"https://ted.europa.eu/en/notice/-/detail/{t['id']}"
 
 
+def french_spaces(s):
+    """No-break spaces before : ; ? ! and typographic apostrophes, outside HTML tags."""
+    parts = re.split(r"(<[^>]+>)", s)
+    for i in range(0, len(parts), 2):
+        t = parts[i].replace("'", "\u2019")
+        for mark in (":", ";", "?", "!"):
+            t = t.replace(f" {mark}", f"\u00a0{mark}")
+        parts[i] = t.replace("29 $", "29\u00a0$").replace(" M€", "\u00a0M€")
+    return "".join(parts)
+
+
 def main():
+    preview = "--preview" in sys.argv
     data = json.loads((HERE / "tenders.json").read_text(encoding="utf-8"))
-    tpl = (HERE / "template.html").read_text(encoding="utf-8")
+    i18n = json.loads((HERE / "i18n.json").read_text(encoding="utf-8"))
+    tpl = (HERE / "page.html").read_text(encoding="utf-8")
     checked = data["checked"]
     tenders = sorted(data["tenders"], key=lambda t: (t["deadline"], t["id"]))
     by_id = {t["id"]: t for t in tenders}
+    fx = data["fx"]["per_eur"]
+
+    n = len(tenders)
+    noise, dupes = len(data["noise"]), len(data["duplicates"])
+    uk_noise = len(data.get("uk_noise", []))
+    removed = noise + dupes + uk_noise
+    raw = data["source_run"]["notices"]
+    from_ted = sum(1 for t in tenders if "source" not in t)
+    from_uk = n - from_ted
 
     problems = []
-    if len(by_id) != len(tenders):
+    if len(by_id) != n:
         problems.append("duplicate tender ids")
     problems += [f"{t['id']} closed on {t['deadline']}, before the check date" for t in tenders if t["deadline"] < checked]
     problems += [f"featured id {i} is not in tenders" for i in data["featured"] if i not in by_id]
-    fx = data["fx"]["per_eur"]
     problems += [f"{t['id']}: no exchange rate for {t['currency']}" for t in tenders
                  if "value" in t and t["currency"] != "EUR" and t["currency"] not in fx]
+    if raw != from_ted + noise + dupes:
+        problems.append(f"TED run had {raw} notices, but tenders ({from_ted}) + noise ({noise}) + duplicates ({dupes}) = {from_ted + noise + dupes}")
+    if data["uk_run"]["notices"] != from_uk + uk_noise:
+        problems.append(f"UK run had {data['uk_run']['notices']} notices, but UK tenders ({from_uk}) + uk_noise ({uk_noise}) do not add up")
+    if not 3 <= len(data["featured"]) <= 5:
+        problems.append("featured must list 3 to 5 tenders")
+    keys = set(i18n["en"])
+    problems += [f"i18n.json: {lang} differs from en in keys {sorted(keys ^ set(i18n[lang]))}" for lang in LANGS if set(i18n[lang]) != keys]
     if problems:
-        sys.exit("tenders.json needs fixing:\n- " + "\n- ".join(problems))
+        sys.exit("needs fixing:\n- " + "\n- ".join(problems))
 
-    n = len(tenders)
     valued = [t for t in tenders if "value" in t]
     total_eur = sum(t["value"] / (1 if t["currency"] == "EUR" else fx[t["currency"]]) for t in valued)
-    total = f"EUR {int(total_eur // 1_000_000)}M"
-    new = [t for t in tenders if data["week"]["from"] <= t["published"] <= data["week"]["to"]]
+    millions = int(total_eur // 1_000_000)
+    new = [t for t in tenders if data["week"]["from"] <= t["published"] <= data["week"]["to"] and not t.get("republished")]
     countries = sorted({t["country"] for t in tenders if t["country"] != "EU body"})
     eu_bodies = sum(1 for t in tenders if t["country"] == "EU body")
-    removed = len(data["noise"]) + len(data["duplicates"])
-    raw = data["source_run"]["notices"]
-    from_ted = sum(1 for t in tenders if "source" not in t)
-    if raw != from_ted + removed:
-        sys.exit(f"TED run had {raw} notices, but tenders ({from_ted}) + noise + duplicates ({removed}) = {from_ted + removed}")
+    about = data["about"]
 
+    # the sample of the email: always in English
     def chips(t):
         place = t["country"] + (f", {t['place']}" if t.get("place") else "")
         out = [f'<span class="chip">{e(place)}</span>']
-        left = (d(t["deadline"]) - d(checked)).days
-        if left <= SOON_DAYS:
-            out.append(f'<span class="chip soon">Closes {short(t["deadline"], year=False)}</span>')
+        if (d(t["deadline"]) - d(checked)).days <= SOON_DAYS:
+            out.append(f'<span class="chip soon">Closes {en_short(t["deadline"], year=False)}</span>')
         if t in new:
             out.append('<span class="chip new">New this week</span>')
+        elif t.get("republished"):
+            out.append(f'<span class="chip">Republished {en_short(t["published"], year=False)}</span>')
         if t.get("tag"):
             out.append(f'<span class="chip">{e(t["tag"])}</span>')
         return "".join(out)
 
-    cards = []
+    cards, rows, mail = [], [], []
     for i in data["featured"]:
         t = by_id[i]
         k, v = value_text(t)
@@ -137,74 +198,84 @@ def main():
             f'        <div class="orig">{e(t["original"])}</div>\n'
             f'        <p>{e(t["summary"])}</p>\n'
             f'        <div class="facts"><span><span class="k">{k}</span><b>{e(v)}</b></span>'
-            f'<span><span class="k">Deadline</span><b>{short(t["deadline"])}</b></span>'
+            f'<span><span class="k">Deadline</span><b>{en_short(t["deadline"])}</b></span>'
             f'<a href="{e(url(t))}" rel="nofollow noopener">Official notice {e(t["id"])}</a></div>\n'
             f'      </article>')
-
-    rows = []
     for t in tenders:
-        k, v = value_text(t)
-        v = v if k == "Value" else v.replace("about ", "")
+        _, v = value_text(t)
         rows.append(
             f'        <li data-deadline="{t["deadline"]}"><span class="t"><a href="{e(url(t))}" rel="nofollow noopener">{e(t["title"])}</a></span>'
-            f'<span class="v">{e(v)}</span><span class="d">{short(t["deadline"])}</span></li>')
-
-    mail = []
+            f'<span class="v">{e(v)}</span><span class="d">{en_short(t["deadline"])}</span></li>')
     for i in data["featured"][:3]:
         t = by_id[i]
-        k, v = value_text(t)
-        mail.append(f'          <div class="mail-item"><b>{e(t["title"])}</b>'
-                    f'<span>{e(v)} · deadline {short(t["deadline"])}</span></div>')
+        _, v = value_text(t)
+        mail.append(f'            <div class="mail-item"><b>{e(t["title"])}</b>'
+                    f'<span>{e(v)} · deadline {en_short(t["deadline"])}</span></div>')
 
-    stated = (f"The total counts the {len(valued)} notices that state a value"
-              + ("" if all(t["currency"] == "EUR" for t in valued)
-                 else f"; other currencies are converted at the {data['fx']['source']} of {short(data['fx']['date'])}")
-              + ".")
-    filter_note = (f"Removed this week: {len(data['noise'])} notices filed under a translation code that buy something else, "
-                   f"such as {data['noise_examples']}, and {len(data['duplicates'])} older copies of republished notices. "
-                   + stated)
-    others = {}
-    for t in tenders:
-        if "source" in t:
-            others[t["source"]] = others.get(t["source"], 0) + 1
-    sources_note = (f"{from_ted} of the {n} tenders are from TED"
-                    + "".join(f", {c} from {s_}" for s_, c in sorted(others.items())) + "."
-                    + (" " + data["other_sources_note"] if data.get("other_sources_note") else ""))
+    base = "translation-tenders/" + ("preview/" if preview else "")
+    out_root = DOCS / base
+    face = ('<img class="face" src="{src}" alt="Rakhat Bugubayev" width="96" height="96">' if about.get("photo")
+            else '<div class="face" aria-hidden="true">RB</div>')
 
-    faq = [(q, a.format(raw=raw, removed=removed, noise_examples=data["noise_examples"])) for q, a in FAQ]
-    faq_html = "\n".join(f"    <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
-    faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
-        ensure_ascii=False, indent=1)
+    for lang, (html_lang, direction, folder, _) in LANGS.items():
+        s = i18n[lang]
+        ctx = {
+            "n": n, "total": loc_total(lang, millions), "checked": loc_date(lang, checked),
+            "checked_short": loc_date(lang, checked, year=False), "valued": len(valued), "removed": removed,
+            "noise": noise, "noise_all": noise + uk_noise, "dupes": dupes, "raw": raw, "new": len(new), "countries": len(countries),
+            "eu_bodies": eu_bodies, "from_ted": from_ted, "from_uk": from_uk, "us": data["us_notices"],
+            "fx_date": loc_date(lang, data["fx"]["date"]), "since": loc_date(lang, data["since"], year=False),
+            "since_uk": loc_date(lang, data["since_uk"], year=False),
+            "since_from": ru_from(data["since"]), "since_uk_from": ru_from(data["since_uk"]),
+            "actors": about["actors"], "featured_n": len(data["featured"]),
+            "open_tenders": ru_plural(n, "открытый тендер", "открытых тендера", "открытых тендеров"),
+            "tenders_word": ru_plural(n, "тендер", "тендера", "тендеров"),
+            "actors_word": ru_plural(about["actors"], "парсер", "парсера", "парсеров"),
+            "n_tenders": ar_counted(n, "مناقصات", "مناقصة"),
+            "actors_tools": ar_counted(about["actors"], "أدوات", "أداة"),
+        }
+        text = {k: v.format(**ctx) for k, v in s.items() if isinstance(v, str)}
+        faq = [(q.format(**ctx), a.format(**ctx)) for q, a in s["faq"]]
+        if lang == "fr":
+            text = {k: french_spaces(v) for k, v in text.items()}
+            faq = [(french_spaces(q), french_spaces(a)) for q, a in faq]
 
-    about = data["about"]
-    face = (f'<img class="face" src="{e(about["photo"])}" alt="Rakhat Bugubayev" width="96" height="96">'
-            if about.get("photo") else '<div class="face" aria-hidden="true">RB</div>')
-    w0, w1 = d(data["week"]["from"]), d(data["week"]["to"])
-    week = (f"{w0.day} to {w1.day} {MONTHS_LONG[w1.month - 1]}" if w0.month == w1.month
-            else f"{short(data['week']['from'], False)} to {short(data['week']['to'], False)}")
-    fn = len(data["featured"])
-    where = f"{len(countries)}" + (f" countries and {eu_bodies} EU bodies" if eu_bodies else " countries")
+        up = "../" if folder else ""
+        switcher = "\n".join(
+            f'        <a href="{up}{f or "./"}" hreflang="{hl}" lang="{hl}"' + (' aria-current="page"' if code == lang else "") + f'>{name}</a>'
+            for code, (hl, _, f, name) in LANGS.items())
+        hreflangs = "\n".join(f'<link rel="alternate" hreflang="{hl}" href="{SITE}{base}{f}">' for hl, _, f, _ in LANGS.values())
+        hreflangs += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{base}">'
+        structural = {
+            "LANG": html_lang, "DIR": direction, "CANONICAL": SITE + base + folder, "HREFLANGS": hreflangs,
+            "ROBOTS": '<meta name="robots" content="noindex">\n' if preview else "",
+            "SWITCHER": switcher, "N": n, "TOTAL": french_spaces(loc_total(lang, millions)),
+            "TOTAL_EN": loc_total("en", millions), "REMOVED": removed, "MAIL_REST": n - len(mail),
+            "MAIL_ITEMS": "\n".join(mail), "CARDS": "\n".join(cards), "ROWS": "\n".join(rows),
+            "MAIL_CAPTION": f'        <p class="mail-caption">{text["mail_caption"]}</p>' if text["mail_caption"] else "",
+            "FACE": face.format(src=e(up + about["photo"])) if about.get("photo") else face,
+            "FIRST_JOINED": loc_date(lang, about["first_joined"], year=False), "AGENCIES": about["agencies"],
+            "FAQ_HTML": "\n".join(f"    <details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq),
+            "FAQ_JSONLD": json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+                ensure_ascii=False, indent=1),
+            "JS_STRINGS": json.dumps({k: text[k] for k in ("thanks_1", "thanks_2", "thanks_btn")}, ensure_ascii=False),
+        }
+        page = tpl
+        for key, val in structural.items():
+            page = page.replace("{{" + key + "}}", str(val))
+        for key, val in text.items():
+            # meta tags sit inside double-quoted attributes
+            page = page.replace('"{{' + key + '}}"', '"' + val.replace('"', "&quot;") + '"').replace("{{" + key + "}}", val)
+        if "{{" in page:
+            sys.exit(f"{lang}: unfilled token " + page[page.index("{{"):][:40])
+        out = out_root / folder / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page, encoding="utf-8")
 
-    page = tpl
-    for key, val in {
-        "N": n, "TOTAL": total, "CHECKED_LONG": long(checked), "CHECKED_SHORT": short(checked, year=False),
-        "WHERE": where,
-        "NEW": len(new), "WEEK": week, "REMOVED": removed,
-        "FEATURED_N_WORD": WORDS[fn].capitalize() if fn < len(WORDS) else fn,
-        "CARDS": "\n".join(cards), "ROWS": "\n".join(rows), "MAIL_ITEMS": "\n".join(mail), "MAIL_REST": n - len(mail),
-        "FILTER_NOTE": e(filter_note), "SOURCES_NOTE": e(sources_note), "FAQ_HTML": faq_html, "FAQ_JSONLD": faq_ld, "FACE": face,
-        "ACTORS": about["actors"], "AGENCIES": about["agencies"], "AGENCY_COUNTRIES": e(about["agency_countries"]),
-        "FIRST_JOINED": short(about["first_joined"], year=False), "ISSUES_SOURCES": 4, "CONTACT": about["contact_html"],
-    }.items():
-        page = page.replace("{{" + key + "}}", str(val))
-    if "{{" in page:
-        sys.exit("unfilled token in template: " + page[page.index("{{"):][:40])
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(page, encoding="utf-8")
-    print(f"{OUT.relative_to(HERE.parent.parent)}: {n} open tenders, {total} ({len(valued)} with a value, "
-          f"EUR {total_eur:,.0f}), {len(new)} new this week, {removed} removed, {len(countries)} countries, "
-          f"{eu_bodies} EU bodies, checked {checked}")
+    print(f"{out_root.relative_to(DOCS.parent)}: {len(LANGS)} languages, {n} open tenders ({from_ted} TED, {from_uk} UK), "
+          f"EUR {millions}M ({len(valued)} with a value, EUR {total_eur:,.0f}), {len(new)} new this week, "
+          f"{removed} removed ({noise} noise, {dupes} copies) of {raw}, {len(countries)} countries, {eu_bodies} EU bodies, checked {checked}")
 
 
 if __name__ == "__main__":
