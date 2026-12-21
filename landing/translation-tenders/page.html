@@ -107,17 +107,6 @@
   .facts a { margin-left:auto; font-size:14.5px; }
   .is-closed h3, .is-closed p, .is-closed .facts b, .is-closed a { color:var(--muted); }
 
-  details.all { margin-top:18px; border:1px solid var(--line); border-radius:var(--radius); background:var(--soft); }
-  details.all > summary { cursor:pointer; list-style:none; padding:16px 22px; font-weight:650; font-size:17px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  details.all > summary::-webkit-details-marker { display:none; }
-  details.all > summary::after { content:"+"; font-size:24px; line-height:1; color:var(--green); font-weight:400; }
-  details.all[open] > summary::after { content:"\2212"; }
-  .rows { margin:0; padding:0 22px 8px; list-style:none; }
-  .rows li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,190px) 96px; gap:4px 18px; padding:13px 0; border-top:1px solid var(--line); font-size:15px; align-items:baseline; }
-  .rows a { color:var(--ink); text-decoration:none; font-weight:600; }
-  .rows a:hover { text-decoration:underline; }
-  .rows .v, .rows .d { color:#3a4757; }
-  .rows .d { text-align:right; white-space:nowrap; }
   .data-note { margin:16px 0 0; font-size:14.5px; color:var(--muted); max-width:820px; }
 
   /* why not alerts */
@@ -198,8 +187,6 @@
     .price-band { margin-top:56px; padding:56px 0; }
     .maker { grid-template-columns:1fr; gap:16px; }
     .face { width:76px; height:76px; font-size:28px; }
-    .rows li { grid-template-columns:minmax(0,1fr) auto; }
-    .rows .t { grid-column:1 / -1; }
     .facts a { margin-left:0; width:100%; }
     .cta { display:block; text-align:center; }
     .final .cta { display:inline-block; }
@@ -261,12 +248,6 @@
     <div class="cards en" lang="en" dir="ltr">
 {{CARDS}}
     </div>
-    <details class="all">
-      <summary>{{all_summary}}</summary>
-      <ul class="rows en" lang="en" dir="ltr">
-{{ROWS}}
-      </ul>
-    </details>
     <p class="data-note">{{data_note}}</p>
   </section>
 
@@ -367,8 +348,6 @@
     el.classList.add('is-closed');
     var chips = el.querySelector('.chips');
     if (chips) chips.innerHTML = '<span class="chip closed">Closed</span>';
-    var d = el.querySelector('.d');
-    if (d) d.textContent = 'Closed';
   });
 
   var T = {{JS_STRINGS}};

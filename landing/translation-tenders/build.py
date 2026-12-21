@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """Build the Translation Tenders Weekly landing page in six languages.
 
-Inputs, all in this folder:
-  tenders.json  the week's data (tenders, check date, removed notices, facts about the author)
-  i18n.json     page copy per language, with {placeholders} for the numbers
-  page.html     the layout
+Inputs:
+  the week's full data  every open tender, the removed notices, the run totals. Subscribers pay
+                        for this list, so the file is kept outside this public repository.
+  tenders.json          what the page shows: the featured tenders and the week's numbers.
+                        Written by this script from the full data; do not edit it by hand.
+  i18n.json             page copy per language, with {placeholders} for the numbers
+  page.html             the layout
 
-Every number on the page is computed here from tenders.json, so the headline, the tiles,
+Every number on the page is computed here from the full data, so the headline, the tiles,
 the cards and the six language versions cannot disagree. The build stops if the data does
 not add up (closed tender, missing featured id, counts that do not match the run).
 
-  python3 build.py             -> docs/translation-tenders/ (live page)
-  python3 build.py --preview   -> docs/translation-tenders/preview/ (not indexed, for review)
+  python3 build.py --data FILE  -> new week: check FILE, rewrite tenders.json, build the live page
+  python3 build.py              -> rebuild the live page from tenders.json (copy or layout changes)
+  python3 build.py --preview    -> docs/translation-tenders/preview/ (not indexed, for review)
 """
 import html
 import json
@@ -138,6 +142,51 @@ def plain(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s))
 
 
+def summarise(data):
+    """Check the week's full data and reduce it to what the page shows."""
+    checked = data["checked"]
+    tenders = sorted(data["tenders"], key=lambda t: (t["deadline"], t["id"]))
+    by_id = {t["id"]: t for t in tenders}
+    fx = data["fx"]["per_eur"]
+    n = len(tenders)
+    noise, dupes = len(data["noise"]), len(data["duplicates"])
+    uk_noise = len(data.get("uk_noise", []))
+    raw = data["source_run"]["notices"]
+    from_ted = sum(1 for t in tenders if "source" not in t)
+    from_uk = n - from_ted
+
+    problems = []
+    if len(by_id) != n:
+        problems.append("duplicate tender ids")
+    problems += [f"{t['id']} closed on {t['deadline']}, before the check date" for t in tenders if t["deadline"] < checked]
+    problems += [f"featured id {i} is not in tenders" for i in data["featured"] if i not in by_id]
+    problems += [f"{t['id']}: no exchange rate for {t['currency']}" for t in tenders
+                 if "value" in t and t["currency"] != "EUR" and t["currency"] not in fx]
+    if raw != from_ted + noise + dupes:
+        problems.append(f"TED run had {raw} notices, but tenders ({from_ted}) + noise ({noise}) + duplicates ({dupes}) = {from_ted + noise + dupes}")
+    if data["uk_run"]["notices"] != from_uk + uk_noise:
+        problems.append(f"UK run had {data['uk_run']['notices']} notices, but UK tenders ({from_uk}) + uk_noise ({uk_noise}) do not add up")
+    if problems:
+        sys.exit("needs fixing:\n- " + "\n- ".join(problems))
+
+    valued = [t for t in tenders if "value" in t]
+    total_eur = sum(t["value"] / (1 if t["currency"] == "EUR" else fx[t["currency"]]) for t in valued)
+    new = [t for t in tenders if data["week"]["from"] <= t["published"] <= data["week"]["to"] and not t.get("republished")]
+    return {
+        "_readme": "Written by build.py --data from the week's full data, which is kept outside this repository. "
+                   "Holds only what the landing page shows. Do not edit by hand and do not add the full list here.",
+        "checked": checked, "week": data["week"], "since": data["since"], "since_uk": data["since_uk"],
+        "fx_date": data["fx"]["date"], "us_notices": data["us_notices"], "about": data["about"],
+        "numbers": {
+            "n": n, "from_ted": from_ted, "from_uk": from_uk, "valued": len(valued), "total_eur": int(total_eur),
+            "new": len(new), "noise": noise, "uk_noise": uk_noise, "dupes": dupes, "raw": raw,
+            "countries": len({t["country"] for t in tenders if t["country"] != "EU body"}),
+            "eu_bodies": sum(1 for t in tenders if t["country"] == "EU body"),
+        },
+        "featured": [dict(by_id[i], **({"new_this_week": True} if by_id[i] in new else {})) for i in data["featured"]],
+    }
+
+
 def json_ld(lang, url, text, faq, checked, about):
     """schema.org graph: the page, the service and its price, the person who makes it, and the FAQ."""
     person = {"@type": "Person", "@id": LIVE + "#person", "name": "Rakhat Bugubayev", "jobTitle": "Independent developer",
@@ -215,46 +264,38 @@ Facts as checked on {c["checked"]}:
 
 def main():
     preview = "--preview" in sys.argv
-    data = json.loads((HERE / "tenders.json").read_text(encoding="utf-8"))
+    public = HERE / "tenders.json"
+    if "--data" in sys.argv:
+        at = sys.argv.index("--data") + 1
+        if at == len(sys.argv):
+            sys.exit("--data needs the path of the week's full data file")
+        full = pathlib.Path(sys.argv[at]).resolve()
+        if DOCS.parent in full.parents:
+            sys.exit(f"build stopped: {full} is inside the public repository. Keep the full list outside it.")
+        data = summarise(json.loads(full.read_text(encoding="utf-8")))
+        public.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    data = json.loads(public.read_text(encoding="utf-8"))
+    if "tenders" in data:
+        sys.exit("build stopped: tenders.json holds the full list, and this repository is public. "
+                 "Move the file out of the repository and run: python3 build.py --data <file>")
     i18n = json.loads((HERE / "i18n.json").read_text(encoding="utf-8"))
     tpl = (HERE / "page.html").read_text(encoding="utf-8")
     checked = data["checked"]
-    tenders = sorted(data["tenders"], key=lambda t: (t["deadline"], t["id"]))
-    by_id = {t["id"]: t for t in tenders}
-    fx = data["fx"]["per_eur"]
-
-    n = len(tenders)
-    noise, dupes = len(data["noise"]), len(data["duplicates"])
-    uk_noise = len(data.get("uk_noise", []))
+    featured = data["featured"]
+    num = data["numbers"]
+    n, from_ted, from_uk = num["n"], num["from_ted"], num["from_uk"]
+    noise, dupes, uk_noise, raw = num["noise"], num["dupes"], num["uk_noise"], num["raw"]
     removed = noise + dupes + uk_noise
-    raw = data["source_run"]["notices"]
-    from_ted = sum(1 for t in tenders if "source" not in t)
-    from_uk = n - from_ted
 
-    problems = []
-    if len(by_id) != n:
-        problems.append("duplicate tender ids")
-    problems += [f"{t['id']} closed on {t['deadline']}, before the check date" for t in tenders if t["deadline"] < checked]
-    problems += [f"featured id {i} is not in tenders" for i in data["featured"] if i not in by_id]
-    problems += [f"{t['id']}: no exchange rate for {t['currency']}" for t in tenders
-                 if "value" in t and t["currency"] != "EUR" and t["currency"] not in fx]
-    if raw != from_ted + noise + dupes:
-        problems.append(f"TED run had {raw} notices, but tenders ({from_ted}) + noise ({noise}) + duplicates ({dupes}) = {from_ted + noise + dupes}")
-    if data["uk_run"]["notices"] != from_uk + uk_noise:
-        problems.append(f"UK run had {data['uk_run']['notices']} notices, but UK tenders ({from_uk}) + uk_noise ({uk_noise}) do not add up")
-    if not 3 <= len(data["featured"]) <= 5:
+    problems = [f"{t['id']} closed on {t['deadline']}, before the check date" for t in featured if t["deadline"] < checked]
+    if not 3 <= len(featured) <= 5:
         problems.append("featured must list 3 to 5 tenders")
     keys = set(i18n["en"])
     problems += [f"i18n.json: {lang} differs from en in keys {sorted(keys ^ set(i18n[lang]))}" for lang in LANGS if set(i18n[lang]) != keys]
     if problems:
         sys.exit("needs fixing:\n- " + "\n- ".join(problems))
 
-    valued = [t for t in tenders if "value" in t]
-    total_eur = sum(t["value"] / (1 if t["currency"] == "EUR" else fx[t["currency"]]) for t in valued)
-    millions = int(total_eur // 1_000_000)
-    new = [t for t in tenders if data["week"]["from"] <= t["published"] <= data["week"]["to"] and not t.get("republished")]
-    countries = sorted({t["country"] for t in tenders if t["country"] != "EU body"})
-    eu_bodies = sum(1 for t in tenders if t["country"] == "EU body")
+    millions = int(num["total_eur"] // 1_000_000)
     about = data["about"]
 
     # the sample of the email: always in English
@@ -263,7 +304,7 @@ def main():
         out = [f'<span class="chip">{e(place)}</span>']
         if (d(t["deadline"]) - d(checked)).days <= SOON_DAYS:
             out.append(f'<span class="chip soon">Closes {en_short(t["deadline"], year=False)}</span>')
-        if t in new:
+        if t.get("new_this_week"):
             out.append('<span class="chip new">New this week</span>')
         elif t.get("republished"):
             out.append(f'<span class="chip">Republished {en_short(t["published"], year=False)}</span>')
@@ -271,9 +312,8 @@ def main():
             out.append(f'<span class="chip">{e(t["tag"])}</span>')
         return "".join(out)
 
-    cards, rows, mail = [], [], []
-    for i in data["featured"]:
-        t = by_id[i]
+    cards, mail = [], []
+    for t in featured:
         k, v = value_text(t)
         cards.append(
             f'      <article class="card" data-deadline="{t["deadline"]}">\n'
@@ -285,13 +325,7 @@ def main():
             f'<span><span class="k">Deadline</span><b>{en_short(t["deadline"])}</b></span>'
             f'<a href="{e(url(t))}" rel="nofollow noopener">Official notice {e(t["id"])}</a></div>\n'
             f'      </article>')
-    for t in tenders:
-        _, v = value_text(t)
-        rows.append(
-            f'        <li data-deadline="{t["deadline"]}"><span class="t"><a href="{e(url(t))}" rel="nofollow noopener">{e(t["title"])}</a></span>'
-            f'<span class="v">{e(v)}</span><span class="d">{en_short(t["deadline"])}</span></li>')
-    for i in data["featured"][:3]:
-        t = by_id[i]
+    for t in featured[:3]:
         _, v = value_text(t)
         mail.append(f'            <div class="mail-item"><b>{e(t["title"])}</b>'
                     f'<span>{e(v)} · deadline {en_short(t["deadline"])}</span></div>')
@@ -307,13 +341,13 @@ def main():
         s = i18n[lang]
         ctx = {
             "n": n, "total": loc_total(lang, millions), "checked": loc_date(lang, checked),
-            "checked_short": loc_date(lang, checked, year=False), "valued": len(valued), "removed": removed,
-            "noise": noise, "noise_all": noise + uk_noise, "dupes": dupes, "raw": raw, "new": len(new), "countries": len(countries),
-            "eu_bodies": eu_bodies, "from_ted": from_ted, "from_uk": from_uk, "us": data["us_notices"],
-            "fx_date": loc_date(lang, data["fx"]["date"]), "since": loc_date(lang, data["since"], year=False),
+            "checked_short": loc_date(lang, checked, year=False), "valued": num["valued"], "removed": removed,
+            "noise": noise, "noise_all": noise + uk_noise, "dupes": dupes, "raw": raw, "new": num["new"], "countries": num["countries"],
+            "eu_bodies": num["eu_bodies"], "from_ted": from_ted, "from_uk": from_uk, "us": data["us_notices"],
+            "fx_date": loc_date(lang, data["fx_date"]), "since": loc_date(lang, data["since"], year=False),
             "since_uk": loc_date(lang, data["since_uk"], year=False),
             "since_from": ru_from(data["since"]), "since_uk_from": ru_from(data["since_uk"]),
-            "actors": about["actors"], "featured_n": len(data["featured"]),
+            "actors": about["actors"], "featured_n": len(featured),
             "open_tenders": ru_plural(n, "открытый тендер", "открытых тендера", "открытых тендеров"),
             "tenders_word": ru_plural(n, "тендер", "тендера", "тендеров"),
             "actors_word": ru_plural(about["actors"], "парсер", "парсера", "парсеров"),
@@ -342,7 +376,7 @@ def main():
             "OG_IMAGE": LIVE + "og.png",
             "SWITCHER": switcher, "N": n, "TOTAL": french_spaces(loc_total(lang, millions)),
             "TOTAL_EN": loc_total("en", millions), "REMOVED": removed, "MAIL_REST": n - len(mail),
-            "MAIL_ITEMS": "\n".join(mail), "CARDS": "\n".join(cards), "ROWS": "\n".join(rows),
+            "MAIL_ITEMS": "\n".join(mail), "CARDS": "\n".join(cards),
             "MAIL_CAPTION": f'        <p class="mail-caption">{text["mail_caption"]}</p>' if text["mail_caption"] else "",
             "FACE": face.format(src=e(up + ("../" if preview else "") + about["photo"])) if about.get("photo") else face,
             "FIRST_JOINED": loc_date(lang, about["first_joined"], year=False), "AGENCIES": about["agencies"],
@@ -366,8 +400,9 @@ def main():
             site_files(data, text, ctx)
 
     print(f"{out_root.relative_to(DOCS.parent)}: {len(LANGS)} languages, {n} open tenders ({from_ted} TED, {from_uk} UK), "
-          f"EUR {millions}M ({len(valued)} with a value, EUR {total_eur:,.0f}), {len(new)} new this week, "
-          f"{removed} removed ({noise} noise, {dupes} copies) of {raw}, {len(countries)} countries, {eu_bodies} EU bodies, checked {checked}")
+          f"EUR {millions}M ({num['valued']} with a value, EUR {num['total_eur']:,.0f}), {num['new']} new this week, "
+          f"{removed} removed ({noise} noise, {dupes} copies) of {raw}, {num['countries']} countries, {num['eu_bodies']} EU bodies, "
+          f"{len(featured)} shown on the page, checked {checked}")
 
 
 if __name__ == "__main__":
