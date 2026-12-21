@@ -166,6 +166,8 @@ def summarise(data):
         problems.append(f"TED run had {raw} notices, but tenders ({from_ted}) + noise ({noise}) + duplicates ({dupes}) = {from_ted + noise + dupes}")
     if data["uk_run"]["notices"] != from_uk + uk_noise:
         problems.append(f"UK run had {data['uk_run']['notices']} notices, but UK tenders ({from_uk}) + uk_noise ({uk_noise}) do not add up")
+    if not 3 <= len(data["featured"]) <= 5:
+        problems.append("featured must list 3 to 5 tenders")
     if problems:
         sys.exit("needs fixing:\n- " + "\n- ".join(problems))
 
@@ -178,7 +180,8 @@ def summarise(data):
         "checked": checked, "week": data["week"], "since": data["since"], "since_uk": data["since_uk"],
         "fx_date": data["fx"]["date"], "us_notices": data["us_notices"], "about": data["about"],
         "numbers": {
-            "n": n, "from_ted": from_ted, "from_uk": from_uk, "valued": len(valued), "total_eur": int(total_eur),
+            "n": n, "from_ted": from_ted, "from_uk": from_uk, "valued": len(valued), "total_eur": round(total_eur),
+            "millions": int(total_eur // 1_000_000),
             "new": len(new), "noise": noise, "uk_noise": uk_noise, "dupes": dupes, "raw": raw,
             "countries": len({t["country"] for t in tenders if t["country"] != "EU body"}),
             "eu_bodies": sum(1 for t in tenders if t["country"] == "EU body"),
@@ -263,13 +266,20 @@ Facts as checked on {c["checked"]}:
 
 
 def main():
-    preview = "--preview" in sys.argv
+    args, preview, source = sys.argv[1:], False, None
+    while args:
+        a = args.pop(0)
+        if a == "--preview":
+            preview = True
+        elif a == "--data" and args:
+            source = args.pop(0)
+        elif a.startswith("--data=") and len(a) > 7:
+            source = a[7:]
+        else:
+            sys.exit(f"build stopped: cannot read the argument {a!r}. Use --data FILE and/or --preview.")
     public = HERE / "tenders.json"
-    if "--data" in sys.argv:
-        at = sys.argv.index("--data") + 1
-        if at == len(sys.argv):
-            sys.exit("--data needs the path of the week's full data file")
-        full = pathlib.Path(sys.argv[at]).resolve()
+    if source:
+        full = pathlib.Path(source).resolve()
         if DOCS.parent in full.parents:
             sys.exit(f"build stopped: {full} is inside the public repository. Keep the full list outside it.")
         data = summarise(json.loads(full.read_text(encoding="utf-8")))
@@ -295,7 +305,7 @@ def main():
     if problems:
         sys.exit("needs fixing:\n- " + "\n- ".join(problems))
 
-    millions = int(num["total_eur"] // 1_000_000)
+    millions = num["millions"]
     about = data["about"]
 
     # the sample of the email: always in English

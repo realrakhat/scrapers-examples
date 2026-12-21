@@ -1,6 +1,6 @@
 # Translation Tenders Weekly: landing page
 
-The page at https://realrakhat.github.io/scrapers-examples/translation-tenders/ is built from the files in this folder. The page shows five tenders; the full list goes only to subscribers, so the week's full data is kept outside this public repository. Do not edit `docs/translation-tenders/**/index.html` by hand: the next build overwrites it.
+The page at https://realrakhat.github.io/scrapers-examples/translation-tenders/ is built from the files in this folder. The page shows three to five tenders; the full list goes only to subscribers, so the week's full data is kept outside this public repository. Do not edit `docs/translation-tenders/**/index.html` by hand: the next build overwrites it.
 
 | File | What it holds |
 |---|---|
@@ -14,7 +14,7 @@ python3 build.py              # rebuild from tenders.json after a copy or layout
 python3 build.py --preview    # review copy: docs/translation-tenders/preview/ (noindex)
 ```
 
-`FILE` is the week's full data: every open tender, the removed notices and the run totals. It must sit outside the repository; the build stops if it is inside, or if `tenders.json` contains a `tenders` list.
+`FILE` is the week's full data: every open tender, the removed notices and the run totals. It lives in the project's shared files as `tenders/landing-tenders-full.json` and must stay outside the repository; the build stops if it is inside, or if `tenders.json` contains a `tenders` list.
 
 ## Weekly update (Monday)
 
@@ -27,7 +27,7 @@ python3 build.py --preview    # review copy: docs/translation-tenders/preview/ (
    - `featured`: 3 to 5 ids for the cards. The first three also appear in the email preview.
    - `us_notices`: open SAM.gov notices for translation and interpreting.
    - `fx`: ECB reference rates for every non-EUR currency in the list.
-3. Run `python3 build.py --data FILE`. It stops with a message if a tender is closed, a featured id is missing, or the counts do not add up to the run totals. Commit `tenders.json` and `docs/`; the full data file stays where it is.
+3. Run `python3 build.py --data FILE`. It stops with a message if a tender is closed, a featured id is missing, or the counts do not add up to the run totals. Commit `tenders.json` and the rebuilt pages under `docs/` (not `docs/translation-tenders/preview/`); the full data file stays where it is.
 4. Check that the examples in `why_a2` of `i18n.json` (trade missions, study trips, a museum audio guide) still describe this week's noise. If not, change them in all six languages.
 
 Tender cards and the email preview stay in English in every language version, because the email itself is in English.
