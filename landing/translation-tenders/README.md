@@ -7,6 +7,7 @@ The page at https://realrakhat.github.io/scrapers-examples/translation-tenders/ 
 | `tenders.json` | What the page shows: the featured tenders and the week's numbers. Written by `build.py --data`; do not edit by hand and never put the full list here |
 | `i18n.json` | Page copy in six languages (en, fr, es, ru, zh, ar) with `{placeholders}` for numbers |
 | `page.html` | Layout and styles, shared by all languages |
+| `page-next.html` | A redesign waiting for approval. Only `--preview` builds it; the live page keeps `page.html`. To go live, move it over `page.html` and drop the old card markup in `build.py` |
 
 ```
 python3 build.py --data FILE  # new week: check the full data in FILE, rewrite tenders.json, build the live page
@@ -53,3 +54,7 @@ On github.io this is a project site, so crawlers do not read `robots.txt` and `l
 `docs/translation-tenders/og.png` is the link preview image (1200x630). Its source is `og.html`; it has no weekly numbers, so it only needs a new render when the brand line or the price changes.
 
 `docs/google18e9d1e7a3d2b907.html` proves ownership of the site in Google Search Console (property `https://realrakhat.github.io/scrapers-examples/`). Do not delete it: the verification lapses without it.
+
+## Visit counter
+
+The page has no visit counter yet. `page-next.html` is wired for Umami Cloud (no cookies, shows referrers and clicks): the hero, bottom and sticky buttons and both payment buttons carry `data-umami-event` names (`cta-top`, `cta-bottom`, `cta-sticky`, `pay-card`, `pay-paypal`). The script tag is added only when `UMAMI_ID` in `build.py` holds the website id from the Umami account; while it is empty, nothing is loaded.
