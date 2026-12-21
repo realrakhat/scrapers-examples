@@ -2,12 +2,12 @@
 
 > A paid weekly email for translation and interpreting agencies. It lists open public tenders from the EU, the UK and the US, each summarised in plain English with the buyer, the deadline and the value when the notice states one. $29 a month, first 7 days free, no minimum term.
 
-Facts as checked on 19 December 2026:
+Facts as checked on 21 December 2026:
 
-- 35 translation and interpreting tenders were open: 33 from TED and 2 from UK Find a Tender, in 13 countries and 3 EU bodies.
-- SAM.gov had 3 open US notices, which are not counted in the 35.
-- The 24 tenders that state a clear value add up to EUR 59M.
-- 23 notices filed under the same procurement codes (CPV 79530000 translation services and 79540000 interpretation services) were left out: they buy something else or are older copies of a tender.
+- 35 translation and interpreting tenders were open: 34 from TED and 1 from UK Find a Tender, in 13 countries and 3 EU bodies.
+- SAM.gov had 2 open US notices, which are not counted in the 35.
+- The 22 tenders that state a clear value add up to EUR 58M.
+- 24 notices filed under the same procurement codes (CPV 79530000 translation services and 79540000 interpretation services) were left out: they buy something else or are older copies of a tender.
 - Sources: TED (EU and EEA, contracts above the EU thresholds), UK Find a Tender, Contracts Finder and SAM.gov. National portals below the EU thresholds are not covered.
 - The email is in English and goes out every Monday.
 - Price: $29 a month. The first 7 days are free. Subscribers cancel in their PayPal or Gumroad account.

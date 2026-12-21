@@ -1,6 +1,6 @@
 {
  "_readme": "Data for the Translation Tenders Weekly landing page. Edit this file, then run: python3 build.py (see README.md)",
- "checked": "2026-12-19",
+ "checked": "2026-12-21",
  "week": {
   "from": "2026-12-14",
   "to": "2026-12-18"
@@ -16,12 +16,13 @@
    "onlyOpen": true,
    "stage": "tender"
   },
-  "notices": 55
+  "notices": 57
  },
  "duplicates": [
   "801097-2026",
   "814279-2026",
-  "865963-2026"
+  "865963-2026",
+  "876782-2026"
  ],
  "noise": [
   "793337-2026",
@@ -62,41 +63,6 @@
   "858997-2026"
  ],
  "tenders": [
-  {
-   "id": "111439-2026",
-   "source": "UK Find a Tender",
-   "url": "https://www.find-tender.service.gov.uk/Notice/111439-2026",
-   "title": "Ceredigion County Council, Wales: Welsh and English translation and interpreting framework",
-   "original": "Ceredigion - Welsh <> English Translation Services Framework",
-   "country": "United Kingdom",
-   "deadline": "2026-12-21",
-   "published": "2026-11-25",
-   "summary": "The council is reopening its open framework so that new suppliers can join. Lot 1 is text translation, lot 2 is interpreting. Suppliers admitted now stay on the framework from January 2027 to December 2033.",
-   "value": 400000,
-   "currency": "GBP",
-   "tag": "2 lots"
-  },
-  {
-   "id": "813658-2026",
-   "title": "City of Munich Health Department: interpreting service",
-   "original": "Abschluss eines Vertrages für Dolmetscherdienste des Gesundheitsreferates München",
-   "country": "Germany",
-   "deadline": "2026-12-21",
-   "published": "2026-11-23",
-   "summary": "Interpreting for the health department and for health facilities it subsidises.",
-   "value": 574789.93,
-   "currency": "EUR"
-  },
-  {
-   "id": "826171-2026",
-   "title": "Coallia, France: translation and interpreting for social services",
-   "original": "Prestations de traduction et d'interprétariat en milieu social",
-   "country": "France",
-   "deadline": "2026-12-21",
-   "published": "2026-11-27",
-   "summary": "Translation and community interpreting for Coallia, a French non-profit that runs social housing and migrant support services.",
-   "tag": "3 lots"
-  },
   {
    "id": "818490-2026",
    "title": "Centre Pompidou, Paris: simultaneous and consecutive interpreting",
@@ -151,16 +117,6 @@
    "value": 450000,
    "currency": "EUR",
    "tag": "Framework"
-  },
-  {
-   "id": "876782-2026",
-   "title": "Latvian Interior Ministry institutions: oral and written translation for 3 years",
-   "original": "Mutiskās un rakstiskās tulkošanas pakalpojumi IeM iestāžu vajadzībām uz 3 gadiem",
-   "country": "Latvia",
-   "deadline": "2027-01-05",
-   "published": "2026-12-17",
-   "summary": "Interpreting and translation for the State Police, State Border Guard, Internal Security Bureau and other Interior Ministry bodies, bought by the Provision State Agency. Republished on 17 December with a deadline of 5 January.",
-   "republished": true
   },
   {
    "id": "815993-2026",
@@ -459,6 +415,46 @@
    "value": 400000,
    "currency": "EUR",
    "place": "Luxembourg"
+  },
+  {
+   "id": "885323-2026",
+   "title": "Latvian Interior Ministry institutions: oral and written translation for 3 years",
+   "original": "Mutiskās un rakstiskās tulkošanas pakalpojumi IeM iestāžu vajadzībām uz 3 gadiem",
+   "country": "Latvia",
+   "deadline": "2027-01-05",
+   "published": "2026-12-21",
+   "summary": "Interpreting and translation for the State Police, State Border Guard, Internal Security Bureau and other Interior Ministry bodies, bought by the Provision State Agency. Republished on 21 December; the deadline is still 5 January.",
+   "republished": true
+  },
+  {
+   "id": "887264-2026",
+   "title": "Salangen and Sør-Varanger municipalities, Norway: interpreting services",
+   "original": "Interpretation services Salangen and Sør-Varanger municipality.",
+   "country": "Norway",
+   "deadline": "2027-01-25",
+   "published": "2026-12-21",
+   "summary": "Two municipalities in northern Norway buy interpreting services together.",
+   "tag": "Joint purchase"
+  },
+  {
+   "id": "887846-2026",
+   "title": "Dutch Ministry of Justice and Security: 3.7 million words a year",
+   "original": "Vertaaldienstverlening t.b.v. het ministerie van Justitie en Veiligheid",
+   "country": "Netherlands",
+   "deadline": "2027-03-12",
+   "published": "2026-12-21",
+   "summary": "Written translation for the ministry's core department and five of its bodies, among them the Central Judicial Collection Agency, the National Cyber Security Centre and the Netherlands Forensic Institute. About 3,725,000 words a year.",
+   "volume": "about 3,725,000 words a year"
+  },
+  {
+   "id": "889460-2026",
+   "title": "Region Stockholm, Sweden: spoken-language interpreting for health care",
+   "original": "Upphandling av tolktjänster i talade språk",
+   "country": "Sweden",
+   "deadline": "2027-02-11",
+   "published": "2026-12-21",
+   "summary": "Interpreting in spoken languages and the services linked to it, bought by the region's Health and Medical Care Board.",
+   "value_note": "see notice"
   }
  ],
  "about": {
@@ -474,16 +470,27 @@
     "7953",
     "7954"
    ],
-   "daysBack": 35,
+   "daysBack": 45,
    "onlyOpen": true,
    "stage": "tender"
   },
-  "notices": 3
+  "notices": 2
  },
- "us_notices": 3,
- "since": "2026-11-04",
+ "us_notices": 2,
+ "since": "2026-11-06",
  "uk_noise": [
   "117604-2026"
  ],
- "since_uk": "2026-11-14"
+ "since_uk": "2026-11-06",
+ "closing_on_check_date": {
+  "_note": "Notices the runs of 21 December still returned but that close on the check date itself. They are left out of tenders and out of the notices counts above: TED returned 60 and the UK run 3; one of 3 US notices closes the same day.",
+  "ted": [
+   "813658-2026",
+   "826171-2026",
+   "889938-2026"
+  ],
+  "uk": [
+   "111439-2026"
+  ]
+ }
 }
