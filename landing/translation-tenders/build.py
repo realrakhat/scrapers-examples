@@ -32,6 +32,10 @@ SITE = "https://realrakhat.github.io/scrapers-examples/"
 LIVE = SITE + "translation-tenders/"
 BRAND = "Translation Tenders Weekly"
 PRICE, PRICE_SHORT = "29.00", "29"
+YEAR_PRICE = "$" + str(int(PRICE_SHORT) * 12)   # a year of the list
+# page-next.html shows these questions (by position in the i18n "faq" list: sources, national
+# portals, services, when charged, how to stop); the rest sit under "More questions".
+FAQ_MAIN = (3, 4, 6, 7, 8)
 UMAMI_ID = ""   # website id from cloud.umami.is; empty = no counter on the page
 OG_LOCALES = {"en": "en_US", "fr": "fr_FR", "es": "es_ES", "ru": "ru_RU", "zh": "zh_CN", "ar": "ar_AR"}
 SOON_DAYS = 10
@@ -190,6 +194,8 @@ def summarise(data):
             "eu_bodies": sum(1 for t in tenders if t["country"] == "EU body"),
         },
         "featured": [dict(by_id[i], **({"new_this_week": True} if by_id[i] in new else {})) for i in data["featured"]],
+        # optional: the featured tender set next to the yearly price (page-next.html)
+        **({"example_id": data["example_id"]} if data.get("example_id") else {}),
     }
 
 
@@ -359,6 +365,27 @@ def main():
         mail.append(f'            <div class="mail-item"><b>{e(t["title"])}</b>'
                     f'<span>{e(v)} · deadline {en_short(t["deadline"])}</span></div>')
 
+
+    # page-next.html: the hero shows two tenders as rows of an email, the sample shows three in full,
+    # and one tender with a stated value stands next to the yearly price.
+    sample = items[:3]
+    hero_src = featured[3:5] if len(featured) >= 5 else featured[-2:]
+    hero = []
+    for t in hero_src:
+        _, v = value_text(t)
+        hero.append(f'          <div class="hrow" data-deadline="{t["deadline"]}"><div class="chips">{chips(t)}</div>'
+                    f'<b>{e(t["title"])}</b><span><strong>{e(v)}</strong> · deadline {en_short(t["deadline"])}</span></div>')
+    valued = [t for t in featured if "value" in t]
+    example = next((t for t in valued if t["id"] == data.get("example_id")), None)
+    if example is None and len(featured) > 1 and "value" in featured[1]:
+        example = featured[1]
+    if example is None and valued:
+        example = valued[0]
+    roi = {}
+    if example:
+        roi = {"ROI_TITLE": e(example["title"]), "ROI_VALUE": e(value_text(example)[1]), 
+               "ROI_DEADLINE": en_short(example["deadline"]), "ROI_URL": e(url(example)), "ROI_ID": e(example["id"]),
+               "ROI_ISO": example["deadline"]}
     base = "translation-tenders/" + ("preview/" if preview else "")
     out_root = DOCS / base
     if about.get("photo") and not (DOCS / "translation-tenders" / about["photo"]).is_file():
@@ -384,6 +411,7 @@ def main():
             "actors": about["actors"], "featured_n": len(featured),
             "open_tenders": ru_plural(n, "открытый тендер", "открытых тендера", "открытых тендеров"),
             "tenders_word": ru_plural(n, "тендер", "тендера", "тендеров"),
+            "sample_n": len(sample), "waste": noise + dupes,
             "actors_word": ru_plural(about["actors"], "парсер", "парсера", "парсеров"),
             "n_tenders": ar_counted(n, "مناقصات", "مناقصة"),
             "actors_tools": ar_counted(about["actors"], "أدوات", "أداة"),
@@ -410,7 +438,13 @@ def main():
             "OG_IMAGE": LIVE + "og.png",
             "SWITCHER": switcher, "N": n, "TOTAL": french_spaces(loc_total(lang, millions)),
             "TOTAL_EN": loc_total("en", millions), "REMOVED": removed, "MAIL_REST": n - len(mail),
-            "MAIL_ITEMS": "\n".join(mail), "CARDS": "\n".join(items if nxt else cards), "MORE": n - len(featured),
+            "MAIL_ITEMS": "\n".join(mail), "CARDS": "\n".join(sample if nxt else cards), "MORE": n - len(sample),
+            "HERO_ITEMS": "\n".join(hero), "HERO_MORE": n - len(hero), "MAIL_DAY": en_short(checked, year=False),
+            "RAW": raw, "FROM_TED": from_ted, "NOISE": noise, "DUPES": dupes, "YEAR_PRICE": YEAR_PRICE, **roi,
+            "FAQ_MAIN": "\n".join(f"    <details><summary>{q}</summary><p>{a}</p></details>"
+                                  for i, (q, a) in enumerate(faq) if i in FAQ_MAIN),
+            "FAQ_MORE": "\n".join(f"      <details><summary>{q}</summary><p>{a}</p></details>"
+                                  for i, (q, a) in enumerate(faq) if i not in FAQ_MAIN),
             "ANALYTICS": analytics,
             "MAIL_CAPTION": f'        <p class="mail-caption">{text["mail_caption"]}</p>' if text["mail_caption"] else "",
             # the new look shows initials until a brighter photo arrives
@@ -422,7 +456,13 @@ def main():
                                  ensure_ascii=False, indent=1).replace("</", "<\\/"),
             "JS_STRINGS": json.dumps({k: text[k] for k in ("thanks_1", "thanks_2", "thanks_btn")}, ensure_ascii=False),
         }
+        legend = [("noise", noise, text["n_pain_noise"]), ("dupes", dupes, text["n_pain_dupes"]),
+                  ("real", from_ted, text["n_pain_real"] + (". " + text["n_pain_plus"] if from_uk else ""))]
+        structural["SPLIT"] = "".join(f'<span class="{c}" style="flex:{v}"></span>' for c, v, _ in legend if v)
+        structural["LEGEND"] = "\n".join(f'      <div class="{c}"><b>{v}</b><span>{label}</span></div>' for c, v, label in legend if v)
         page = tpl
+        if not roi:   # no featured tender states a value this week: the comparison block is left out
+            page = re.sub(r"<!--roi-->.*?<!--/roi-->\n?", "", page, flags=re.S)
         for key, val in structural.items():
             page = page.replace("{{" + key + "}}", str(val))
         for key, val in text.items():

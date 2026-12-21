@@ -58,3 +58,13 @@ On github.io this is a project site, so crawlers do not read `robots.txt` and `l
 ## Visit counter
 
 The page has no visit counter yet. `page-next.html` is wired for Umami Cloud (no cookies, shows referrers and clicks): the hero, bottom and sticky buttons and both payment buttons carry `data-umami-event` names (`cta-top`, `cta-bottom`, `cta-sticky`, `pay-card`, `pay-paypal`). The script tag is added only when `UMAMI_ID` in `build.py` holds the website id from the Umami account; while it is empty, nothing is loaded.
+
+## The waiting redesign (`page-next.html`)
+
+Its copy sits in `i18n.json` under keys that start with `n_`; the live page does not use them. The weekly numbers come from the same data as the live page:
+
+- Hero email: the fourth and fifth featured tenders as two rows. Sample: the first three featured tenders in full.
+- "TED lists N open notices": `raw`, `noise`, `dupes`, `from_ted` and `from_uk` from the run. A tile with a zero count is left out.
+- One tender next to the yearly price: the featured tender named in `example_id` of the week's data. Without that key it is the second featured tender if it states a value, otherwise the first one that does. With no valued featured tender the block is left out.
+- Questions: `FAQ_MAIN` in `build.py` lists which of the `faq` entries show at once, by position. The rest sit under "More questions". Keep the order of `faq` or update `FAQ_MAIN`.
+

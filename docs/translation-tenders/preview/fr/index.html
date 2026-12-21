@@ -55,11 +55,11 @@
   .duo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:start; }
   .en { font-family:var(--sans-latin); text-align:left; }
   h1, h2, h3 { font-family:var(--sans); color:var(--ink); }
-  h2 { font-weight:var(--h-weight); font-size:clamp(27px, 3.6vw, 40px); line-height:1.12; letter-spacing:var(--h-track); margin:0 0 12px; text-wrap:balance; }
+  h2 { font-weight:var(--h-weight); font-size:clamp(27px, 3.6vw, 42px); line-height:1.12; letter-spacing:var(--h-track); margin:0 0 14px; text-wrap:balance; max-width:900px; }
   html[lang="ar"] h1, html[lang="ar"] h2 { line-height:1.4; }
   html[lang="zh-Hans"] h2 { line-height:1.3; }
-  .sub { color:var(--muted); font-size:18px; margin:0 0 32px; max-width:680px; }
-  .band { padding:88px 0; }
+  .sub { color:var(--muted); font-size:19px; line-height:1.55; margin:0 0 36px; max-width:720px; }
+  .band { padding:96px 0; }
   .band.soft { background:var(--soft); }
 
   /* top bar and hero */
@@ -71,33 +71,25 @@
   .langs a { color:#b5c4d4; text-decoration:none; padding:6px 10px; border-radius:999px; white-space:nowrap; }
   .langs a:hover { color:#fff; }
   .langs a[aria-current] { color:#fff; background:rgba(255,255,255,.13); font-weight:600; }
-  .hero-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:64px; align-items:center; padding-top:52px; }
+  .hero-grid { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:56px; align-items:center; padding-top:52px; }
   .eyebrow { display:inline-block; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--mint); margin:0 0 18px; }
   html[lang="zh-Hans"] .eyebrow, html[lang="ar"] .eyebrow { letter-spacing:0; font-size:14.5px; }
-  h1 { color:#fff; font-weight:var(--h-weight); font-size:clamp(34px, 5vw, 58px); line-height:1.06; letter-spacing:var(--h-track); margin:0 0 22px; text-wrap:balance; }
+  h1 { color:#fff; font-weight:var(--h-weight); font-size:clamp(33px, 4.6vw, 54px); line-height:1.06; letter-spacing:var(--h-track); margin:0 0 22px; text-wrap:balance; }
   html[lang="ar"] h1 { font-size:clamp(29px, 3.9vw, 44px); }
   html[lang="zh-Hans"] h1 { font-size:clamp(30px, 4.3vw, 48px); line-height:1.28; }
-  html[lang="ru"] h1, html[lang="fr"] h1, html[lang="es"] h1 { font-size:clamp(30px, 4.3vw, 50px); }
-  h1 .n { color:var(--mint); white-space:nowrap; }
+  html[lang="ru"] h1, html[lang="fr"] h1, html[lang="es"] h1 { font-size:clamp(29px, 3.9vw, 46px); }
+  h1 .n { color:var(--mint); }
+  html[lang="zh-Hans"] h1 .n { white-space:nowrap; }
+  h2 .hl { display:block; color:#b45309; }
   .lead { font-size:19.5px; line-height:1.55; color:#c6d2df; margin:0 0 32px; max-width:580px; }
   .cta { display:inline-block; background:var(--mint); color:#04261b; text-decoration:none; font-weight:700; font-size:18px; padding:16px 30px; border-radius:12px; box-shadow:0 10px 28px rgba(111,227,180,.22); }
   .cta:hover { background:#93edc8; }
   .cta-note { font-size:15.5px; color:#b5c4d4; margin:14px 0 0; text-wrap:balance; }
 
-  /* the week's three numbers */
-  .stats { border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); border-radius:20px; padding:6px 26px; }
-  .stat { padding:20px 0; }
-  .stat + .stat { border-top:1px solid rgba(255,255,255,.12); }
-  .stat b { display:block; font-size:clamp(28px, 3.1vw, 38px); line-height:1.05; font-weight:700; letter-spacing:-.03em; color:#fff; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  html[lang="zh-Hans"] .stat b, html[lang="ar"] .stat b { letter-spacing:0; font-size:clamp(26px, 2.9vw, 34px); }
-  .stat span { color:#b5c4d4; font-size:15px; line-height:1.4; display:block; margin-top:6px; }
 
   /* the sample of the email (always in English) */
   .mail { background:#fff; color:var(--body); border:1px solid var(--line); border-radius:20px; box-shadow:0 20px 50px rgba(11,23,38,.10); overflow:hidden; }
-  .mail-head { padding:22px 28px 18px; border-bottom:1px solid var(--line); background:#fbfcfe; }
-  .mail-from { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:14px; margin:0 0 8px; }
   .avatar { flex:none; width:32px; height:32px; border-radius:50%; background:var(--navy); color:var(--mint); font-weight:700; font-size:12.5px; display:flex; align-items:center; justify-content:center; }
-  .mail-subject { font-weight:700; font-size:20px; line-height:1.3; color:var(--ink); margin:0; }
   .item > div { min-width:0; }
   .item { display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:6px 32px; padding:22px 28px; border-bottom:1px solid var(--line); }
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
@@ -116,7 +108,76 @@
   .facts a { font-size:14px; font-weight:600; display:inline-block; padding:6px 0; }
   .is-closed h3, .is-closed p, .is-closed .facts .v, .is-closed a { color:var(--muted); }
   .mail-more { color:var(--muted); font-size:15px; padding:18px 28px 22px; margin:0; background:#fbfcfe; }
-  .data-note { margin:20px 4px 0; font-size:14px; line-height:1.55; color:var(--muted); max-width:860px; }
+
+  /* hero: the email as it lands in the inbox */
+  .hmail { background:#fff; color:var(--body); border-radius:20px; padding:22px 24px 18px; box-shadow:0 30px 70px rgba(0,0,0,.45); }
+  .hmail-top { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--ink); min-width:0; }
+  .hmail-top b { min-width:0; }
+  .hmail { min-width:0; }
+  .hmail-top .when { margin-inline-start:auto; color:var(--muted); white-space:nowrap; }
+  .hmail-subject { font-size:19px; line-height:1.3; font-weight:700; color:var(--ink); margin:14px 0 4px; }
+  .hrow { border-top:1px solid var(--line); padding:14px 0; }
+  .hrow .chips { margin-bottom:6px; }
+  .hrow b { display:block; font-size:16px; line-height:1.35; color:var(--ink); font-weight:600; }
+  .hrow span { font-size:14.5px; color:var(--muted); }
+  .hrow strong { color:var(--green); font-weight:700; }
+  .hrow.is-closed strong { color:var(--muted); }
+  .hmail-more { border-top:1px solid var(--line); margin:0; padding-top:14px; font-size:14.5px; font-weight:600; color:var(--green); }
+
+  /* what a TED alert sends */
+  .split { display:flex; gap:4px; height:44px; margin:8px 0 24px; }
+  .split span { min-width:14px; border-radius:5px; }
+  .split span:first-child { border-start-start-radius:12px; border-end-start-radius:12px; }
+  .split span:last-child { border-start-end-radius:12px; border-end-end-radius:12px; }
+  .split .real { background:var(--green); }
+  .split .noise { background:#f0a83c; }
+  .split .dupes { background:repeating-linear-gradient(135deg, #f7d9a4 0 8px, #f0bf6c 8px 16px); }
+  .legend { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:28px; }
+  .legend div { border-top:4px solid #f0a83c; padding-top:14px; }
+  .legend .real { border-color:var(--green); }
+  .legend .dupes { border-color:#f7d9a4; }
+  .legend b { display:block; font-family:var(--sans-latin); font-size:40px; line-height:1; font-weight:700; letter-spacing:-.02em; color:var(--ink); margin-bottom:8px; }
+  .legend .real b { color:var(--green); }
+  .legend .noise b, .legend .dupes b { color:#b45309; }
+  .legend span { font-size:17px; line-height:1.45; color:var(--body); }
+
+  /* three gains */
+  .gains { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px; margin-top:36px; }
+  .gain { background:#fff; border:1px solid var(--line); border-radius:20px; padding:30px 28px; box-shadow:0 10px 30px rgba(11,23,38,.05); }
+  .gain svg { width:52px; height:52px; padding:13px; border-radius:14px; background:var(--tint); fill:none; stroke:var(--green); stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; display:block; margin-bottom:20px; }
+  .gain b { display:block; font-size:21px; line-height:1.3; color:var(--ink); margin-bottom:8px; }
+  .gain span { font-size:17px; line-height:1.55; }
+
+  /* one tender next to a year of the list */
+  .roi { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:24px; margin-top:36px; align-items:stretch; }
+  .roi-tender { background:#fff; border:1px solid var(--line); border-radius:20px; padding:30px 32px; box-shadow:0 10px 30px rgba(11,23,38,.05); }
+  .roi .tag { display:inline-block; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--green); margin-bottom:14px; }
+  html[lang="zh-Hans"] .roi .tag, html[lang="ar"] .roi .tag { letter-spacing:0; font-size:14.5px; }
+  .roi .big { display:block; overflow-wrap:anywhere; font-family:var(--sans-latin); font-size:clamp(44px, 5.4vw, 64px); line-height:1; font-weight:700; letter-spacing:-.03em; }
+  .roi-tender .big { color:var(--green); margin-bottom:16px; }
+  .roi-tender h3 { font-size:21px; line-height:1.3; margin:0 0 8px; }
+  .roi-tender p { margin:0 0 12px; font-size:16.5px; }
+  .roi-tender .meta { margin:0; font-size:15px; color:var(--muted); }
+  .roi-tender.is-closed .big { color:var(--muted); }
+  .roi-year { background:#fff; border:1px solid var(--line); border-radius:20px; padding:30px 32px; display:flex; flex-direction:column; justify-content:center; }
+  .roi-year .big { color:var(--ink); font-size:clamp(36px, 4.2vw, 50px); margin-bottom:10px; }
+  .roi-year > span { color:var(--muted); font-size:17px; }
+  .roi-note { margin:30px 0 0; font-size:20px; line-height:1.5; color:var(--ink); font-weight:600; max-width:760px; text-wrap:balance; }
+
+  .proof { display:flex; flex-wrap:wrap; gap:14px 36px; margin:20px 0 22px; padding:16px 0; border-block:1px solid var(--line); }
+  .proof div { font-size:15px; color:var(--muted); line-height:1.4; flex:1 1 180px; }
+  .proof b { display:block; color:var(--ink); font-size:23px; font-weight:700; letter-spacing:-.02em; line-height:1.2; margin-bottom:2px; }
+  .mid-cta { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; margin:32px 0 0; }
+  .mid-cta span { color:var(--muted); font-size:15.5px; }
+  .cta.dark { background:var(--green); color:#fff; box-shadow:none; }
+  .cta.dark:hover { background:var(--green-dark); }
+  .faq-more { border-bottom:0 !important; }
+  .faq-more > summary { color:var(--green); font-size:16.5px; }
+  .faq-more details:last-child { border-bottom:0; }
+  .final h2 { color:#fff; margin:0 auto 22px; }
+  .notes { padding-top:8px; }
+  .notes p { margin:0; font-size:13px; line-height:1.55; color:var(--muted); max-width:900px; }
+  .notes footer { padding:14px 0 48px; font-size:13px; }
 
   /* price */
   .price-band { background:var(--navy); background-image:radial-gradient(900px 460px at 10% 110%, #1f4466 0%, rgba(31,68,102,0) 70%); color:#fff; padding:88px 0; }
@@ -137,25 +198,7 @@
   .pay-note { font-size:14px; color:var(--muted); margin:4px 0 0; line-height:1.5; }
   .thanks { font-size:16px; margin:0 0 10px; }
 
-  /* why not alerts */
-  .compare { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-  .side { border-radius:var(--radius); padding:28px 30px; background:var(--soft); }
-  .side.mine { background:var(--tint); box-shadow:0 0 0 2px var(--green) inset; }
-  .side h3 { margin:0 0 14px; font-size:20px; line-height:1.3; font-weight:700; }
-  .side:not(.mine) h3 { color:var(--muted); }
-  .side ul { margin:0; padding:0; list-style:none; }
-  .side li { position:relative; padding:7px 0; padding-inline-start:28px; font-size:16.5px; }
-  .side:not(.mine) li { color:var(--muted); }
-  .side li::before { content:"\2013"; position:absolute; inset-inline-start:2px; top:7px; color:#8b97a6; }
-  .side.mine li { color:var(--ink); font-weight:600; }
-  .side.mine li::before { content:""; inset-inline-start:3px; top:16px; width:14px; height:8px; border-left:2.5px solid var(--green); border-bottom:2.5px solid var(--green); transform:rotate(-45deg); }
 
-  /* steps */
-  .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:36px; counter-reset:s; margin-top:36px; }
-  .step { counter-increment:s; }
-  .step::before { content:counter(s); font-family:var(--sans-latin); font-size:20px; font-weight:700; color:var(--mint); background:var(--navy); width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
-  .step b { display:block; font-size:19px; line-height:1.3; color:var(--ink); margin-bottom:6px; }
-  .step span { font-size:16.5px; }
 
   /* maker */
   .maker { display:grid; grid-template-columns:auto minmax(0,1fr); gap:24px; align-items:start; margin-top:26px; }
@@ -164,10 +207,6 @@
   .maker p { margin:0 0 14px; font-size:18px; }
   html[dir="rtl"] .links { justify-content:flex-end; }
   .links { display:flex; flex-wrap:wrap; gap:8px 20px; font-size:16px; font-weight:600; }
-  .proof { margin:22px 0 24px; border-block:1px solid var(--line); }
-  .proof div { padding:13px 0; font-size:15px; color:var(--muted); line-height:1.4; }
-  .proof div + div { border-top:1px solid var(--line); }
-  .proof b { display:block; color:var(--ink); font-size:23px; font-weight:700; letter-spacing:-.02em; line-height:1.2; margin-bottom:2px; }
 
   /* faq */
   .faq details { border-bottom:1px solid var(--line); }
@@ -177,7 +216,7 @@
   .faq details[open] summary::after { content:"\2212"; }
   .faq p { margin:-8px 0 18px; }
 
-  .final { background:var(--navy); color:#fff; border-radius:24px; text-align:center; padding:52px 24px; margin-top:72px; }
+  .final { background:var(--navy); background-image:radial-gradient(700px 320px at 50% 120%, #1f4466 0%, rgba(31,68,102,0) 70%); color:#fff; border-radius:24px; text-align:center; padding:60px 24px; margin-top:88px; }
   .final p { color:#b5c4d4; font-size:15.5px; margin:14px 0 0; text-wrap:balance; }
   footer { padding:32px 0 48px; color:var(--muted); font-size:14px; }
   .sticky { display:none; }
@@ -196,15 +235,29 @@
     .hero-grid { grid-template-columns:1fr; gap:30px; padding-top:22px; }
     .lead { font-size:17.5px; margin-bottom:26px; }
     .cta { display:block; text-align:center; }
-    .stats { padding:2px 20px; }
-    .stat { padding:12px 0; }
-    .stat b, html[lang="zh-Hans"] .stat b, html[lang="ar"] .stat b { font-size:26px; }
-    .stat span { margin-top:2px; font-size:14.5px; }
-    .band, .price-band { padding:56px 0; }
+    .band, .price-band { padding:60px 0; }
+    .hmail { padding:18px 18px 14px; border-radius:16px; }
+    .hmail-subject { font-size:17.5px; }
+    .split { height:34px; }
+    .hmail-top b { font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .hmail-top .when { font-size:13px; }
+    .legend { grid-template-columns:1fr; gap:0; }
+    .legend div { display:grid; grid-template-columns:64px minmax(0,1fr); align-items:center; gap:10px; border-top:0; border-inline-start:4px solid #f0a83c; padding:8px 0; padding-inline-start:14px; margin-bottom:12px; }
+    .legend .real { border-color:var(--green); }
+    .legend .dupes { border-color:#f7d9a4; }
+    .legend b { font-size:32px; margin:0; }
+    .legend span { font-size:16px; }
+    .gains { grid-template-columns:1fr; gap:14px; margin-top:26px; }
+    .gain { padding:22px 20px; display:grid; grid-template-columns:48px minmax(0,1fr); column-gap:16px; }
+    .gain svg { width:48px; height:48px; padding:12px; margin:0; grid-row:1 / span 2; }
+    .gain b { font-size:19px; margin-bottom:4px; }
+    .gain span { font-size:16px; grid-column:2; }
+    .roi { grid-template-columns:1fr; gap:14px; margin-top:26px; }
+    .roi-tender, .roi-year { padding:24px 20px; }
+    .roi .big { font-size:clamp(34px, 11vw, 44px); }
+    .roi-note { font-size:18px; margin-top:22px; }
     .sub { font-size:17px; margin-bottom:24px; }
     .mail { border-radius:16px; margin-inline:-6px; }
-    .mail-head { padding:18px 18px 14px; }
-    .mail-subject { font-size:17.5px; }
     .item { grid-template-columns:minmax(0,1fr); padding:18px; gap:10px; }
     .item h3 { font-size:17.5px; }
     .orig { display:none; }
@@ -223,13 +276,6 @@
     .plan ul { order:4; margin-top:26px; }
     .amount { font-size:64px; }
     .pay { padding:20px; }
-    .compare, .steps { grid-template-columns:1fr; }
-    .compare { gap:14px; }
-    .side { padding:22px 20px; }
-    .steps { gap:26px; margin-top:26px; }
-    .step { display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:16px; }
-    .step::before { grid-row:1 / span 2; margin:0; }
-    .step b, .step span { grid-column:2; }
     .maker { grid-template-columns:1fr; gap:18px; }
     .face { width:84px; height:84px; font-size:28px; }
     .maker p { font-size:17px; }
@@ -438,31 +484,62 @@
     </div>
     <div class="hero-grid" id="top">
       <div>
-        <span class="eyebrow">Vérifié le 21 décembre 2026</span>
-        <h1><span class='n'>35 appels d’offres</span> de traduction et d’interprétation ouverts cette semaine. <span class='n'>58 M€</span> au total.</h1>
-        <p class="lead">Chaque semaine, je relève les avis de marché de traduction et d’interprétation publiés sur TED, les portails britanniques et SAM.gov, j’écarte les faux positifs et je vous envoie le reste chaque lundi, en anglais clair.</p>
+        <span class="eyebrow">Pour les agences de traduction et d’interprétation · vérifié le 21 décembre 2026</span>
+        <h1>Arrêtez de fouiller TED. Recevez <span class='n'>les appels d’offres de traduction</span> de la semaine dans un seul e-mail.</h1>
+        <p class="lead">35 ouverts en ce moment, 58 M€ de montants annoncés. Chacun résumé en anglais clair : acheteur, date limite, montant et lien vers l’avis officiel.</p>
         <a class="cta" href="#subscribe" data-umami-event="cta-top">Essayer 7 jours gratuitement</a>
         <p class="cta-note">Ensuite 29 $ par mois. Résiliable à tout moment.</p>
       </div>
-      <div class="stats">
-        <div class="stat"><b>35</b><span>appels d’offres ouverts au 21 décembre, dans 13 pays et 3 organismes de l’UE</span></div>
-        <div class="stat"><b>58 M€</b><span>total des 22 appels d’offres dont le montant est clairement indiqué</span></div>
-        <div class="stat"><b>24</b><span>avis écartés : 20 qui portent sur autre chose et 4 anciennes versions</span></div>
+      <div class="hmail en" lang="en" dir="ltr" aria-label="Sample of the Monday email">
+        <div class="hmail-top"><span class="avatar">RB</span><b>Translation Tenders Weekly</b><span class="when">Mon 21 Dec</span></div>
+        <p class="hmail-subject">This week's open translation tenders</p>
+          <div class="hrow" data-deadline="2027-02-19"><div class="chips"><span class="chip">EU body, The Hague</span><span class="chip new">New this week</span></div><b>Eurojust: simultaneous, consecutive and whispered interpreting</b><span><strong>EUR 15.3M</strong> · deadline 19 Feb 2027</span></div>
+          <div class="hrow" data-deadline="2026-12-28"><div class="chips"><span class="chip">Spain</span><span class="chip soon">Closes 28 Dec</span></div><b>Justice administration of Galicia, Spain: translation, interpreting and sign language</b><span><strong>EUR 1.33M</strong> · deadline 28 Dec 2026</span></div>
+        <p class="hmail-more">+ 33 more tenders in this email</p>
       </div>
     </div>
   </div>
 </div>
 
 <main>
-<div class="band soft" id="sample">
+<div class="band">
+  <div class="wrap">
+    <h2>TED affiche 57 avis ouverts sous les codes de traduction. <span class='hl'>23 ne vous servent à rien.</span></h2>
+    <p class="sub">Décompte du 21 décembre 2026. Pour savoir lesquels, il faut ouvrir chaque avis, rédigé dans la langue de l’acheteur.</p>
+    <div class="split" aria-hidden="true"><span class="noise" style="flex:19"></span><span class="dupes" style="flex:4"></span><span class="real" style="flex:34"></span></div>
+    <div class="legend">
+      <div class="noise"><b>19</b><span>Portent sur autre chose que la traduction</span></div>
+      <div class="dupes"><b>4</b><span>Anciennes versions d’avis republiés</span></div>
+      <div class="real"><b>34</b><span>Vrais appels d’offres de traduction et d’interprétation. Plus 1 des portails britanniques : les 35 de votre e-mail.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="band soft">
+  <div class="wrap">
+    <h2>Un seul e-mail au lieu de la recherche hebdomadaire</h2>
+    <div class="gains">
+      <div class="gain">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V18l-4 2v-7.5z"/></svg>
+        <b>Fini le tri</b><span>Les avis qui portent sur autre chose et les anciennes versions sont écartés avant l’envoi.</span>
+      </div>
+      <div class="gain">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+        <b>Décidez d’un coup d’œil</b><span>Chaque appel d’offres est résumé en anglais clair : acheteur, date limite, montant et lots quand l’avis les indique.</span>
+      </div>
+      <div class="gain">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg>
+        <b>Uniquement des appels d’offres encore ouverts</b><span>Vous recevez la dernière version de chaque avis, et les dates limites sont revérifiées chaque semaine avant l’envoi.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band" id="sample">
   <div class="wrap">
     <h2>À quoi ressemble l’e-mail du lundi</h2>
-    <p class="sub">5 des 35 appels d’offres ouverts au 21 décembre 2026. 8 des 35 sont nouveaux cette semaine. Les montants sont ceux annoncés par l’acheteur. La liste est rédigée en anglais : l’extrait est affiché tel qu’il arrive.</p>
+    <p class="sub">3 des 35 appels d’offres de cette semaine, tels qu’ils arrivent. Les montants sont ceux annoncés par l’acheteur. La liste est rédigée en anglais.</p>
     <div class="mail en" lang="en" dir="ltr">
-      <div class="mail-head">
-        <div class="mail-from"><span class="avatar">RB</span><span>Rakhat Bugubayev · Monday</span></div>
-        <p class="mail-subject">This week: 35 open translation tenders, EUR 58M in total</p>
-      </div>
       <article class="item" data-deadline="2027-01-20">
         <div>
           <div class="chips"><span class="chip">Ireland</span></div>
@@ -490,29 +567,34 @@
         </div>
         <div class="facts"><span class="f"><span class="k">Volume</span><b class="v long">about 30,000 words a year per language</b></span><span class="f"><span class="k">Deadline</span><b class="v">18 Jan 2027</b></span><a href="https://ted.europa.eu/en/notice/-/detail/868961-2026" rel="nofollow noopener">Official notice 868961-2026</a></div>
       </article>
-      <article class="item" data-deadline="2027-02-19">
-        <div>
-          <div class="chips"><span class="chip">EU body, The Hague</span><span class="chip new">New this week</span></div>
-          <h3>Eurojust: simultaneous, consecutive and whispered interpreting</h3>
-          <div class="orig">Provision of Interpretation services to Eurojust</div>
-          <p>Professional interpreting for the EU Agency for Criminal Justice Cooperation: simultaneous, consecutive and whispered.</p>
-        </div>
-        <div class="facts"><span class="f"><span class="k">Value</span><b class="v">EUR 15.3M</b></span><span class="f"><span class="k">Deadline</span><b class="v">19 Feb 2027</b></span><a href="https://ted.europa.eu/en/notice/-/detail/868131-2026" rel="nofollow noopener">Official notice 868131-2026</a></div>
-      </article>
-      <article class="item" data-deadline="2026-12-28">
-        <div>
-          <div class="chips"><span class="chip">Spain</span><span class="chip soon">Closes 28 Dec</span></div>
-          <h3>Justice administration of Galicia, Spain: translation, interpreting and sign language</h3>
-          <div class="orig">Servicio de traducción e interpretación oral, interpretación en lenguaje de signos y adaptación de documentación a lectura fácil</div>
-          <p>Translation, oral interpreting, sign language interpreting and easy-read adaptation of documents for the courts of Galicia.</p>
-        </div>
-        <div class="facts"><span class="f"><span class="k">Value</span><b class="v">EUR 1.33M</b></span><span class="f"><span class="k">Deadline</span><b class="v">28 Dec 2026</b></span><a href="https://ted.europa.eu/en/notice/-/detail/858997-2026" rel="nofollow noopener">Official notice 858997-2026</a></div>
-      </article>
-      <p class="mail-more">and 30 more, each with the buyer, the deadline, the value where the notice states one, and a link to the official notice.</p>
+      <p class="mail-more">and 32 more in this week's email.</p>
     </div>
-    <p class="data-note">Le total additionne les 22 avis dont le montant est clair ; les autres devises sont converties aux taux de référence de la BCE du 10 décembre 2026. 34 des 35 appels d’offres viennent de TED et 1 de UK Find a Tender. SAM.gov comptait 2 avis américains ouverts, qui ne sont pas comptés ici. Le relevé couvre les avis TED publiés depuis le 6 novembre et les avis britanniques depuis le 6 novembre.</p>
+    <p class="mid-cta"><a class="cta dark" href="#subscribe" data-umami-event="cta-sample">Essayer 7 jours gratuitement</a><span>Ensuite 29 $ par mois. Résiliable à tout moment.</span></p>
   </div>
 </div>
+
+<!--roi-->
+<div class="band soft">
+  <div class="wrap">
+    <h2>Un appel d’offres face à un an d’abonnement</h2>
+    <div class="roi">
+      <div class="roi-tender" data-deadline="2027-01-13">
+        <span class="tag">Dans la liste de cette semaine</span>
+        <div class="en" lang="en" dir="ltr">
+          <b class="big">EUR 1.45M</b>
+          <h3>European Central Bank: legal translation into 7 EU languages</h3>
+          <p class="meta">Deadline 13 Jan 2027 · <a href="https://ted.europa.eu/en/notice/-/detail/824037-2026" rel="nofollow noopener">Official notice 824037-2026</a></p>
+        </div>
+      </div>
+      <div class="roi-year">
+        <b class="big"><span dir="ltr">$348</span></b>
+        <span>un an d’abonnement</span>
+      </div>
+    </div>
+    <p class="roi-note">La liste ne remporte pas le marché à votre place. Elle met sous vos yeux des appels d’offres comme celui-ci tant qu’il est encore temps de répondre.</p>
+  </div>
+</div>
+<!--/roi-->
 
 <div class="price-band" id="subscribe">
   <div class="wrap">
@@ -539,34 +621,6 @@
 </div>
 
 <div class="band">
-  <div class="wrap">
-    <h2>Pourquoi pas les alertes gratuites de TED ?</h2>
-    <p class="sub">Les alertes TED sont gratuites et envoient tous les avis classés sous un code. Voici ce que cela donnait le 21 décembre 2026.</p>
-    <div class="compare">
-      <div class="side">
-        <h3>Une alerte TED sur les codes de traduction</h3>
-        <ul><li>57 avis ouverts</li><li>19 portent sur autre chose : missions commerciales, voyages d’étude, un audioguide de musée</li><li>4 sont d’anciennes versions d’avis republiés</li><li>Chacun dans la langue de l’acheteur</li></ul>
-      </div>
-      <div class="side mine">
-        <h3>Cette liste</h3>
-        <ul><li>34 vrais appels d’offres de traduction et d’interprétation, plus 1 des portails britanniques</li><li>Résumés en anglais clair</li><li>Acheteur, date limite, montant et lots quand l’avis les indique</li><li>Uniquement la dernière version, avec des dates limites revérifiées chaque semaine</li></ul>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="band soft">
-  <div class="wrap">
-    <h2>Comment la liste est faite</h2>
-    <div class="steps">
-      <div class="step"><b>Collecte</b><span>Chaque semaine, mes scrapers relèvent tous les avis classés sous un code de traduction ou d’interprétation sur TED (UE et EEE), UK Find a Tender, Contracts Finder et SAM.gov.</span></div>
-      <div class="step"><b>Tri</b><span>J’écarte les avis qui portent sur autre chose et je garde la dernière version quand un acheteur republie.</span></div>
-      <div class="step"><b>Résumé</b><span>Le lundi, vous recevez un seul e-mail. Pour chaque appel d’offres : l’acheteur, la date limite, le montant et les lots quand l’avis les indique, et un lien vers l’avis officiel.</span></div>
-    </div>
-  </div>
-</div>
-
-<div class="band">
 <div class="wrap">
   <div class="duo">
   <section>
@@ -579,7 +633,6 @@
         <div class="proof">
           <div><b>10 décembre</b>la première agence a commencé à lire la liste</div>
           <div><b>2</b>agences la testent gratuitement aujourd’hui, en Finlande et en Irlande</div>
-          <div><b>4</b>sources : TED, Find a Tender, Contracts Finder, SAM.gov</div>
         </div>
         <p>Une question avant de vous abonner ? Écrivez-moi sur <a href='https://www.linkedin.com/in/realrakhat'>LinkedIn</a>.</p>
         <div class="links" dir="ltr">
@@ -593,25 +646,28 @@
 
   <section class="faq" id="faq">
     <h2>Questions</h2>
-    <details><summary>Qu’est-ce que Translation Tenders Weekly ?</summary><p>Un e-mail hebdomadaire payant pour les agences de traduction et d’interprétation. Il recense les appels d’offres publics ouverts sur TED, UK Find a Tender, Contracts Finder et SAM.gov, chacun résumé en anglais clair, avec l’acheteur, la date limite et le montant quand l’avis l’indique.</p></details>
-    <details><summary>Combien d’appels d’offres de traduction sont ouverts en ce moment ?</summary><p>Au 21 décembre 2026, 35 appels d’offres de traduction et d’interprétation étaient ouverts : 34 sur TED et 1 sur UK Find a Tender. Les 22 qui indiquent clairement un montant totalisent 58 M€.</p></details>
-    <details><summary>Combien coûte l’abonnement ?</summary><p>29 $ par mois. Les 7 premiers jours sont gratuits et il n’y a pas de durée minimale.</p></details>
     <details><summary>D’où viennent les appels d’offres ?</summary><p>Des portails officiels de marchés publics : TED (tous les pays de l’UE et de l’EEE, marchés au-dessus des seuils européens), UK Find a Tender et Contracts Finder, et SAM.gov aux États-Unis.</p></details>
     <details><summary>Couvrez-vous les portails nationaux ?</summary><p>Pas encore. Les petits marchés qu’un acheteur publie uniquement sur un portail national, sous les seuils européens, ne figurent pas dans la liste.</p></details>
-    <details><summary>Dans quelle langue est l’e-mail ?</summary><p>En anglais. Chaque appel d’offres est résumé en anglais clair, avec le titre original à côté.</p></details>
     <details><summary>Quels services sont couverts ?</summary><p>La traduction écrite et l’interprétation, y compris par téléphone, en visioconférence et en langue des signes. Le sous-titrage, la transcription et la relecture sont inclus quand l’acheteur les classe sous les mêmes codes.</p></details>
     <details><summary>Quand le paiement est-il prélevé ?</summary><p>Vous saisissez vos coordonnées de paiement au moment de l’abonnement. Le premier paiement de 29 $ est prélevé après les 7 jours gratuits, puis une fois par mois.</p></details>
     <details><summary>Comment arrêter ?</summary><p>Par carte : cliquez sur « Manage membership » dans votre reçu Gumroad. PayPal : ouvrez Paramètres, Paiements, Paiements automatiques. Il n’y a pas de durée minimale. Je n’utilise votre adresse e-mail que pour envoyer la liste.</p></details>
+    <details class="faq-more"><summary>Autres questions</summary>
+      <details><summary>Qu’est-ce que Translation Tenders Weekly ?</summary><p>Un e-mail hebdomadaire payant pour les agences de traduction et d’interprétation. Il recense les appels d’offres publics ouverts sur TED, UK Find a Tender, Contracts Finder et SAM.gov, chacun résumé en anglais clair, avec l’acheteur, la date limite et le montant quand l’avis l’indique.</p></details>
+      <details><summary>Combien d’appels d’offres de traduction sont ouverts en ce moment ?</summary><p>Au 21 décembre 2026, 35 appels d’offres de traduction et d’interprétation étaient ouverts : 34 sur TED et 1 sur UK Find a Tender. Les 22 qui indiquent clairement un montant totalisent 58 M€.</p></details>
+      <details><summary>Combien coûte l’abonnement ?</summary><p>29 $ par mois. Les 7 premiers jours sont gratuits et il n’y a pas de durée minimale.</p></details>
+      <details><summary>Dans quelle langue est l’e-mail ?</summary><p>En anglais. Chaque appel d’offres est résumé en anglais clair, avec le titre original à côté.</p></details>
+    </details>
   </section>
   </div>
 
   <div class="final">
+    <h2>La liste de lundi prochain, dans votre boîte mail</h2>
     <a class="cta" href="#subscribe" data-umami-event="cta-bottom">Essayer 7 jours gratuitement</a>
     <p>Ensuite 29 $ par mois. Résiliable à tout moment.</p>
   </div>
 </div>
 </div>
-<div class="wrap"><footer>Translation Tenders Weekly est réalisé par Rakhat Bugubayev. Données issues de TED, UK Find a Tender, Contracts Finder et SAM.gov. Les résumés sont fournis à titre indicatif : vérifiez l’avis officiel avant de soumissionner.</footer></div>
+<div class="wrap notes"><p>Le total additionne les 22 avis dont le montant est clair ; les autres devises sont converties aux taux de référence de la BCE du 10 décembre 2026. 34 des 35 appels d’offres viennent de TED et 1 de UK Find a Tender. SAM.gov comptait 2 avis américains ouverts, qui ne sont pas comptés ici. Le relevé couvre les avis TED publiés depuis le 6 novembre et les avis britanniques depuis le 6 novembre.</p><footer>Translation Tenders Weekly est réalisé par Rakhat Bugubayev. Données issues de TED, UK Find a Tender, Contracts Finder et SAM.gov. Les résumés sont fournis à titre indicatif : vérifiez l’avis officiel avant de soumissionner.</footer></div>
 </main>
 <div class="sticky" id="sticky"><a class="cta" href="#subscribe" data-umami-event="cta-sticky">Essayer 7 jours gratuitement</a></div>
 
