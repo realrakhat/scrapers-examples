@@ -378,7 +378,7 @@
      "name": "Comment arrêter ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Résiliez depuis votre compte PayPal ou Gumroad. Il n’y a pas de durée minimale. Je n’utilise votre adresse e-mail que pour envoyer la liste."
+      "text": "Par carte : cliquez sur « Manage membership » dans votre reçu Gumroad. PayPal : ouvrez Paramètres, Paiements, Paiements automatiques. Il n’y a pas de durée minimale. Je n’utilise votre adresse e-mail que pour envoyer la liste."
      }
     }
    ]
@@ -567,7 +567,7 @@
           <a class="btn primary" href="https://rakhatov3.gumroad.com/l/tenders">7 jours gratuits, paiement par carte</a>
           <a class="btn second" id="paypal-link" href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-9P625100D29035916NMP275Y">S’abonner avec PayPal</a>
           <div id="paypal-box" hidden></div>
-          <p class="pay-note">Même liste et même prix dans les deux cas. Vous saisissez vos coordonnées de paiement aujourd’hui et le premier paiement de 29 $ est prélevé après les 7 jours gratuits. Le paiement par carte passe par Gumroad.</p>
+          <p class="pay-note">Même liste et même prix dans les deux cas. Vous saisissez vos coordonnées de paiement aujourd’hui et le premier paiement de 29 $ est prélevé après les 7 jours gratuits. Le paiement par carte passe par Gumroad. Dans l’UE et au Royaume-Uni, Gumroad ajoute la TVA, sauf si vous saisissez votre numéro de TVA au moment du paiement.</p>
         </div>
       </div>
     </section>
@@ -607,7 +607,7 @@
     <details><summary>Dans quelle langue est l’e-mail ?</summary><p>En anglais. Chaque appel d’offres est résumé en anglais clair, avec le titre original à côté.</p></details>
     <details><summary>Quels services sont couverts ?</summary><p>La traduction écrite et l’interprétation, y compris par téléphone, en visioconférence et en langue des signes. Le sous-titrage, la transcription et la relecture sont inclus quand l’acheteur les classe sous les mêmes codes.</p></details>
     <details><summary>Quand le paiement est-il prélevé ?</summary><p>Vous saisissez vos coordonnées de paiement au moment de l’abonnement. Le premier paiement de 29 $ est prélevé après les 7 jours gratuits, puis une fois par mois.</p></details>
-    <details><summary>Comment arrêter ?</summary><p>Résiliez depuis votre compte PayPal ou Gumroad. Il n’y a pas de durée minimale. Je n’utilise votre adresse e-mail que pour envoyer la liste.</p></details>
+    <details><summary>Comment arrêter ?</summary><p>Par carte : cliquez sur « Manage membership » dans votre reçu Gumroad. PayPal : ouvrez Paramètres, Paiements, Paiements automatiques. Il n’y a pas de durée minimale. Je n’utilise votre adresse e-mail que pour envoyer la liste.</p></details>
   </section>
 
   <div class="final">
@@ -632,7 +632,7 @@
     if (d) d.textContent = 'Closed';
   });
 
-  var T = {"thanks_1": "Merci, votre abonnement est activé. Les 7 premiers jours sont gratuits, puis 29 $ par mois. Vous pouvez résilier à tout moment dans PayPal.", "thanks_2": "Dernière étape : indiquez-moi l’adresse e-mail qui doit recevoir la liste du lundi.", "thanks_btn": "Envoyer mon adresse e-mail"};
+  var T = {"thanks_1": "Merci, votre abonnement est activé. Les 7 premiers jours sont gratuits, puis 29 $ par mois. Vous pouvez résilier à tout moment dans PayPal.", "thanks_2": "Dernière étape : indiquez-moi l’adresse e-mail qui doit recevoir la liste. La première arrive sous un jour ouvré.", "thanks_btn": "Envoyer mon adresse e-mail"};
   var q = new URLSearchParams(location.search);
   var src = q.get('utm_source') || '';
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeIVQ_epYYnhEh0Q_LgeVso2cpjq4tJr6oXXksBDfOlewlBGA/viewform';

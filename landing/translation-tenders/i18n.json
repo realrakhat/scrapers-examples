@@ -45,7 +45,7 @@
   "plan_4": "No minimum term: stop any time",
   "btn_card": "Start 7 days free, pay by card",
   "btn_paypal": "Subscribe with PayPal",
-  "pay_note": "Same list and price either way. You enter payment details today and the first $29 is charged after the 7 free days. Card payments go through Gumroad.",
+  "pay_note": "Same list and price either way. You enter payment details today and the first $29 is charged after the 7 free days. Card payments go through Gumroad. In the EU and UK, Gumroad adds VAT unless you enter your VAT ID at checkout.",
   "maker_h2": "Who makes it",
   "maker_p1": "I'm Rakhat Bugubayev, an independent developer. I build and maintain {actors} public-data scrapers on Apify, including the TED and UK tender scrapers this list runs on.",
   "maker_p2": "The list is new, so here are the real numbers.",
@@ -89,12 +89,12 @@
    ],
    [
     "How do I stop?",
-    "Cancel in your PayPal or Gumroad account. There is no minimum term. I use your email only to send the list."
+    "Card: click \"Manage membership\" in your Gumroad receipt. PayPal: open Settings, Payments, Automatic payments. There is no minimum term. I use your email only to send the list."
    ]
   ],
   "footer": "Translation Tenders Weekly is made by Rakhat Bugubayev. Data from TED, UK Find a Tender, Contracts Finder and SAM.gov. Summaries are for convenience: check the official notice before you bid.",
   "thanks_1": "Thank you, you are subscribed. The first 7 days are free, then $29 a month. You can stop any time in PayPal.",
-  "thanks_2": "One last step: tell me which email should get Monday's list.",
+  "thanks_2": "One last step: tell me which email should get the list. The first one arrives within one working day.",
   "thanks_btn": "Send my email"
  },
  "fr": {
@@ -143,7 +143,7 @@
   "plan_4": "Sans engagement : résiliable à tout moment",
   "btn_card": "7 jours gratuits, paiement par carte",
   "btn_paypal": "S'abonner avec PayPal",
-  "pay_note": "Même liste et même prix dans les deux cas. Vous saisissez vos coordonnées de paiement aujourd'hui et le premier paiement de 29 $ est prélevé après les 7 jours gratuits. Le paiement par carte passe par Gumroad.",
+  "pay_note": "Même liste et même prix dans les deux cas. Vous saisissez vos coordonnées de paiement aujourd'hui et le premier paiement de 29 $ est prélevé après les 7 jours gratuits. Le paiement par carte passe par Gumroad. Dans l'UE et au Royaume-Uni, Gumroad ajoute la TVA, sauf si vous saisissez votre numéro de TVA au moment du paiement.",
   "maker_h2": "Qui fait cette liste",
   "maker_p1": "Je m'appelle Rakhat Bugubayev et je suis développeur indépendant. Je développe et maintiens {actors} scrapers de données publiques sur Apify, dont les scrapers d'appels d'offres TED et britanniques qui alimentent cette liste.",
   "maker_p2": "La liste est récente, alors voici les vrais chiffres.",
@@ -187,12 +187,12 @@
    ],
    [
     "Comment arrêter ?",
-    "Résiliez depuis votre compte PayPal ou Gumroad. Il n'y a pas de durée minimale. Je n'utilise votre adresse e-mail que pour envoyer la liste."
+    "Par carte : cliquez sur « Manage membership » dans votre reçu Gumroad. PayPal : ouvrez Paramètres, Paiements, Paiements automatiques. Il n'y a pas de durée minimale. Je n'utilise votre adresse e-mail que pour envoyer la liste."
    ]
   ],
   "footer": "Translation Tenders Weekly est réalisé par Rakhat Bugubayev. Données issues de TED, UK Find a Tender, Contracts Finder et SAM.gov. Les résumés sont fournis à titre indicatif : vérifiez l'avis officiel avant de soumissionner.",
   "thanks_1": "Merci, votre abonnement est activé. Les 7 premiers jours sont gratuits, puis 29 $ par mois. Vous pouvez résilier à tout moment dans PayPal.",
-  "thanks_2": "Dernière étape : indiquez-moi l'adresse e-mail qui doit recevoir la liste du lundi.",
+  "thanks_2": "Dernière étape : indiquez-moi l'adresse e-mail qui doit recevoir la liste. La première arrive sous un jour ouvré.",
   "thanks_btn": "Envoyer mon adresse e-mail"
  },
  "es": {
@@ -241,7 +241,7 @@
   "plan_4": "Sin plazo mínimo: cancela cuando quieras",
   "btn_card": "7 días gratis, pago con tarjeta",
   "btn_paypal": "Suscríbete con PayPal",
-  "pay_note": "La misma lista y el mismo precio con ambas opciones. Introduces los datos de pago hoy y el primer cobro de 29 USD se hace tras los 7 días gratis. El pago con tarjeta se hace a través de Gumroad.",
+  "pay_note": "La misma lista y el mismo precio con ambas opciones. Introduces los datos de pago hoy y el primer cobro de 29 USD se hace tras los 7 días gratis. El pago con tarjeta se hace a través de Gumroad. En la UE y el Reino Unido, Gumroad añade el IVA salvo que introduzcas tu número de IVA al pagar.",
   "maker_h2": "Quién hace la lista",
   "maker_p1": "Soy Rakhat Bugubayev, desarrollador independiente. Desarrollo y mantengo {actors} scrapers de datos públicos en Apify, entre ellos los de licitaciones de TED y del Reino Unido con los que se elabora esta lista.",
   "maker_p2": "La lista es nueva, así que aquí van las cifras reales.",
@@ -285,12 +285,12 @@
    ],
    [
     "¿Cómo cancelo?",
-    "Cancela desde tu cuenta de PayPal o Gumroad. No hay plazo mínimo. Uso tu correo solo para enviarte la lista."
+    "Con tarjeta: haz clic en «Manage membership» en tu recibo de Gumroad. PayPal: abre Configuración, Pagos, Pagos automáticos. No hay plazo mínimo. Uso tu correo solo para enviarte la lista."
    ]
   ],
   "footer": "Translation Tenders Weekly es un proyecto de Rakhat Bugubayev. Datos de TED, UK Find a Tender, Contracts Finder y SAM.gov. Los resúmenes son orientativos: consulta el anuncio oficial antes de presentar una oferta.",
   "thanks_1": "Gracias, ya tienes la suscripción activa. Los primeros 7 días son gratis y después son 29 USD al mes. Puedes cancelar cuando quieras en PayPal.",
-  "thanks_2": "Un último paso: dime a qué correo debe llegar la lista del lunes.",
+  "thanks_2": "Un último paso: dime a qué correo debe llegar la lista. La primera llega en el plazo de un día hábil.",
   "thanks_btn": "Enviar mi correo"
  },
  "ru": {
@@ -339,7 +339,7 @@
   "plan_4": "Без обязательного срока: отмена в любой момент",
   "btn_card": "7 дней бесплатно, оплата картой",
   "btn_paypal": "Подписаться через PayPal",
-  "pay_note": "Список и цена одинаковы в обоих вариантах. Платёжные данные вы вводите сегодня, а первые $29 списываются после 7 бесплатных дней. Оплата картой идёт через Gumroad.",
+  "pay_note": "Список и цена одинаковы в обоих вариантах. Платёжные данные вы вводите сегодня, а первые $29 списываются после 7 бесплатных дней. Оплата картой идёт через Gumroad. В ЕС и Великобритании Gumroad добавляет НДС, если при оплате не указан номер плательщика НДС (VAT ID).",
   "maker_h2": "Кто делает список",
   "maker_p1": "Меня зовут Рахат Бугубаев, я независимый разработчик. Я разрабатываю и поддерживаю {actors} {actors_word} открытых данных на Apify, включая парсеры тендеров TED и Великобритании, на которых работает этот список.",
   "maker_p2": "Список новый, поэтому вот честные цифры.",
@@ -383,12 +383,12 @@
    ],
    [
     "Как отменить?",
-    "Отмените подписку в своём аккаунте PayPal или Gumroad. Минимального срока нет. Ваш адрес я использую только для отправки списка."
+    "Карта: нажмите «Manage membership» в квитанции Gumroad. PayPal: откройте «Настройки», «Платежи», «Автоматические платежи». Обязательного срока нет. Ваш адрес я использую только для отправки списка."
    ]
   ],
   "footer": "Translation Tenders Weekly делает Рахат Бугубаев. Данные: TED, UK Find a Tender, Contracts Finder и SAM.gov. Сводки сделаны для удобства: перед подачей заявки сверяйтесь с официальным объявлением.",
   "thanks_1": "Спасибо, подписка оформлена. Первые 7 дней бесплатны, потом $29 в месяц. Отменить можно в любой момент в PayPal.",
-  "thanks_2": "Последний шаг: укажите адрес, на который присылать список по понедельникам.",
+  "thanks_2": "Последний шаг: укажите адрес, на который присылать список. Первый придёт в течение одного рабочего дня.",
   "thanks_btn": "Указать адрес"
  },
  "zh": {
@@ -437,7 +437,7 @@
   "plan_4": "无最低订阅期，可随时取消",
   "btn_card": "免费试用7天，银行卡支付",
   "btn_paypal": "用 PayPal 订阅",
-  "pay_note": "两种方式的清单和价格相同。您今天填写支付信息，7天免费期结束后扣取首笔29美元。银行卡支付通过 Gumroad 处理。",
+  "pay_note": "两种方式的清单和价格相同。您今天填写支付信息，7天免费期结束后扣取首笔29美元。银行卡支付通过 Gumroad 处理。在欧盟和英国，如未在结账时填写增值税号（VAT ID），Gumroad 会加收增值税。",
   "maker_h2": "谁在做这份清单",
   "maker_p1": "我是 Rakhat Bugubayev，一名独立开发者。我在 Apify 上开发并维护{actors}个公共数据抓取工具，其中包括支撑这份清单的 TED 和英国招标抓取工具。",
   "maker_p2": "这份清单刚起步，下面是真实数字。",
@@ -481,12 +481,12 @@
    ],
    [
     "如何取消？",
-    "在您的 PayPal 或 Gumroad 账户中取消即可。没有最低订阅期。您的邮箱只用于发送清单。"
+    "银行卡：在 Gumroad 收据中点击“Manage membership”。PayPal：依次打开“设置”“付款”“自动付款”。没有最低订阅期。您的邮箱只用于发送清单。"
    ]
   ],
   "footer": "Translation Tenders Weekly 由 Rakhat Bugubayev 制作。数据来自 TED、UK Find a Tender、Contracts Finder 和 SAM.gov。概述仅供参考，投标前请核对官方公告。",
   "thanks_1": "谢谢，订阅成功。前7天免费，之后每月29美元。您可以随时在 PayPal 中取消。",
-  "thanks_2": "最后一步：请告诉我周一的清单发到哪个邮箱。",
+  "thanks_2": "最后一步：请告诉我清单发到哪个邮箱。第一份清单会在一个工作日内送达。",
   "thanks_btn": "填写邮箱"
  },
  "ar": {
@@ -535,7 +535,7 @@
   "plan_4": "بلا مدة إلزامية: يمكنك الإلغاء في أي وقت",
   "btn_card": "7 أيام مجانًا، والدفع بالبطاقة",
   "btn_paypal": "الاشتراك عبر PayPal",
-  "pay_note": "القائمة نفسها والسعر نفسه في الحالتين. تُدخل بيانات الدفع اليوم، ويُخصم أول مبلغ (29 دولارًا) بعد انتهاء الأيام السبعة المجانية. الدفع بالبطاقة يتم عبر Gumroad.",
+  "pay_note": "القائمة نفسها والسعر نفسه في الحالتين. تُدخل بيانات الدفع اليوم، ويُخصم أول مبلغ (29 دولارًا) بعد انتهاء الأيام السبعة المجانية. الدفع بالبطاقة يتم عبر Gumroad. في الاتحاد الأوروبي والمملكة المتحدة يضيف Gumroad ضريبة القيمة المضافة ما لم تُدخل رقمك الضريبي (VAT ID) عند الدفع.",
   "maker_h2": "من يُعدّ هذه القائمة",
   "maker_p1": "أنا Rakhat Bugubayev، مطوّر مستقل. أطوّر وأصون {actors_tools} لجمع البيانات العامة على Apify، منها أداتا مناقصات TED والمملكة المتحدة اللتان تعتمد عليهما هذه القائمة.",
   "maker_p2": "القائمة جديدة، وهذه أرقامها الحقيقية.",
@@ -579,12 +579,12 @@
    ],
    [
     "كيف ألغي الاشتراك؟",
-    "ألغِ الاشتراك من حسابك في PayPal أو Gumroad. لا توجد مدة إلزامية. أستخدم بريدك الإلكتروني لإرسال القائمة فقط."
+    "بالبطاقة: انقر على «Manage membership» في إيصال Gumroad. عبر PayPal: افتح الإعدادات ثم المدفوعات ثم المدفوعات التلقائية. لا توجد مدة إلزامية. أستخدم بريدك الإلكتروني لإرسال القائمة فقط."
    ]
   ],
   "footer": "Translation Tenders Weekly من إعداد Rakhat Bugubayev. البيانات من TED و UK Find a Tender و Contracts Finder و SAM.gov. الملخّصات للتيسير فقط: راجع الإعلان الرسمي قبل تقديم العرض.",
   "thanks_1": "شكرًا، تم اشتراكك. أول 7 أيام مجانية، ثم 29 دولارًا شهريًا. يمكنك الإلغاء في أي وقت من PayPal.",
-  "thanks_2": "خطوة أخيرة: أخبرني بالبريد الإلكتروني الذي تريد أن تصله قائمة يوم الاثنين.",
+  "thanks_2": "خطوة أخيرة: أخبرني بالبريد الإلكتروني الذي تريد أن تصله القائمة. تصلك أول قائمة خلال يوم عمل واحد.",
   "thanks_btn": "إرسال بريدي الإلكتروني"
  }
 }

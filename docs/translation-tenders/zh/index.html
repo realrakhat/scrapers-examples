@@ -378,7 +378,7 @@
      "name": "如何取消？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "在您的 PayPal 或 Gumroad 账户中取消即可。没有最低订阅期。您的邮箱只用于发送清单。"
+      "text": "银行卡：在 Gumroad 收据中点击“Manage membership”。PayPal：依次打开“设置”“付款”“自动付款”。没有最低订阅期。您的邮箱只用于发送清单。"
      }
     }
    ]
@@ -567,7 +567,7 @@
           <a class="btn primary" href="https://rakhatov3.gumroad.com/l/tenders">免费试用7天，银行卡支付</a>
           <a class="btn second" id="paypal-link" href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-9P625100D29035916NMP275Y">用 PayPal 订阅</a>
           <div id="paypal-box" hidden></div>
-          <p class="pay-note">两种方式的清单和价格相同。您今天填写支付信息，7天免费期结束后扣取首笔29美元。银行卡支付通过 Gumroad 处理。</p>
+          <p class="pay-note">两种方式的清单和价格相同。您今天填写支付信息，7天免费期结束后扣取首笔29美元。银行卡支付通过 Gumroad 处理。在欧盟和英国，如未在结账时填写增值税号（VAT ID），Gumroad 会加收增值税。</p>
         </div>
       </div>
     </section>
@@ -607,7 +607,7 @@
     <details><summary>邮件是什么语言？</summary><p>英文。每个招标都用简明英文概述，并附原文标题。</p></details>
     <details><summary>涵盖哪些服务？</summary><p>笔译和口译，包括电话口译、视频口译和手语翻译。字幕、转写和校对在采购方归入相同代码时也会收录。</p></details>
     <details><summary>什么时候扣款？</summary><p>订阅时填写支付信息。7天免费期结束后扣取首笔29美元，之后每月一次。</p></details>
-    <details><summary>如何取消？</summary><p>在您的 PayPal 或 Gumroad 账户中取消即可。没有最低订阅期。您的邮箱只用于发送清单。</p></details>
+    <details><summary>如何取消？</summary><p>银行卡：在 Gumroad 收据中点击“Manage membership”。PayPal：依次打开“设置”“付款”“自动付款”。没有最低订阅期。您的邮箱只用于发送清单。</p></details>
   </section>
 
   <div class="final">
@@ -632,7 +632,7 @@
     if (d) d.textContent = 'Closed';
   });
 
-  var T = {"thanks_1": "谢谢，订阅成功。前7天免费，之后每月29美元。您可以随时在 PayPal 中取消。", "thanks_2": "最后一步：请告诉我周一的清单发到哪个邮箱。", "thanks_btn": "填写邮箱"};
+  var T = {"thanks_1": "谢谢，订阅成功。前7天免费，之后每月29美元。您可以随时在 PayPal 中取消。", "thanks_2": "最后一步：请告诉我清单发到哪个邮箱。第一份清单会在一个工作日内送达。", "thanks_btn": "填写邮箱"};
   var q = new URLSearchParams(location.search);
   var src = q.get('utm_source') || '';
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeIVQ_epYYnhEh0Q_LgeVso2cpjq4tJr6oXXksBDfOlewlBGA/viewform';

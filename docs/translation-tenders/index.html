@@ -378,7 +378,7 @@
      "name": "How do I stop?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Cancel in your PayPal or Gumroad account. There is no minimum term. I use your email only to send the list."
+      "text": "Card: click \"Manage membership\" in your Gumroad receipt. PayPal: open Settings, Payments, Automatic payments. There is no minimum term. I use your email only to send the list."
      }
     }
    ]
@@ -567,7 +567,7 @@
           <a class="btn primary" href="https://rakhatov3.gumroad.com/l/tenders">Start 7 days free, pay by card</a>
           <a class="btn second" id="paypal-link" href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-9P625100D29035916NMP275Y">Subscribe with PayPal</a>
           <div id="paypal-box" hidden></div>
-          <p class="pay-note">Same list and price either way. You enter payment details today and the first $29 is charged after the 7 free days. Card payments go through Gumroad.</p>
+          <p class="pay-note">Same list and price either way. You enter payment details today and the first $29 is charged after the 7 free days. Card payments go through Gumroad. In the EU and UK, Gumroad adds VAT unless you enter your VAT ID at checkout.</p>
         </div>
       </div>
     </section>
@@ -607,7 +607,7 @@
     <details><summary>What language is the email in?</summary><p>English. Each tender is summarised in plain English, with the original title next to it.</p></details>
     <details><summary>Which services are covered?</summary><p>Written translation and interpreting, including telephone, video and sign language interpreting. Subtitling, transcription and proofreading are included when the buyer files them under the same codes.</p></details>
     <details><summary>When am I charged?</summary><p>You enter payment details when you subscribe. The first $29 is charged after the 7 free days, then once a month.</p></details>
-    <details><summary>How do I stop?</summary><p>Cancel in your PayPal or Gumroad account. There is no minimum term. I use your email only to send the list.</p></details>
+    <details><summary>How do I stop?</summary><p>Card: click "Manage membership" in your Gumroad receipt. PayPal: open Settings, Payments, Automatic payments. There is no minimum term. I use your email only to send the list.</p></details>
   </section>
 
   <div class="final">
@@ -632,7 +632,7 @@
     if (d) d.textContent = 'Closed';
   });
 
-  var T = {"thanks_1": "Thank you, you are subscribed. The first 7 days are free, then $29 a month. You can stop any time in PayPal.", "thanks_2": "One last step: tell me which email should get Monday's list.", "thanks_btn": "Send my email"};
+  var T = {"thanks_1": "Thank you, you are subscribed. The first 7 days are free, then $29 a month. You can stop any time in PayPal.", "thanks_2": "One last step: tell me which email should get the list. The first one arrives within one working day.", "thanks_btn": "Send my email"};
   var q = new URLSearchParams(location.search);
   var src = q.get('utm_source') || '';
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeIVQ_epYYnhEh0Q_LgeVso2cpjq4tJr6oXXksBDfOlewlBGA/viewform';

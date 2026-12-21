@@ -378,7 +378,7 @@
      "name": "¿Cómo cancelo?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Cancela desde tu cuenta de PayPal o Gumroad. No hay plazo mínimo. Uso tu correo solo para enviarte la lista."
+      "text": "Con tarjeta: haz clic en «Manage membership» en tu recibo de Gumroad. PayPal: abre Configuración, Pagos, Pagos automáticos. No hay plazo mínimo. Uso tu correo solo para enviarte la lista."
      }
     }
    ]
@@ -567,7 +567,7 @@
           <a class="btn primary" href="https://rakhatov3.gumroad.com/l/tenders">7 días gratis, pago con tarjeta</a>
           <a class="btn second" id="paypal-link" href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-9P625100D29035916NMP275Y">Suscríbete con PayPal</a>
           <div id="paypal-box" hidden></div>
-          <p class="pay-note">La misma lista y el mismo precio con ambas opciones. Introduces los datos de pago hoy y el primer cobro de 29 USD se hace tras los 7 días gratis. El pago con tarjeta se hace a través de Gumroad.</p>
+          <p class="pay-note">La misma lista y el mismo precio con ambas opciones. Introduces los datos de pago hoy y el primer cobro de 29 USD se hace tras los 7 días gratis. El pago con tarjeta se hace a través de Gumroad. En la UE y el Reino Unido, Gumroad añade el IVA salvo que introduzcas tu número de IVA al pagar.</p>
         </div>
       </div>
     </section>
@@ -607,7 +607,7 @@
     <details><summary>¿En qué idioma llega el correo?</summary><p>En inglés. Cada licitación se resume en inglés sencillo, con el título original al lado.</p></details>
     <details><summary>¿Qué servicios se incluyen?</summary><p>Traducción escrita e interpretación, también telefónica, por vídeo y en lengua de signos. La subtitulación, la transcripción y la corrección se incluyen cuando el comprador las clasifica bajo los mismos códigos.</p></details>
     <details><summary>¿Cuándo se me cobra?</summary><p>Introduces los datos de pago al suscribirte. El primer cobro de 29 USD se hace tras los 7 días gratis y después una vez al mes.</p></details>
-    <details><summary>¿Cómo cancelo?</summary><p>Cancela desde tu cuenta de PayPal o Gumroad. No hay plazo mínimo. Uso tu correo solo para enviarte la lista.</p></details>
+    <details><summary>¿Cómo cancelo?</summary><p>Con tarjeta: haz clic en «Manage membership» en tu recibo de Gumroad. PayPal: abre Configuración, Pagos, Pagos automáticos. No hay plazo mínimo. Uso tu correo solo para enviarte la lista.</p></details>
   </section>
 
   <div class="final">
@@ -632,7 +632,7 @@
     if (d) d.textContent = 'Closed';
   });
 
-  var T = {"thanks_1": "Gracias, ya tienes la suscripción activa. Los primeros 7 días son gratis y después son 29 USD al mes. Puedes cancelar cuando quieras en PayPal.", "thanks_2": "Un último paso: dime a qué correo debe llegar la lista del lunes.", "thanks_btn": "Enviar mi correo"};
+  var T = {"thanks_1": "Gracias, ya tienes la suscripción activa. Los primeros 7 días son gratis y después son 29 USD al mes. Puedes cancelar cuando quieras en PayPal.", "thanks_2": "Un último paso: dime a qué correo debe llegar la lista. La primera llega en el plazo de un día hábil.", "thanks_btn": "Enviar mi correo"};
   var q = new URLSearchParams(location.search);
   var src = q.get('utm_source') || '';
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeIVQ_epYYnhEh0Q_LgeVso2cpjq4tJr6oXXksBDfOlewlBGA/viewform';
