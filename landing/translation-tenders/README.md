@@ -7,7 +7,6 @@ The page at https://realrakhat.github.io/scrapers-examples/translation-tenders/ 
 | `tenders.json` | What the page shows: the featured tenders and the week's numbers. Written by `build.py --data`; do not edit by hand and never put the full list here |
 | `i18n.json` | Page copy in six languages (en, fr, es, ru, zh, ar) with `{placeholders}` for numbers |
 | `page.html` | Layout and styles, shared by all languages |
-| `page-next.html` | A redesign waiting for approval. Only `--preview` builds it; the live page keeps `page.html`. To go live, move it over `page.html` and drop the old card markup in `build.py` |
 
 ```
 python3 build.py --data FILE  # new week: check the full data in FILE, rewrite tenders.json, build the live page
@@ -57,11 +56,11 @@ On github.io this is a project site, so crawlers do not read `robots.txt` and `l
 
 ## Visit counter
 
-The page has no visit counter yet. `page-next.html` is wired for Umami Cloud (no cookies, shows referrers and clicks): the hero, bottom and sticky buttons and both payment buttons carry `data-umami-event` names (`cta-top`, `cta-bottom`, `cta-sticky`, `pay-card`, `pay-paypal`). The script tag is added only when `UMAMI_ID` in `build.py` holds the website id from the Umami account; while it is empty, nothing is loaded.
+The page has no visit counter yet. `page.html` is wired for Umami Cloud (no cookies, shows referrers and clicks): the hero, bottom and sticky buttons and both payment buttons carry `data-umami-event` names (`cta-top`, `cta-bottom`, `cta-sticky`, `pay-card`, `pay-paypal`). The script tag is added only when `UMAMI_ID` in `build.py` holds the website id from the Umami account; while it is empty, nothing is loaded.
 
-## The waiting redesign (`page-next.html`)
+## How the page uses the week's data
 
-Its copy sits in `i18n.json` under keys that start with `n_`; the live page does not use them. The weekly numbers come from the same data as the live page:
+The look went live on 22 December 2026. Its copy sits in `i18n.json` under keys that start with `n_`, next to shared keys such as the price and the questions. Keys of the earlier look that the page no longer reads are still in the file.
 
 - Hero email: the fourth and fifth featured tenders as two rows. Sample: the first three featured tenders in full.
 - "TED lists N open notices": `raw`, `noise`, `dupes`, `from_ted` and `from_uk` from the run. A tile with a zero count is left out.

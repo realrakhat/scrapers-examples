@@ -8,8 +8,6 @@ Inputs:
                         Written by this script from the full data; do not edit it by hand.
   i18n.json             page copy per language, with {placeholders} for the numbers
   page.html             the layout
-  page-next.html        a redesign waiting for approval: only --preview builds it; the live
-                        page keeps page.html. Going live = move it over page.html.
 
 Every number on the page is computed here from the full data, so the headline, the tiles,
 the cards and the six language versions cannot disagree. The build stops if the data does
@@ -33,7 +31,7 @@ LIVE = SITE + "translation-tenders/"
 BRAND = "Translation Tenders Weekly"
 PRICE, PRICE_SHORT = "29.00", "29"
 YEAR_PRICE = "$" + str(int(PRICE_SHORT) * 12)   # a year of the list
-# page-next.html shows the "n_faq_fit" question first, then these (by position in the i18n "faq"
+# The page shows the "n_faq_fit" question first, then these (by position in the i18n "faq"
 # list: sources, services, when charged, how to stop); the rest sit under "More questions".
 FAQ_MAIN = (3, 6, 7, 8)
 UMAMI_ID = ""   # website id from cloud.umami.is; empty = no counter on the page
@@ -194,7 +192,7 @@ def summarise(data):
             "eu_bodies": sum(1 for t in tenders if t["country"] == "EU body"),
         },
         "featured": [dict(by_id[i], **({"new_this_week": True} if by_id[i] in new else {})) for i in data["featured"]],
-        # optional: the featured tender set next to the yearly price (page-next.html)
+        # optional: the featured tender set next to the yearly price 
         **({"example_id": data["example_id"]} if data.get("example_id") else {}),
     }
 
@@ -298,10 +296,7 @@ def main():
         sys.exit("build stopped: tenders.json holds the full list, and this repository is public. "
                  "Move the file out of the repository and run: python3 build.py --data <file>")
     i18n = json.loads((HERE / "i18n.json").read_text(encoding="utf-8"))
-    # A redesign waits in page-next.html: only --preview builds it, the live page keeps page.html
-    # until the new look is approved. Going live = move page-next.html over page.html.
-    nxt = preview and (HERE / "page-next.html").is_file()
-    tpl = (HERE / ("page-next.html" if nxt else "page.html")).read_text(encoding="utf-8")
+    tpl = (HERE / "page.html").read_text(encoding="utf-8")
     checked = data["checked"]
     featured = data["featured"]
     num = data["numbers"]
@@ -334,19 +329,9 @@ def main():
             out.append(f'<span class="chip">{e(t["tag"])}</span>')
         return "".join(out)
 
-    cards, items, mail = [], [], []
+    items = []
     for t in featured:
         k, v = value_text(t)
-        cards.append(
-            f'      <article class="card" data-deadline="{t["deadline"]}">\n'
-            f'        <div class="chips">{chips(t)}</div>\n'
-            f'        <h3>{e(t["title"])}</h3>\n'
-            f'        <div class="orig">{e(t["original"])}</div>\n'
-            f'        <p>{e(t["summary"])}</p>\n'
-            f'        <div class="facts"><span><span class="k">{k}</span><b>{e(v)}</b></span>'
-            f'<span><span class="k">Deadline</span><b>{en_short(t["deadline"])}</b></span>'
-            f'<a href="{e(url(t))}" rel="nofollow noopener">Official notice {e(t["id"])}</a></div>\n'
-            f'      </article>')
         items.append(
             f'      <article class="item" data-deadline="{t["deadline"]}">\n'
             f'        <div>\n'
@@ -360,13 +345,7 @@ def main():
             f'<span class="f"><span class="k">Deadline</span><b class="v">{en_short(t["deadline"])}</b></span>'
             f'<a href="{e(url(t))}" rel="nofollow noopener">Official notice {e(t["id"])}</a></div>\n'
             f'      </article>')
-    for t in featured[:3]:
-        _, v = value_text(t)
-        mail.append(f'            <div class="mail-item"><b>{e(t["title"])}</b>'
-                    f'<span>{e(v)} · deadline {en_short(t["deadline"])}</span></div>')
-
-
-    # page-next.html: the hero shows two tenders as rows of an email, the sample shows three in full,
+    # The hero shows two tenders as rows of an email, the sample shows three in full,
     # and one tender with a stated value stands next to the yearly price.
     sample = items[:3]
     hero_src = featured[3:5] if len(featured) >= 5 else featured[-2:]
@@ -390,8 +369,6 @@ def main():
     out_root = DOCS / base
     if about.get("photo") and not (DOCS / "translation-tenders" / about["photo"]).is_file():
         sys.exit(f"build stopped: photo {about['photo']} is not in docs/translation-tenders/")
-    face = ('<img class="face" src="{src}" alt="Rakhat Bugubayev" width="96" height="96" loading="lazy" decoding="async">' if about.get("photo")
-            else '<div class="face" aria-hidden="true">RB</div>')
 
     # Visit counter (Umami Cloud: no cookies, shows referrers and clicks on the payment buttons).
     # It stays off until UMAMI_ID holds the website id from the Umami account.
@@ -421,8 +398,8 @@ def main():
         if lang == "fr":
             text = {k: french_spaces(v) for k, v in text.items()}
             faq = [(french_spaces(q), french_spaces(a)) for q, a in faq]
-        # the new look adds one question about the full list and the list filtered for the agency
-        fit = [tuple(french_spaces(x) if lang == "fr" else x for x in s["n_faq_fit"])] if nxt else []
+        # the first question: the full list and the list filtered for the agency
+        fit = [tuple(french_spaces(x) if lang == "fr" else x for x in s["n_faq_fit"])]
 
         up = "../" if folder else ""
         switcher = "\n".join(
@@ -439,8 +416,8 @@ def main():
                                        for k, v in OG_LOCALES.items() if k != lang),
             "OG_IMAGE": LIVE + "og.png",
             "SWITCHER": switcher, "N": n, "TOTAL": french_spaces(loc_total(lang, millions)),
-            "TOTAL_EN": loc_total("en", millions), "REMOVED": removed, "MAIL_REST": n - len(mail),
-            "MAIL_ITEMS": "\n".join(mail), "CARDS": "\n".join(sample if nxt else cards), "MORE": n - len(sample),
+            "TOTAL_EN": loc_total("en", millions), "REMOVED": removed,
+            "CARDS": "\n".join(sample), "MORE": n - len(sample),
             "HERO_ITEMS": "\n".join(hero), "HERO_MORE": n - len(hero), "MAIL_DAY": en_short(checked, year=False),
             "RAW": raw, "FROM_TED": from_ted, "NOISE": noise, "DUPES": dupes, "YEAR_PRICE": YEAR_PRICE, **roi,
             "FAQ_MAIN": "\n".join(f"    <details><summary>{q}</summary><p>{a}</p></details>"
@@ -450,12 +427,9 @@ def main():
             "FAQ_MORE": "\n".join(f"      <details><summary>{q}</summary><p>{a}</p></details>"
                                   for i, (q, a) in enumerate(faq) if i not in FAQ_MAIN),
             "ANALYTICS": analytics,
-            "MAIL_CAPTION": f'        <p class="mail-caption">{text["mail_caption"]}</p>' if text["mail_caption"] else "",
-            # the new look shows initials until a brighter photo arrives
-            "FACE": ('<div class="face" aria-hidden="true">RB</div>' if nxt else
-                     face.format(src=e(up + ("../" if preview else "") + about["photo"])) if about.get("photo") else face),
+            # initials until a brighter photo arrives (the dark one is still in docs/ for search engines)
+            "FACE": '<div class="face" aria-hidden="true">RB</div>',
             "FIRST_JOINED": loc_date(lang, about["first_joined"], year=False), "AGENCIES": about["agencies"],
-            "FAQ_HTML": "\n".join(f"    <details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq),
             "JSONLD": json.dumps(json_ld(html_lang, SITE + base + folder, text, fit + faq, checked, about),
                                  ensure_ascii=False, indent=1).replace("</", "<\\/"),
             "JS_STRINGS": json.dumps({k: text[k] for k in ("thanks_1", "thanks_2", "thanks_btn")}, ensure_ascii=False),
