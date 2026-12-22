@@ -53,8 +53,8 @@
   "proof_3": "sources: TED, Find a Tender, Contracts Finder, SAM.gov",
   "contact": "Questions before you subscribe? Message me on <a href='https://www.linkedin.com/in/realrakhat'>LinkedIn</a>.",
   "faq_h2": "Questions",
-  "n_h1": "Stop searching TED. Get this week's <span class='n'>translation tenders</span> in one email.",
-  "n_lead": "{n} open now, worth {total} where the buyer states a value. Each one in plain English: buyer, deadline, value and official link.",
+  "n_h1": "Stop searching TED. Get the <span class='n'>translation tenders</span> that fit your agency, in one email.",
+  "n_lead": "Tell me which countries you bid in and your language pairs. Every Monday you get the open tenders that match, in plain English, each with one line on why it fits.",
   "n_cta": "Start my 7 free days",
   "n_pain_h2": "TED lists {raw} open notices under the translation codes. <span class='hl'>{waste} of them are not what you need.</span>",
   "n_pain_sub": "Counted on {checked}. You only find out which by opening each one, and each is written in the buyer's language.",
@@ -62,13 +62,13 @@
   "n_pain_noise": "Buy something else, not translation",
   "n_pain_dupes": "Older copies of republished notices",
   "n_gain_h2": "One email instead of the weekly search",
-  "n_gain_1_t": "Skip the sorting",
-  "n_gain_1": "The notices that buy something else and the older copies are gone before the email reaches you.",
+  "n_gain_1_t": "Only what fits your agency",
+  "n_gain_1": "Reply to your first email with your countries, language pairs and, if you like, a minimum contract value. From the next Monday you get only the tenders that match.",
   "n_gain_2_t": "Decide at a glance",
   "n_gain_2": "Each tender is summarised in plain English: buyer, deadline, value and lots where the notice states them.",
-  "n_gain_3_t": "Only tenders still open",
-  "n_gain_3": "You get the latest version of each notice, and the deadlines are re-checked every week before the email goes out.",
-  "n_sample_sub": "{sample_n} of this week's {n} tenders, as they arrive. Values are as stated by the buyer.",
+  "n_gain_3_t": "Only real, open tenders",
+  "n_gain_3": "Notices that buy something else and older copies are removed, and the deadlines are re-checked every week before the email goes out.",
+  "n_sample_sub": "Your first email is the week's full list. Here are {sample_n} of this week's {n} tenders, as they arrive. Values are as stated by the buyer.",
   "n_roi_h2": "One tender next to a year of the list",
   "n_roi_label": "From this week's list",
   "n_roi_year": "a year of this list",
@@ -76,7 +76,7 @@
   "n_faq_more": "More questions",
   "n_final_h2": "Next Monday's list, in your inbox",
   "n_eyebrow": "For translation and interpreting agencies · checked {checked}",
-  "n_pain_plus": "Plus {from_uk} from the UK portals: the {n} in your email.",
+  "n_pain_plus": "Plus {from_uk} from the UK portals: the {n} in this week's full list.",
   "faq": [
    [
     "What is Translation Tenders Weekly?",
@@ -118,7 +118,13 @@
   "footer": "Translation Tenders Weekly is made by Rakhat Bugubayev. Data from TED, UK Find a Tender, Contracts Finder and SAM.gov. Summaries are for convenience: check the official notice before you bid.",
   "thanks_1": "Thank you, you are subscribed. The first 7 days are free, then $29 a month. You can stop any time in PayPal.",
   "thanks_2": "One last step: tell me which email should get the list. The first one arrives within one working day.",
-  "thanks_btn": "Send my email"
+  "thanks_btn": "Send my email",
+  "n_plan_1": "One email every Monday, in English. The first is the full list: {n} tenders this week",
+  "n_plan_2": "Name your countries and language pairs and you get only the tenders that fit, each with a line on why",
+  "n_faq_fit": [
+   "Do I get the full list or only the tenders that fit me?",
+   "Your first email is the week's full list. Reply with the countries you bid in, your language pairs and, if you like, a minimum contract value. From the next Monday you get only the tenders that fit, each with one line on why. In a week with nothing new for you, you get a short note that says so. If you don't reply, you keep getting the full list every Monday. Reply to any email to change the filter."
+  ]
  },
  "fr": {
   "meta_title": "Appels d'offres de traduction : UE, Royaume-Uni, États-Unis",
@@ -174,8 +180,8 @@
   "proof_3": "sources : TED, Find a Tender, Contracts Finder, SAM.gov",
   "contact": "Une question avant de vous abonner ? Écrivez-moi sur <a href='https://www.linkedin.com/in/realrakhat'>LinkedIn</a>.",
   "faq_h2": "Questions",
-  "n_h1": "Arrêtez de fouiller TED. Recevez <span class='n'>les appels d'offres de traduction</span> de la semaine dans un seul e-mail.",
-  "n_lead": "{n} ouverts en ce moment, {total} de montants annoncés. Chacun résumé en anglais clair : acheteur, date limite, montant et lien vers l'avis officiel.",
+  "n_h1": "Arrêtez de fouiller TED. Recevez <span class='n'>les appels d'offres de traduction</span> adaptés à votre agence, dans un seul e-mail.",
+  "n_lead": "Indiquez vos pays et vos paires de langues. Chaque lundi, vous recevez les appels d'offres ouverts qui y correspondent, résumés en anglais clair, chacun avec une ligne qui explique pourquoi il vous convient.",
   "n_cta": "Essayer 7 jours gratuitement",
   "n_pain_h2": "TED affiche {raw} avis ouverts sous les codes de traduction. <span class='hl'>{waste} ne vous servent à rien.</span>",
   "n_pain_sub": "Décompte du {checked}. Pour savoir lesquels, il faut ouvrir chaque avis, rédigé dans la langue de l'acheteur.",
@@ -183,13 +189,13 @@
   "n_pain_noise": "Portent sur autre chose que la traduction",
   "n_pain_dupes": "Anciennes versions d'avis republiés",
   "n_gain_h2": "Un seul e-mail au lieu de la recherche hebdomadaire",
-  "n_gain_1_t": "Fini le tri",
-  "n_gain_1": "Les avis qui portent sur autre chose et les anciennes versions sont écartés avant l'envoi.",
+  "n_gain_1_t": "Seulement ce qui convient à votre agence",
+  "n_gain_1": "Répondez au premier e-mail en indiquant vos pays, vos paires de langues et, si vous le souhaitez, un montant minimum de marché. Dès le lundi suivant, vous ne recevez que les appels d'offres qui y correspondent.",
   "n_gain_2_t": "Décidez d'un coup d'œil",
   "n_gain_2": "Chaque appel d'offres est résumé en anglais clair : acheteur, date limite, montant et lots quand l'avis les indique.",
-  "n_gain_3_t": "Uniquement des appels d'offres encore ouverts",
-  "n_gain_3": "Vous recevez la dernière version de chaque avis, et les dates limites sont revérifiées chaque semaine avant l'envoi.",
-  "n_sample_sub": "{sample_n} des {n} appels d'offres de cette semaine, tels qu'ils arrivent. Les montants sont ceux annoncés par l'acheteur. La liste est rédigée en anglais.",
+  "n_gain_3_t": "Uniquement de vrais appels d'offres encore ouverts",
+  "n_gain_3": "Les avis qui portent sur autre chose et les anciennes versions sont écartés, et les dates limites sont revérifiées chaque semaine avant l'envoi.",
+  "n_sample_sub": "Votre premier e-mail est la liste complète de la semaine. Voici {sample_n} des {n} appels d'offres de cette semaine, tels qu'ils arrivent. Les montants sont ceux annoncés par l'acheteur. La liste est rédigée en anglais.",
   "n_roi_h2": "Un appel d'offres face à un an d'abonnement",
   "n_roi_label": "Dans la liste de cette semaine",
   "n_roi_year": "un an d'abonnement",
@@ -197,7 +203,7 @@
   "n_faq_more": "Autres questions",
   "n_final_h2": "La liste de lundi prochain, dans votre boîte mail",
   "n_eyebrow": "Pour les agences de traduction et d'interprétation · vérifié le {checked}",
-  "n_pain_plus": "Plus {from_uk} des portails britanniques : les {n} de votre e-mail.",
+  "n_pain_plus": "Plus {from_uk} des portails britanniques : les {n} de la liste complète de la semaine.",
   "faq": [
    [
     "Qu'est-ce que Translation Tenders Weekly ?",
@@ -239,7 +245,13 @@
   "footer": "Translation Tenders Weekly est réalisé par Rakhat Bugubayev. Données issues de TED, UK Find a Tender, Contracts Finder et SAM.gov. Les résumés sont fournis à titre indicatif : vérifiez l'avis officiel avant de soumissionner.",
   "thanks_1": "Merci, votre abonnement est activé. Les 7 premiers jours sont gratuits, puis 29 $ par mois. Vous pouvez résilier à tout moment dans PayPal.",
   "thanks_2": "Dernière étape : indiquez-moi l'adresse e-mail qui doit recevoir la liste. La première arrive sous un jour ouvré.",
-  "thanks_btn": "Envoyer mon adresse e-mail"
+  "thanks_btn": "Envoyer mon adresse e-mail",
+  "n_plan_1": "Un e-mail chaque lundi, en anglais. Le premier est la liste complète de la semaine : {n} appels d'offres cette semaine",
+  "n_plan_2": "Indiquez vos pays et vos paires de langues : vous ne recevez que les appels d'offres qui y correspondent, chacun avec une ligne d'explication",
+  "n_faq_fit": [
+   "Est-ce que je reçois la liste complète ou seulement les appels d'offres qui me conviennent ?",
+   "Votre premier e-mail est la liste complète de la semaine. Répondez en indiquant vos pays, vos paires de langues et, si vous le souhaitez, un montant minimum de marché. Dès le lundi suivant, vous ne recevez que les appels d'offres qui y correspondent, chacun avec une ligne qui explique pourquoi. Les semaines sans nouveauté pour vous, vous recevez un court message pour vous le signaler. Si vous ne répondez pas, vous continuez à recevoir la liste complète chaque lundi. Pour modifier le filtre, répondez à n'importe quel e-mail."
+  ]
  },
  "es": {
   "meta_title": "Licitaciones públicas de traducción: UE, Reino Unido y EE. UU.",
@@ -295,8 +307,8 @@
   "proof_3": "fuentes: TED, Find a Tender, Contracts Finder, SAM.gov",
   "contact": "¿Dudas antes de suscribirte? Escríbeme por <a href='https://www.linkedin.com/in/realrakhat'>LinkedIn</a>.",
   "faq_h2": "Preguntas",
-  "n_h1": "Deja de buscar en TED. Recibe <span class='n'>las licitaciones de traducción</span> de la semana en un solo correo.",
-  "n_lead": "{n} abiertas ahora, {total} en importes declarados. Cada una resumida en inglés sencillo: comprador, plazo, importe y enlace al anuncio oficial.",
+  "n_h1": "Deja de buscar en TED. Recibe <span class='n'>las licitaciones de traducción</span> que encajan con tu agencia, en un solo correo.",
+  "n_lead": "Dime tus países y pares de idiomas. Cada lunes recibes las licitaciones abiertas que encajan, resumidas en inglés sencillo, cada una con una línea que explica por qué.",
   "n_cta": "Empieza con 7 días gratis",
   "n_pain_h2": "TED muestra {raw} anuncios abiertos con los códigos de traducción. <span class='hl'>{waste} no te sirven.</span>",
   "n_pain_sub": "Recuento del {checked}. Para saber cuáles, hay que abrir cada anuncio, escrito en el idioma del comprador.",
@@ -304,13 +316,13 @@
   "n_pain_noise": "Compran otra cosa, no traducción",
   "n_pain_dupes": "Versiones antiguas de anuncios que se volvieron a publicar",
   "n_gain_h2": "Un solo correo en lugar de la búsqueda semanal",
-  "n_gain_1_t": "Sin filtrar a mano",
-  "n_gain_1": "Los anuncios que compran otra cosa y las versiones antiguas se descartan antes de que te llegue el correo.",
+  "n_gain_1_t": "Solo lo que encaja con tu agencia",
+  "n_gain_1": "Responde al primer correo con tus países, tus pares de idiomas y, si quieres, un importe mínimo de contrato. Desde el lunes siguiente recibes solo las licitaciones que encajan.",
   "n_gain_2_t": "Decide de un vistazo",
   "n_gain_2": "Cada licitación viene resumida en inglés sencillo: comprador, plazo, importe y lotes cuando el anuncio los indica.",
-  "n_gain_3_t": "Solo licitaciones aún abiertas",
-  "n_gain_3": "Recibes la última versión de cada anuncio, y los plazos se revisan cada semana antes del envío.",
-  "n_sample_sub": "{sample_n} de las {n} licitaciones de esta semana, tal como llegan. Los importes son los que indica el comprador. La lista está escrita en inglés.",
+  "n_gain_3_t": "Solo licitaciones reales y aún abiertas",
+  "n_gain_3": "Los anuncios que compran otra cosa y las versiones antiguas se descartan, y los plazos se revisan cada semana antes del envío.",
+  "n_sample_sub": "Tu primer correo es la lista completa de la semana. Aquí van {sample_n} de las {n} licitaciones de esta semana, tal como llegan. Los importes son los que indica el comprador. La lista está escrita en inglés.",
   "n_roi_h2": "Una licitación frente a un año de suscripción",
   "n_roi_label": "En la lista de esta semana",
   "n_roi_year": "un año de suscripción",
@@ -318,7 +330,7 @@
   "n_faq_more": "Más preguntas",
   "n_final_h2": "La lista del próximo lunes, en tu correo",
   "n_eyebrow": "Para agencias de traducción e interpretación · revisado el {checked}",
-  "n_pain_plus": "Más {from_uk} de los portales británicos: las {n} de tu correo.",
+  "n_pain_plus": "Más {from_uk} de los portales británicos: las {n} de la lista completa de la semana.",
   "faq": [
    [
     "¿Qué es Translation Tenders Weekly?",
@@ -360,7 +372,13 @@
   "footer": "Translation Tenders Weekly es un proyecto de Rakhat Bugubayev. Datos de TED, UK Find a Tender, Contracts Finder y SAM.gov. Los resúmenes son orientativos: consulta el anuncio oficial antes de presentar una oferta.",
   "thanks_1": "Gracias, ya tienes la suscripción activa. Los primeros 7 días son gratis y después son 29 USD al mes. Puedes cancelar cuando quieras en PayPal.",
   "thanks_2": "Un último paso: dime a qué correo debe llegar la lista. La primera llega en el plazo de un día hábil.",
-  "thanks_btn": "Enviar mi correo"
+  "thanks_btn": "Enviar mi correo",
+  "n_plan_1": "Un correo cada lunes, en inglés. El primero es la lista completa de la semana: {n} licitaciones esta semana",
+  "n_plan_2": "Dime tus países y pares de idiomas y recibes solo las licitaciones que encajan, cada una con una línea que explica por qué",
+  "n_faq_fit": [
+   "¿Recibo la lista completa o solo las licitaciones que me encajan?",
+   "Tu primer correo es la lista completa de la semana. Responde con tus países, tus pares de idiomas y, si quieres, un importe mínimo de contrato. Desde el lunes siguiente recibes solo las licitaciones que encajan, cada una con una línea que explica por qué. Si una semana no hay nada nuevo para ti, recibes un aviso breve. Si no respondes, sigues recibiendo la lista completa cada lunes. Para cambiar el filtro, responde a cualquier correo."
+  ]
  },
  "ru": {
   "meta_title": "Тендеры на перевод: госзакупки ЕС, Великобритании и США",
@@ -416,8 +434,8 @@
   "proof_3": "источника: TED, Find a Tender, Contracts Finder, SAM.gov",
   "contact": "Есть вопросы до подписки? Напишите мне в <a href='https://www.linkedin.com/in/realrakhat'>LinkedIn</a>.",
   "faq_h2": "Вопросы",
-  "n_h1": "Хватит искать на TED. <span class='n'>Тендеры на перевод</span> за неделю приходят одним письмом.",
-  "n_lead": "Сейчас открыто {n}, заявленная сумма: {total}. Каждый тендер изложен на простом английском: заказчик, срок подачи заявок, сумма и ссылка на официальное объявление.",
+  "n_h1": "Хватит искать на TED. <span class='n'>Тендеры на перевод</span> под ваше бюро приходят одним письмом.",
+  "n_lead": "Назовите нужные страны и языковые пары. Каждый понедельник приходят подходящие открытые тендеры на простом английском, у каждого строка о том, почему он вам подходит.",
   "n_cta": "Начать: 7 дней бесплатно",
   "n_pain_h2": "На TED по кодам перевода открыто объявлений: {raw}. <span class='hl'>Лишних среди них: {waste}.</span>",
   "n_pain_sub": "Подсчёт на {checked}. Чтобы понять, какие именно, приходится открывать каждое объявление, а каждое написано на языке заказчика.",
@@ -425,13 +443,13 @@
   "n_pain_noise": "Другие закупки, не перевод",
   "n_pain_dupes": "Старые копии повторно опубликованных объявлений",
   "n_gain_h2": "Одно письмо вместо еженедельного поиска",
-  "n_gain_1_t": "Не нужно отсеивать",
-  "n_gain_1": "Объявления о других закупках и старые копии убраны до того, как письмо придёт к вам.",
+  "n_gain_1_t": "Только то, что подходит вашему бюро",
+  "n_gain_1": "Ответьте на первое письмо: назовите нужные страны, языковые пары и, если хотите, минимальную сумму контракта. Со следующего понедельника приходят только подходящие тендеры.",
   "n_gain_2_t": "Понятно с первого взгляда",
   "n_gain_2": "Каждый тендер изложен на простом английском: заказчик, срок подачи заявок, сумма и лоты, если они есть в объявлении.",
-  "n_gain_3_t": "Только открытые тендеры",
-  "n_gain_3": "В письме последняя версия каждого объявления, а сроки подачи заявок сверяются каждую неделю перед отправкой.",
-  "n_sample_sub": "Тендеры этой недели: показаны {sample_n} из {n}, в том виде, в каком приходят в письме. Суммы указаны так, как их назвал заказчик. Список приходит на английском.",
+  "n_gain_3_t": "Только настоящие открытые тендеры",
+  "n_gain_3": "Объявления о других закупках и старые копии убраны, а сроки подачи заявок сверяются каждую неделю перед отправкой.",
+  "n_sample_sub": "Первое письмо: полный список недели. Здесь показаны тендеры этой недели, {sample_n} из {n}, в том виде, в каком приходят в письме. Суммы указаны так, как их назвал заказчик. Список приходит на английском.",
   "n_roi_h2": "Один тендер против года подписки",
   "n_roi_label": "Из списка этой недели",
   "n_roi_year": "год подписки",
@@ -439,7 +457,7 @@
   "n_faq_more": "Ещё вопросы",
   "n_final_h2": "Список следующего понедельника у вас в почте",
   "n_eyebrow": "Для бюро письменного и устного перевода · проверено {checked}",
-  "n_pain_plus": "Плюс {from_uk} с британских порталов: всего в письме {n}.",
+  "n_pain_plus": "Плюс {from_uk} с британских порталов: всего в полном списке недели {n}.",
   "faq": [
    [
     "Что такое Translation Tenders Weekly?",
@@ -481,7 +499,13 @@
   "footer": "Translation Tenders Weekly делает Рахат Бугубаев. Данные: TED, UK Find a Tender, Contracts Finder и SAM.gov. Сводки сделаны для удобства: перед подачей заявки сверяйтесь с официальным объявлением.",
   "thanks_1": "Спасибо, подписка оформлена. Первые 7 дней бесплатны, потом $29 в месяц. Отменить можно в любой момент в PayPal.",
   "thanks_2": "Последний шаг: укажите адрес, на который присылать список. Первый придёт в течение одного рабочего дня.",
-  "thanks_btn": "Указать адрес"
+  "thanks_btn": "Указать адрес",
+  "n_plan_1": "Одно письмо каждый понедельник, на английском. Первое: полный список недели, сейчас в нём {n} {tenders_word}",
+  "n_plan_2": "Назовёте нужные страны и языковые пары, и будут приходить только подходящие тендеры, у каждого строка о том, почему он подходит",
+  "n_faq_fit": [
+   "Я получаю полный список или только подходящие мне тендеры?",
+   "Первое письмо: полный список недели. Ответьте на него: назовите нужные страны, языковые пары и, если хотите, минимальную сумму контракта. Со следующего понедельника приходят только подходящие тендеры, у каждого строка о том, почему он вам подходит. Если за неделю для вас ничего нового нет, придёт короткое письмо об этом. Если не ответите, каждый понедельник будет приходить полный список. Чтобы изменить отбор, ответьте на любое письмо."
+  ]
  },
  "zh": {
   "meta_title": "翻译招标：欧盟、英国和美国笔译与口译公共采购每周清单",
@@ -537,8 +561,8 @@
   "proof_3": "个来源：TED、Find a Tender、Contracts Finder、SAM.gov",
   "contact": "订阅前有疑问？请在 <a href='https://www.linkedin.com/in/realrakhat'>LinkedIn</a> 上给我发消息。",
   "faq_h2": "常见问题",
-  "n_h1": "不必再逐条翻查 TED。<span class='n'>本周的翻译招标</span>，一封邮件送达。",
-  "n_lead": "目前有{n}个招标未截止，已注明金额合计{total}。每个招标都用简明英文概述：采购方、截止日期、金额和官方公告链接。",
+  "n_h1": "不必再逐条翻查 TED。适合贵机构的<span class='n'>翻译招标</span>，一封邮件送达。",
+  "n_lead": "告诉我您关注的国家和语言对。每周一，您会收到符合条件的未截止招标，用简明英文概述，每个都附一句说明为何适合您。",
   "n_cta": "免费试用7天",
   "n_pain_h2": "TED 上翻译类代码下有{raw}条未截止公告。<span class='hl'>其中{waste}条不是您要找的。</span>",
   "n_pain_sub": "统计日期：{checked}。要知道是哪些，只能逐条打开，而每条公告都使用采购方的语言。",
@@ -546,13 +570,13 @@
   "n_pain_noise": "采购的是其他内容，不是翻译",
   "n_pain_dupes": "重新发布公告的旧版本",
   "n_gain_h2": "一封邮件，代替每周的搜索",
-  "n_gain_1_t": "不用自己筛选",
-  "n_gain_1": "采购其他内容的公告和旧版本，在邮件发出前就已剔除。",
+  "n_gain_1_t": "只收适合贵机构的招标",
+  "n_gain_1": "回复第一封邮件，告诉我您关注的国家、语言对，以及（如有需要）最低合同金额。从下一个周一起，您只会收到符合条件的招标。",
   "n_gain_2_t": "一眼就能判断",
   "n_gain_2": "每个招标都用简明英文概述：采购方、截止日期，以及公告注明的金额和标段。",
-  "n_gain_3_t": "只有尚未截止的招标",
-  "n_gain_3": "您收到的是每条公告的最新版本，截止日期每周在发信前复核。",
-  "n_sample_sub": "本周{n}个招标中的{sample_n}个，按邮件原样展示。金额为采购方公告所列。清单以英文撰写。",
+  "n_gain_3_t": "只有真实且未截止的招标",
+  "n_gain_3": "采购其他内容的公告和旧版本已被剔除，截止日期每周在发信前复核。",
+  "n_sample_sub": "第一封邮件是本周完整清单。这里展示本周{n}个招标中的{sample_n}个，按邮件原样呈现。金额为采购方公告所列。清单以英文撰写。",
   "n_roi_h2": "一个招标，对比一年的订阅费",
   "n_roi_label": "来自本周清单",
   "n_roi_year": "一年的订阅费",
@@ -560,7 +584,7 @@
   "n_faq_more": "更多问题",
   "n_final_h2": "下周一的清单，直接送到您的邮箱",
   "n_eyebrow": "面向笔译与口译机构 · 核对日期：{checked}",
-  "n_pain_plus": "另有{from_uk}个来自英国门户：您邮件里共{n}个。",
+  "n_pain_plus": "另有{from_uk}个来自英国门户：本周完整清单共{n}个。",
   "faq": [
    [
     "Translation Tenders Weekly 是什么？",
@@ -602,7 +626,13 @@
   "footer": "Translation Tenders Weekly 由 Rakhat Bugubayev 制作。数据来自 TED、UK Find a Tender、Contracts Finder 和 SAM.gov。概述仅供参考，投标前请核对官方公告。",
   "thanks_1": "谢谢，订阅成功。前7天免费，之后每月29美元。您可以随时在 PayPal 中取消。",
   "thanks_2": "最后一步：请告诉我清单发到哪个邮箱。第一份清单会在一个工作日内送达。",
-  "thanks_btn": "填写邮箱"
+  "thanks_btn": "填写邮箱",
+  "n_plan_1": "每周一发送一封英文邮件。第一封是当周完整清单：本周共{n}个招标",
+  "n_plan_2": "告诉我您关注的国家和语言对，之后您只会收到符合条件的招标，每个都附一句说明为何适合您",
+  "n_faq_fit": [
+   "我收到的是完整清单，还是只有适合我的招标？",
+   "第一封邮件是本周完整清单。回复邮件，告诉我您关注的国家、语言对，以及（如有需要）最低合同金额。从下一个周一起，您只会收到符合条件的招标，每个都附一句说明为何适合您。如果某一周没有适合您的新招标，您会收到一封简短的说明邮件。如果您不回复，每周一仍会收到完整清单。想调整筛选条件，回复任意一封邮件即可。"
+  ]
  },
  "ar": {
   "meta_title": "مناقصات الترجمة أسبوعيًا: الاتحاد الأوروبي وبريطانيا والولايات المتحدة",
@@ -658,8 +688,8 @@
   "proof_3": "مصادر: TED و Find a Tender و Contracts Finder و SAM.gov",
   "contact": "لديك سؤال قبل الاشتراك؟ راسلني على <a href='https://www.linkedin.com/in/realrakhat'>LinkedIn</a>.",
   "faq_h2": "أسئلة شائعة",
-  "n_h1": "توقّف عن البحث في TED. <span class='n'>مناقصات الترجمة</span> لهذا الأسبوع تصلك في رسالة واحدة.",
-  "n_lead": "المفتوح الآن: {n}، ومجموع القيم المعلنة {total}. كل مناقصة ملخّصة بإنجليزية مبسّطة: الجهة المشترية، والموعد النهائي، والقيمة، ورابط الإعلان الرسمي.",
+  "n_h1": "توقّف عن البحث في TED. <span class='n'>مناقصات الترجمة</span> المناسبة لمكتبك تصلك في رسالة واحدة.",
+  "n_lead": "أخبرني ببلدانك وأزواج اللغات التي تعمل بها. كل يوم اثنين تصلك المناقصات المفتوحة المناسبة ملخّصة بإنجليزية مبسّطة، ومع كل مناقصة سطر يوضّح سبب ملاءمتها لك.",
   "n_cta": "جرّب مجانًا لمدة 7 أيام",
   "n_pain_h2": "عدد الإعلانات المفتوحة في TED تحت رموز الترجمة: {raw}. <span class='hl'>ما لا يفيدك منها: {waste}.</span>",
   "n_pain_sub": "تاريخ العدّ: {checked}. ولمعرفة أيّها لا بد من فتح كل إعلان، وكل إعلان مكتوب بلغة الجهة المشترية.",
@@ -667,13 +697,13 @@
   "n_pain_noise": "إعلانات تشتري شيئًا آخر غير الترجمة",
   "n_pain_dupes": "نسخ قديمة من إعلانات أُعيد نشرها",
   "n_gain_h2": "رسالة واحدة بدل البحث الأسبوعي",
-  "n_gain_1_t": "لا حاجة إلى الفرز",
-  "n_gain_1": "الإعلانات التي تشتري شيئًا آخر والنسخ القديمة تُستبعد قبل أن تصلك الرسالة.",
+  "n_gain_1_t": "ما يناسب مكتبك فقط",
+  "n_gain_1": "ردّ على الرسالة الأولى بذكر بلدانك وأزواج اللغات، وحدٍّ أدنى لقيمة العقد إن شئت. ومن يوم الاثنين التالي تصلك المناقصات المناسبة فقط.",
   "n_gain_2_t": "قرار من نظرة واحدة",
   "n_gain_2": "كل مناقصة ملخّصة بإنجليزية مبسّطة: الجهة المشترية، والموعد النهائي، والقيمة والأقسام عندما يذكرها الإعلان.",
-  "n_gain_3_t": "المناقصات المفتوحة فقط",
-  "n_gain_3": "تصلك أحدث نسخة من كل إعلان، وتُراجَع المواعيد النهائية كل أسبوع قبل الإرسال.",
-  "n_sample_sub": "عيّنة من {sample_n} مناقصات من أصل {n} هذا الأسبوع، كما تصلك. القيم كما أعلنتها الجهة المشترية. القائمة مكتوبة بالإنجليزية.",
+  "n_gain_3_t": "مناقصات حقيقية ومفتوحة فقط",
+  "n_gain_3": "الإعلانات التي تشتري شيئًا آخر والنسخ القديمة تُستبعد، وتُراجَع المواعيد النهائية كل أسبوع قبل الإرسال.",
+  "n_sample_sub": "رسالتك الأولى هي القائمة الكاملة للأسبوع. هذه عيّنة من {sample_n} مناقصات من أصل {n} هذا الأسبوع، كما تصلك. القيم كما أعلنتها الجهة المشترية. القائمة مكتوبة بالإنجليزية.",
   "n_roi_h2": "مناقصة واحدة مقابل سنة من الاشتراك",
   "n_roi_label": "من قائمة هذا الأسبوع",
   "n_roi_year": "سنة من الاشتراك",
@@ -681,7 +711,7 @@
   "n_faq_more": "أسئلة أخرى",
   "n_final_h2": "قائمة الاثنين القادم في بريدك",
   "n_eyebrow": "لمكاتب الترجمة التحريرية والشفوية · تاريخ التحقق: {checked}",
-  "n_pain_plus": "إضافة إلى {from_uk} من البوابات البريطانية: المجموع في رسالتك {n}.",
+  "n_pain_plus": "إضافة إلى {from_uk} من البوابات البريطانية: المجموع في القائمة الكاملة لهذا الأسبوع {n}.",
   "faq": [
    [
     "ما هي Translation Tenders Weekly؟",
@@ -723,6 +753,12 @@
   "footer": "Translation Tenders Weekly من إعداد Rakhat Bugubayev. البيانات من TED و UK Find a Tender و Contracts Finder و SAM.gov. الملخّصات للتيسير فقط: راجع الإعلان الرسمي قبل تقديم العرض.",
   "thanks_1": "شكرًا، تم اشتراكك. أول 7 أيام مجانية، ثم 29 دولارًا شهريًا. يمكنك الإلغاء في أي وقت من PayPal.",
   "thanks_2": "خطوة أخيرة: أخبرني بالبريد الإلكتروني الذي تريد أن تصله القائمة. تصلك أول قائمة خلال يوم عمل واحد.",
-  "thanks_btn": "إرسال بريدي الإلكتروني"
+  "thanks_btn": "إرسال بريدي الإلكتروني",
+  "n_plan_1": "رسالة واحدة كل يوم اثنين، بالإنجليزية. الأولى هي القائمة الكاملة للأسبوع: عدد المناقصات هذا الأسبوع {n}",
+  "n_plan_2": "اذكر بلدانك وأزواج اللغات لتصلك المناقصات المناسبة فقط، ومع كل مناقصة سطر يوضّح السبب",
+  "n_faq_fit": [
+   "هل تصلني القائمة الكاملة أم المناقصات المناسبة لي فقط؟",
+   "رسالتك الأولى هي القائمة الكاملة للأسبوع. ردّ عليها بذكر بلدانك وأزواج اللغات، وحدٍّ أدنى لقيمة العقد إن شئت. ومن يوم الاثنين التالي تصلك المناقصات المناسبة فقط، ومع كل مناقصة سطر يوضّح السبب. وإذا مرّ أسبوع بلا جديد يناسبك، تصلك رسالة قصيرة تخبرك بذلك. وإن لم تردّ، تستمر القائمة الكاملة في الوصول إليك كل يوم اثنين. ولتغيير شروط الاختيار، ردّ على أي رسالة."
+  ]
  }
 }

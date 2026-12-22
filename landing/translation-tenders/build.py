@@ -33,9 +33,9 @@ LIVE = SITE + "translation-tenders/"
 BRAND = "Translation Tenders Weekly"
 PRICE, PRICE_SHORT = "29.00", "29"
 YEAR_PRICE = "$" + str(int(PRICE_SHORT) * 12)   # a year of the list
-# page-next.html shows these questions (by position in the i18n "faq" list: sources, national
-# portals, services, when charged, how to stop); the rest sit under "More questions".
-FAQ_MAIN = (3, 4, 6, 7, 8)
+# page-next.html shows the "n_faq_fit" question first, then these (by position in the i18n "faq"
+# list: sources, services, when charged, how to stop); the rest sit under "More questions".
+FAQ_MAIN = (3, 6, 7, 8)
 UMAMI_ID = ""   # website id from cloud.umami.is; empty = no counter on the page
 OG_LOCALES = {"en": "en_US", "fr": "fr_FR", "es": "es_ES", "ru": "ru_RU", "zh": "zh_CN", "ar": "ar_AR"}
 SOON_DAYS = 10
@@ -421,6 +421,8 @@ def main():
         if lang == "fr":
             text = {k: french_spaces(v) for k, v in text.items()}
             faq = [(french_spaces(q), french_spaces(a)) for q, a in faq]
+        # the new look adds one question about the full list and the list filtered for the agency
+        fit = [tuple(french_spaces(x) if lang == "fr" else x for x in s["n_faq_fit"])] if nxt else []
 
         up = "../" if folder else ""
         switcher = "\n".join(
@@ -442,7 +444,9 @@ def main():
             "HERO_ITEMS": "\n".join(hero), "HERO_MORE": n - len(hero), "MAIL_DAY": en_short(checked, year=False),
             "RAW": raw, "FROM_TED": from_ted, "NOISE": noise, "DUPES": dupes, "YEAR_PRICE": YEAR_PRICE, **roi,
             "FAQ_MAIN": "\n".join(f"    <details><summary>{q}</summary><p>{a}</p></details>"
-                                  for i, (q, a) in enumerate(faq) if i in FAQ_MAIN),
+                                  for q, a in fit + [qa for i, qa in enumerate(faq) if i in FAQ_MAIN]),
+            "US_BLOCK": (f' Plus {data["us_notices"]} open US federal notice{"" if data["us_notices"] == 1 else "s"} '
+                         'from SAM.gov, in a separate block at the end.' if data["us_notices"] else ""),
             "FAQ_MORE": "\n".join(f"      <details><summary>{q}</summary><p>{a}</p></details>"
                                   for i, (q, a) in enumerate(faq) if i not in FAQ_MAIN),
             "ANALYTICS": analytics,
@@ -452,12 +456,12 @@ def main():
                      face.format(src=e(up + ("../" if preview else "") + about["photo"])) if about.get("photo") else face),
             "FIRST_JOINED": loc_date(lang, about["first_joined"], year=False), "AGENCIES": about["agencies"],
             "FAQ_HTML": "\n".join(f"    <details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq),
-            "JSONLD": json.dumps(json_ld(html_lang, SITE + base + folder, text, faq, checked, about),
+            "JSONLD": json.dumps(json_ld(html_lang, SITE + base + folder, text, fit + faq, checked, about),
                                  ensure_ascii=False, indent=1).replace("</", "<\\/"),
             "JS_STRINGS": json.dumps({k: text[k] for k in ("thanks_1", "thanks_2", "thanks_btn")}, ensure_ascii=False),
         }
         legend = [("noise", noise, text["n_pain_noise"]), ("dupes", dupes, text["n_pain_dupes"]),
-                  ("real", from_ted, text["n_pain_real"] + (". " + text["n_pain_plus"] if from_uk else ""))]
+                  ("real", from_ted, text["n_pain_real"] + (("。" if lang == "zh" else ". ") + text["n_pain_plus"] if from_uk else ""))]
         structural["SPLIT"] = "".join(f'<span class="{c}" style="flex:{v}"></span>' for c, v, _ in legend if v)
         structural["LEGEND"] = "\n".join(f'      <div class="{c}"><b>{v}</b><span>{label}</span></div>' for c, v, label in legend if v)
         page = tpl

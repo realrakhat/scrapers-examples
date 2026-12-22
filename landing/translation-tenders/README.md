@@ -66,5 +66,7 @@ Its copy sits in `i18n.json` under keys that start with `n_`; the live page does
 - Hero email: the fourth and fifth featured tenders as two rows. Sample: the first three featured tenders in full.
 - "TED lists N open notices": `raw`, `noise`, `dupes`, `from_ted` and `from_uk` from the run. A tile with a zero count is left out.
 - One tender next to the yearly price: the featured tender named in `example_id` of the week's data. Without that key it is the second featured tender if it states a value, otherwise the first one that does. With no valued featured tender the block is left out.
-- Questions: `FAQ_MAIN` in `build.py` lists which of the `faq` entries show at once, by position. The rest sit under "More questions". Keep the order of `faq` or update `FAQ_MAIN`.
+- Questions: `n_faq_fit` shows first. `FAQ_MAIN` in `build.py` lists which of the `faq` entries show after it, by position. The rest sit under "More questions". Keep the order of `faq` or update `FAQ_MAIN`.
+- What a subscriber gets: the first email is the week's full list. After a reply with countries and language pairs, the Monday email holds only the tenders that fit. The headline, the first gain, `n_plan_1`, `n_plan_2` and `n_faq_fit` say this. Do not promise a number of fitting tenders.
+- US notices: `us_notices` is not part of the count. The sample email names them as a separate block at the end, and the line is left out when the number is 0.
 
