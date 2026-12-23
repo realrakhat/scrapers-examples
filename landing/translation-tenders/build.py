@@ -34,7 +34,7 @@ YEAR_PRICE = "$" + str(int(PRICE_SHORT) * 12)   # a year of the list
 # The page shows the "n_faq_fit" question first, then these (by position in the i18n "faq"
 # list: sources, services, when charged, how to stop); the rest sit under "More questions".
 FAQ_MAIN = (3, 6, 7, 8)
-UMAMI_ID = ""   # website id from cloud.umami.is; empty = no counter on the page
+UMAMI_ID = "a379f389-0dd6-4399-81ee-a5285ca6f4d5"   # website id from cloud.umami.is; empty = no counter on the page
 OG_LOCALES = {"en": "en_US", "fr": "fr_FR", "es": "es_ES", "ru": "ru_RU", "zh": "zh_CN", "ar": "ar_AR"}
 SOON_DAYS = 10
 EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]

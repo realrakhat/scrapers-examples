@@ -56,7 +56,7 @@ On github.io this is a project site, so crawlers do not read `robots.txt` and `l
 
 ## Visit counter
 
-The page has no visit counter yet. `page.html` is wired for Umami Cloud (no cookies, shows referrers and clicks): the hero, bottom and sticky buttons and both payment buttons carry `data-umami-event` names (`cta-top`, `cta-bottom`, `cta-sticky`, `pay-card`, `pay-paypal`). The script tag is added only when `UMAMI_ID` in `build.py` holds the website id from the Umami account; while it is empty, nothing is loaded.
+The page counts visits with Umami Cloud: no cookies, and it shows referrers and clicks. The hero, sample, bottom and sticky buttons and both payment buttons carry `data-umami-event` names (`cta-top`, `cta-sample`, `cta-bottom`, `cta-sticky`, `pay-card`, `pay-paypal`). A finished PayPal subscription sends `paid-paypal`. The build adds the script tag to every language from `UMAMI_ID` in `build.py`. Empty the id to switch the counter off.
 
 ## How the page uses the week's data
 
