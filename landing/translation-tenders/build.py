@@ -15,7 +15,7 @@ not add up (closed tender, missing featured id, counts that do not match the run
 
   python3 build.py --data FILE  -> new week: check FILE, rewrite tenders.json, build the live page
   python3 build.py              -> rebuild the live page from tenders.json (copy or layout changes)
-  python3 build.py --preview    -> docs/translation-tenders/preview/ (not indexed, for review)
+  python3 build.py --preview    -> site/translation-tenders/preview/ (not indexed, for review)
 """
 import html
 import json
@@ -25,8 +25,8 @@ import sys
 from datetime import date
 
 HERE = pathlib.Path(__file__).resolve().parent
-DOCS = HERE.parent.parent / "docs"
-SITE = "https://realrakhat.github.io/scrapers-examples/"
+DOCS = HERE.parent.parent / "site"   # site/ is the root of byrakhat.com
+SITE = "https://byrakhat.com/"
 LIVE = SITE + "translation-tenders/"
 BRAND = "Translation Tenders Weekly"
 PRICE, PRICE_SHORT = "29.00", "29"
@@ -199,7 +199,7 @@ def summarise(data):
 
 def json_ld(lang, url, text, faq, checked, about):
     """schema.org graph: the page, the service and its price, the person who makes it, and the FAQ."""
-    person = {"@type": "Person", "@id": LIVE + "#person", "name": "Rakhat Bugubayev", "jobTitle": "Independent developer",
+    person = {"@type": "Person", "@id": LIVE + "#person", "name": "Rakhat Bugubayev", "jobTitle": "Freelancer",
               "url": "https://www.linkedin.com/in/realrakhat",
               "sameAs": ["https://www.linkedin.com/in/realrakhat", "https://apify.com/realrakhat", "https://github.com/realrakhat"]}
     if about.get("photo"):
@@ -226,15 +226,25 @@ def json_ld(lang, url, text, faq, checked, about):
 
 
 def site_files(data, text, ctx):
-    """sitemap.xml, robots.txt and llms.txt for the live site (docs/ is the site root)."""
+    """sitemap.xml, robots.txt and llms.txt for the live site (site/ is the site root).
+
+    The site has pages this build does not make (the home page, tender-bid/). Their sitemap
+    entries and llms.txt lines are read from the files already in site/ and kept as they are.
+    """
     checked = data["checked"]
+    old_map = (DOCS / "sitemap.xml").read_text(encoding="utf-8") if (DOCS / "sitemap.xml").is_file() else ""
+    other_urls = "".join(b for b in re.findall(r"  <url>\n.*?  </url>\n", old_map, flags=re.S)
+                         if not re.search(r"<loc>" + re.escape(LIVE), b))
+    old_llms = (DOCS / "llms.txt").read_text(encoding="utf-8") if (DOCS / "llms.txt").is_file() else ""
+    pages_part = old_llms.split("## Pages", 1)[1].split("\n## ", 1)[0] if "## Pages" in old_llms else ""
+    other_pages = "".join(ln + "\n" for ln in pages_part.splitlines() if ln.startswith("- [") and "](" + LIVE not in ln)
     urls = {hl: LIVE + f for hl, _, f, _ in LANGS.values()}
     alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{hl}" href="{u}"/>' for hl, u in urls.items())
     alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{LIVE}"/>'
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                + "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{checked}</lastmod>{alts}\n  </url>\n" for u in urls.values())
-               + "</urlset>\n")
+               + other_urls + "</urlset>\n")
     (DOCS / "sitemap.xml").write_text(sitemap, encoding="utf-8")
 
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
@@ -259,11 +269,11 @@ Facts as checked on {c["checked"]}:
 - Sources: TED (EU and EEA, contracts above the EU thresholds), UK Find a Tender, Contracts Finder and SAM.gov. National portals below the EU thresholds are not covered.
 - The email is in English and goes out every Monday.
 - Price: ${PRICE_SHORT} a month. The first 7 days are free. Subscribers cancel in their PayPal or Gumroad account.
-- Made by Rakhat Bugubayev, an independent developer who maintains {c["actors"]} public-data scrapers on Apify.
+- Made by Rakhat Bugubayev, a freelancer in Almaty, Kazakhstan, who runs {c["actors"]} public-data tools on Apify.
 
 ## Pages
 
-""" + "".join(f"- [{name}]({LIVE}{f}): landing page with sample tenders, price and FAQ ({hl})\n" for hl, _, f, name in LANGS.values()) + f"""
+""" + other_pages + "".join(f"- [{name}]({LIVE}{f}): landing page with sample tenders, price and FAQ ({hl})\n" for hl, _, f, name in LANGS.values()) + f"""
 ## Contact
 
 - [Rakhat Bugubayev on LinkedIn](https://www.linkedin.com/in/realrakhat)
@@ -368,7 +378,7 @@ def main():
     base = "translation-tenders/" + ("preview/" if preview else "")
     out_root = DOCS / base
     if about.get("photo") and not (DOCS / "translation-tenders" / about["photo"]).is_file():
-        sys.exit(f"build stopped: photo {about['photo']} is not in docs/translation-tenders/")
+        sys.exit(f"build stopped: photo {about['photo']} is not in site/translation-tenders/")
 
     # Visit counter (Umami Cloud: no cookies, shows referrers and clicks on the payment buttons).
     # It stays off until UMAMI_ID holds the website id from the Umami account.
@@ -427,7 +437,7 @@ def main():
             "FAQ_MORE": "\n".join(f"      <details><summary>{q}</summary><p>{a}</p></details>"
                                   for i, (q, a) in enumerate(faq) if i not in FAQ_MAIN),
             "ANALYTICS": analytics,
-            # initials until a brighter photo arrives (the dark one is still in docs/ for search engines)
+            # initials until a brighter photo arrives (the dark one is still in site/ for search engines)
             "FACE": '<div class="face" aria-hidden="true">RB</div>',
             "FIRST_JOINED": loc_date(lang, about["first_joined"], year=False), "AGENCIES": about["agencies"],
             "JSONLD": json.dumps(json_ld(html_lang, SITE + base + folder, text, fit + faq, checked, about),

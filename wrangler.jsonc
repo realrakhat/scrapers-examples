@@ -1,0 +1,8 @@
+{
+  "name": "byrakhat",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "byrakhat.com", "custom_domain": true }],
+  "assets": { "directory": "./site", "not_found_handling": "404-page" }
+}

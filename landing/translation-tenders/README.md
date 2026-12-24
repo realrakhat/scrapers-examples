@@ -1,6 +1,6 @@
 # Translation Tenders Weekly: landing page
 
-The page at https://realrakhat.github.io/scrapers-examples/translation-tenders/ is built from the files in this folder. The page shows three to five tenders; the full list goes only to subscribers, so the week's full data is kept outside this public repository. Do not edit `docs/translation-tenders/**/index.html` by hand: the next build overwrites it.
+The page at https://byrakhat.com/translation-tenders/ is built from the files in this folder. The page shows three to five tenders; the full list goes only to subscribers, so the week's full data is kept outside this public repository. Do not edit `site/translation-tenders/**/index.html` by hand: the next build overwrites it.
 
 | File | What it holds |
 |---|---|
@@ -11,7 +11,7 @@ The page at https://realrakhat.github.io/scrapers-examples/translation-tenders/ 
 ```
 python3 build.py --data FILE  # new week: check the full data in FILE, rewrite tenders.json, build the live page
 python3 build.py              # rebuild from tenders.json after a copy or layout change
-python3 build.py --preview    # review copy: docs/translation-tenders/preview/ (noindex)
+python3 build.py --preview    # review copy: site/translation-tenders/preview/ (noindex)
 ```
 
 `FILE` is the week's full data: every open tender, the removed notices and the run totals. It lives in the project's shared files as `tenders/landing-tenders-full.json` and must stay outside the repository; the build stops if it is inside, or if `tenders.json` contains a `tenders` list.
@@ -27,7 +27,7 @@ python3 build.py --preview    # review copy: docs/translation-tenders/preview/ (
    - `featured`: 3 to 5 ids for the cards. The first three also appear in the email preview.
    - `us_notices`: open SAM.gov notices for translation and interpreting.
    - `fx`: ECB reference rates for every non-EUR currency in the list.
-3. Run `python3 build.py --data FILE`. It stops with a message if a tender is closed, a featured id is missing, or the counts do not add up to the run totals. Commit `tenders.json` and the rebuilt pages under `docs/` (not `docs/translation-tenders/preview/`); the full data file stays where it is.
+3. Run `python3 build.py --data FILE`. It stops with a message if a tender is closed, a featured id is missing, or the counts do not add up to the run totals. Commit `tenders.json` and the rebuilt pages under `site/` (not `site/translation-tenders/preview/`); the full data file stays where it is.
 4. Check that the examples in `why_a2` of `i18n.json` (trade missions, study trips, a museum audio guide) still describe this week's noise. If not, change them in all six languages.
 
 Tender cards and the email preview stay in English in every language version, because the email itself is in English.
@@ -38,21 +38,21 @@ Tender cards and the email preview stay in English in every language version, be
 
 ## Search and AI-search files
 
-The live build (`python3 build.py`, not `--preview`) also writes three files to `docs/`, the site root:
+The live build (`python3 build.py`, not `--preview`) also writes three files to `site/`, the root of byrakhat.com:
 
 | File | What it is |
 |---|---|
-| `docs/sitemap.xml` | The six language URLs with hreflang alternates; `lastmod` is the check date |
-| `docs/robots.txt` | Allows every crawler, AI search crawlers included, and points to the sitemap |
-| `docs/llms.txt` | A short plain-text description of the service with this week's numbers |
+| `site/sitemap.xml` | The six language URLs with hreflang alternates; `lastmod` is the check date. Entries for pages this build does not make (the home page, `tender-bid/`) are kept as they are |
+| `site/robots.txt` | Allows every crawler, AI search crawlers included, and points to the sitemap |
+| `site/llms.txt` | A short plain-text description of the service with this week's numbers. Lines under "Pages" for the home page and `tender-bid/` are kept as they are |
 
 Each page carries one schema.org JSON-LD graph (WebSite, WebPage, Person, Product with the $29 monthly Offer, FAQPage), built in `json_ld()` from the same copy and data as the visible page. There are no ratings or reviews in it, because there are none yet.
 
-On github.io this is a project site, so crawlers do not read `robots.txt` and `llms.txt` at `/scrapers-examples/`; they only look at the host root. With no root `robots.txt` nothing is blocked. Both files start to work as soon as the site gets its own domain.
+The site is served by Cloudflare from `site/` (see `wrangler.jsonc` in the repository root), so `robots.txt`, `sitemap.xml` and `llms.txt` sit at the host root, where crawlers look for them. The home page, `tender-bid/` and `404.html` in `site/` are not made by this build; it leaves them alone.
 
-`docs/translation-tenders/og.png` is the link preview image (1200x630). Its source is `og.html`; it has no weekly numbers, so it only needs a new render when the brand line or the price changes.
+`site/translation-tenders/og.png` is the link preview image (1200x630). Its source is `og.html`; it has no weekly numbers, so it only needs a new render when the brand line or the price changes.
 
-`docs/google18e9d1e7a3d2b907.html` proves ownership of the site in Google Search Console (property `https://realrakhat.github.io/scrapers-examples/`). Do not delete it: the verification lapses without it.
+`docs/` is the old site on github.io. `docs/google18e9d1e7a3d2b907.html` proves ownership of that old site in Google Search Console (property `https://realrakhat.github.io/scrapers-examples/`). Do not delete it: the verification lapses without it.
 
 ## Visit counter
 

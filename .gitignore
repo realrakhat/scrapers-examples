@@ -170,7 +170,7 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# /site was the mkdocs output in the Python template; here site/ is the root of byrakhat.com and is tracked
 
 # mypy
 .mypy_cache/
