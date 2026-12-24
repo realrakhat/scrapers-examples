@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>This page has moved</title>
+<meta name="robots" content="noindex">
+<script>
+(function () {
+  var base = "/scrapers-examples", p = location.pathname;
+  if (p.indexOf(base) === 0) p = p.slice(base.length);
+  location.replace("https://byrakhat.com" + (p || "/") + location.search + location.hash);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<p>This site has moved: <a href="https://byrakhat.com/">https://byrakhat.com/</a></p>
+</body>
+</html>

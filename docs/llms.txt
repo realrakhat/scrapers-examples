@@ -1,28 +1,3 @@
-# Translation Tenders Weekly
+# Rakhat Bugubayev
 
-> A paid weekly email for translation and interpreting agencies. It lists open public tenders from the EU, the UK and the US, each summarised in plain English with the buyer, the deadline and the value when the notice states one. $29 a month, first 7 days free, no minimum term.
-
-Facts as checked on 21 December 2026:
-
-- 35 translation and interpreting tenders were open: 34 from TED and 1 from UK Find a Tender, in 13 countries and 3 EU bodies.
-- SAM.gov had 2 open US notices, which are not counted in the 35.
-- The 22 tenders that state a clear value add up to EUR 58M.
-- 24 notices filed under the same procurement codes (CPV 79530000 translation services and 79540000 interpretation services) were left out: they buy something else or are older copies of a tender.
-- Sources: TED (EU and EEA, contracts above the EU thresholds), UK Find a Tender, Contracts Finder and SAM.gov. National portals below the EU thresholds are not covered.
-- The email is in English and goes out every Monday.
-- Price: $29 a month. The first 7 days are free. Subscribers cancel in their PayPal or Gumroad account.
-- Made by Rakhat Bugubayev, an independent developer who maintains 28 public-data scrapers on Apify.
-
-## Pages
-
-- [English](https://realrakhat.github.io/scrapers-examples/translation-tenders/): landing page with sample tenders, price and FAQ (en)
-- [Français](https://realrakhat.github.io/scrapers-examples/translation-tenders/fr/): landing page with sample tenders, price and FAQ (fr)
-- [Español](https://realrakhat.github.io/scrapers-examples/translation-tenders/es/): landing page with sample tenders, price and FAQ (es)
-- [Русский](https://realrakhat.github.io/scrapers-examples/translation-tenders/ru/): landing page with sample tenders, price and FAQ (ru)
-- [中文](https://realrakhat.github.io/scrapers-examples/translation-tenders/zh/): landing page with sample tenders, price and FAQ (zh-Hans)
-- [العربية](https://realrakhat.github.io/scrapers-examples/translation-tenders/ar/): landing page with sample tenders, price and FAQ (ar)
-
-## Contact
-
-- [Rakhat Bugubayev on LinkedIn](https://www.linkedin.com/in/realrakhat)
-- [Scrapers on Apify Store](https://apify.com/realrakhat)
+> This site has moved to https://byrakhat.com/. The current file is https://byrakhat.com/llms.txt
