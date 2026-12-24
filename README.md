@@ -12,6 +12,7 @@ Every example calls a hosted scraper on [Apify](https://apify.com/realrakhat), s
 | Tenders | SAM.gov (US federal contracts) | [`sam-gov/`](sam-gov/) | [Actor](https://apify.com/realrakhat/sam-gov-scraper) |
 | Jobs | MyCareersFuture (Singapore jobs) | [`mycareersfuture/`](mycareersfuture/) | [Actor](https://apify.com/realrakhat/mycareersfuture-scraper) |
 | Jobs | Greenhouse, Lever, Ashby & 8 more ATS | [`ats-jobs/`](ats-jobs/) | [Actor](https://apify.com/realrakhat/ats-jobs-scraper) |
+| Jobs | Greenhouse, Lever, Ashby jobs by title and city | [n8n workflow](ats-jobs/README.md#new-jobs-in-an-n8n-data-table-every-morning) | [Actor](https://apify.com/realrakhat/ats-jobs-scraper) |
 | Jobs | jobs.ch, jobup.ch & JobScout24 (Swiss jobs) | [`swiss-jobs/`](swiss-jobs/) | [Actor](https://apify.com/realrakhat/swiss-jobs-scraper) |
 | Jobs | Himalayas, We Work Remotely, Jobicy & Working Nomads | [`remote-jobs/`](remote-jobs/) | [Actor](https://apify.com/realrakhat/remote-jobs-scraper) |
 | Jobs | Job Bank Canada (jobbank.gc.ca) | [`jobbank-canada/`](jobbank-canada/) | [Actor](https://apify.com/realrakhat/jobbank-scraper) |

@@ -21,6 +21,28 @@ curl -X POST "https://api.apify.com/v2/acts/realrakhat~ats-jobs-scraper/run-sync
   -d '{"companies": ["stripe", "https://jobs.lever.co/palantir", "https://jobs.ashbyhq.com/openai"], "keywords": ["engineer", "data"], "locations": ["remote", "london"], "postedWithinDays": 30, "maxJobsPerCompany": 0}'
 ```
 
+## Search by job title and city
+
+Leave `companies` out and the Actor searches its built-in list of company job boards on Greenhouse, Lever and Ashby. This call returns the open designer jobs in Berlin:
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/realrakhat~ats-jobs-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"keywords": ["designer"], "locations": ["Berlin"], "maxJobs": 100}'
+```
+
+## New jobs in an n8n data table every morning
+
+[`n8n-new-jobs-to-data-table.json`](n8n-new-jobs-to-data-table.json) is an n8n workflow. Each morning it runs your search in Monitoring mode and adds only the new jobs to a data table inside n8n: title, company, location, salary, posting date and apply link. You need no Google account and no database. On a morning with nothing new, it adds no rows.
+
+1. Open the file, press "Copy raw file" and paste it onto an empty n8n canvas.
+2. Add your Apify token as a Bearer Auth credential.
+3. Set your job title and city in the node "Your search", run it once and publish the workflow.
+
+The workflow makes the table "New jobs" on its first run, and for that it needs n8n 2.3.0 or newer. I ran it on n8n 2.3.0 and on 3.7.6 on 24 December 2026. The first run filled the table. The second added nothing. Then I made one job new again by hand, and the next run added that one row and no others.
+
+You pay $2 per 1,000 new jobs, the same price as in any other run. If a run stops with an error after the search, those jobs already count as seen. To get them, change the search name in the workflow and run it again: it adds the jobs missing from the table, and you pay for the returned jobs a second time.
+
 ## Input
 
 ```json
@@ -107,3 +129,4 @@ For every job you get the **title, department, team, location, remote / hybrid /
 
 - [`example.py`](example.py): Python
 - [`example.mjs`](example.mjs): Node.js
+- [`n8n-new-jobs-to-data-table.json`](n8n-new-jobs-to-data-table.json): n8n workflow, new jobs into a data table every morning
