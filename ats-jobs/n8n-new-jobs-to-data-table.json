@@ -1,0 +1,604 @@
+{
+  "name": "New jobs in an n8n data table every morning",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "d78069fa-31d1-581a-a381-3fab8aee4e40",
+      "name": "Every morning at 8",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "New jobs",
+        "columns": {
+          "column": [
+            {
+              "name": "found_on",
+              "type": "string"
+            },
+            {
+              "name": "job_title",
+              "type": "string"
+            },
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "location",
+              "type": "string"
+            },
+            {
+              "name": "workplace",
+              "type": "string"
+            },
+            {
+              "name": "salary",
+              "type": "string"
+            },
+            {
+              "name": "posted",
+              "type": "string"
+            },
+            {
+              "name": "apply_link",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "0967c5b8-0168-5ece-8ed9-ec34b232bdfe",
+      "name": "Make sure the table exists",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "56354cf0-311f-5285-a1ce-1e5565322f0a",
+              "name": "jobTitles",
+              "value": "designer",
+              "type": "string"
+            },
+            {
+              "id": "2972addb-fde9-5781-8de2-e270fe718187",
+              "name": "locations",
+              "value": "Berlin",
+              "type": "string"
+            },
+            {
+              "id": "d3537286-d9e9-5585-9150-72e16c7fc2e6",
+              "name": "maxJobs",
+              "value": 100,
+              "type": "number"
+            },
+            {
+              "id": "d448b1dd-82c4-5d1e-85d8-9e26eabd80b6",
+              "name": "searchName",
+              "value": "designer-berlin",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b49bc3b0-2e5c-52e4-a282-1b1f1eb8464f",
+      "name": "Your search",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/realrakhat~ats-jobs-scraper/runs",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "waitForFinish",
+              "value": "60"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  keywords: $json.jobTitles.split(';').map(s => s.trim()).filter(Boolean),\n  locations: $json.locations.split(';').map(s => s.trim()).filter(Boolean),\n  maxJobs: $json.maxJobs || 100,\n  onlyNewJobs: true,\n  monitoringId: $json.searchName,\n  includeDescription: false\n}) }}",
+        "options": {}
+      },
+      "id": "d92acd4a-fc63-5dab-ae2d-d0f8ec539bb9",
+      "name": "Start the job search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "35dae3c1-310a-52f6-bb92-03f1db211ba7",
+              "leftValue": "={{ ['READY', 'RUNNING'].includes($json.data.status) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9bbc5354-4b89-5a4a-8123-c7644311ff95",
+      "name": "Still searching?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        920,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.apify.com/v2/actor-runs/{{ $json.data.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "waitForFinish",
+              "value": "60"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5879a110-df06-58f4-8a2f-84c236cd4592",
+      "name": "Wait for the search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        80
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e7057b33-7937-53b3-a036-69da4e13c272",
+              "leftValue": "={{ $json.data.status === 'SUCCEEDED' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "395628ff-9c6b-595c-a995-50d65379986a",
+      "name": "Search finished well?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1140,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "=The job search ended with status {{ $json.data.status }}. {{ $json.data.statusMessage || '' }}"
+      },
+      "id": "5ad6b1c6-9fbf-557c-9d4e-edecfe54edee",
+      "name": "Show what went wrong",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.apify.com/v2/datasets/{{ $json.data.defaultDatasetId }}/items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b66b051a-aac1-5e33-ba8d-122907229ac7",
+      "name": "Get the new jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1400,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1beafae-f25f-5d57-8c8d-f4f24f32d6bf",
+              "name": "found_on",
+              "value": "={{ $now.toFormat('yyyy-MM-dd') }}",
+              "type": "string"
+            },
+            {
+              "id": "fad24ff1-381c-5a89-9137-551a04bb0c34",
+              "name": "job_title",
+              "value": "={{ $json.title || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "4f5d2812-d9a4-50eb-8ccd-2e8cc8d1e918",
+              "name": "company",
+              "value": "={{ $json.company || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f5273545-40ca-539c-85ab-dd848f983688",
+              "name": "location",
+              "value": "={{ ($json.locations || []).includes($json.location) ? $json.locations.join('; ') : ($json.location || ($json.locations || []).join('; ')) }}",
+              "type": "string"
+            },
+            {
+              "id": "cc153d43-fd2a-5163-a3bb-9f1fedbc4dfb",
+              "name": "workplace",
+              "value": "={{ $json.workplaceType || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "fc849af3-d315-5a4f-b557-e8742ed04ca7",
+              "name": "salary",
+              "value": "={{ $json.salaryMin || $json.salaryMax ? [...new Set([$json.salaryMin, $json.salaryMax].filter(Boolean))].join(' - ') + ' ' + [$json.salaryCurrency, $json.salaryPeriod].filter(Boolean).join(' per ') : (($json.salaryText || '').length < 60 ? ($json.salaryText || '') : '') }}",
+              "type": "string"
+            },
+            {
+              "id": "b252eb33-8374-553a-ab63-063aaa165ac4",
+              "name": "posted",
+              "value": "={{ ($json.postedAt || '').slice(0, 10) }}",
+              "type": "string"
+            },
+            {
+              "id": "04f10f1a-59a3-59b9-b7fd-89c6950afcb5",
+              "name": "apply_link",
+              "value": "={{ $json.applyUrl || $json.url || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "958191a3-7209-58b9-814f-fa8510b2bdae",
+      "name": "Keep the useful columns",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1620,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Make sure the table exists').first().json.id }}"
+        },
+        "matchType": "anyCondition",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "apply_link",
+              "condition": "eq",
+              "keyValue": "={{ $json.apply_link }}"
+            }
+          ]
+        }
+      },
+      "id": "87267a2b-568b-5bb6-bca9-6d48997eca65",
+      "name": "Skip jobs already in the table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1840,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Make sure the table exists').first().json.id }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "7baeb611-c508-59f7-b630-ff31b1f8880b",
+      "name": "Add the jobs to the table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2060,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## New jobs in an n8n data table every morning\n\nType a job title and a city. Each morning this workflow adds only the jobs you haven't seen yet to a data table inside n8n, with company, salary if published, and apply link. You need no Google account and no database.\n\n### How it works\n1. At 8:00 (your n8n time zone) it starts a job search on Apify, across more than 7,000 company job boards on Greenhouse, Lever and Ashby.\n2. The workflow waits until the search ends.\n3. New jobs land in the data table \"New jobs\" as rows. A job that is already in the table is skipped. No new jobs, no new rows.\n\n### Setup\n1. Create an Apify account and copy your API token (Settings > API & Integrations).\n2. In \"Start the job search\", create a Bearer Auth credential with that token. Pick the same one in \"Wait for the search\" and \"Get the new jobs\".\n3. Set your job title and city in \"Your search\".\n4. Run it once by hand. The workflow makes the table itself: open the Data tables tab of your project and look at \"New jobs\". Run it again: no new rows should appear. Then publish the workflow.\n\n### If a run stops with an error\nDon't just run it again. The search already counts the jobs of that run as seen and would return nothing. Change `searchName` in \"Your search\" first. The search then returns the open jobs again, the workflow adds the ones missing from the table, and you pay for the returned jobs a second time.\n\n### Good to know\n- Tested on n8n 2.3.0 and 3.7.6. Older versions can't make the table.\n- Price: $2.00 per 1,000 jobs on Apify's Free plan, less on paid plans. You pay for the jobs you receive.\n- The first run saves up to `maxJobs` open jobs and marks all other matches as seen. For a common title, raise it before that run.\n- The jobs of every run also stay in that run's dataset in Apify Console until your plan's data retention period ends.\n- Keep one data table with \"New jobs\" in its name in the project, because n8n finds a table by a part of its name. For a second table, change the name in \"Make sure the table exists\" to one that does not contain the first, for example \"Sales jobs\".\n- To add a column, add it in the Data tables tab first, then in \"Keep the useful columns\" under the same name. Don't rename or delete the eight columns.\n- Want the jobs in Google Sheets, Slack or email too? Add that node after \"Add the jobs to the table\".\n- Berlin took under a minute in my tests. A US state took 6 minutes.\n\nI built this template and the Actor it calls.",
+        "height": 1180,
+        "width": 600
+      },
+      "id": "c32af65e-85e5-5a9d-9cb1-1a488eafca91",
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -660,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. What to search for\nSeveral titles or places: separate them with a semicolon, for example `Berlin; Remote, Europe`. A comma does not separate: `Berlin, Germany` is one place. Give every search its own `searchName`: that is how it remembers which jobs you already have.",
+        "height": 470,
+        "width": 290,
+        "color": 7
+      },
+      "id": "b1417bbc-b144-5910-bcdd-d5d4c9247d80",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        350,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Search and wait\nOne call starts the search. The loop asks again until it ends, because a wide search can take minutes.",
+        "height": 550,
+        "width": 640,
+        "color": 7
+      },
+      "id": "f46bbb48-d057-516f-9290-8f35e6163c86",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Save the new jobs\nEach job is one row in the data table \"New jobs\". The workflow makes the table on its first run. A job whose apply link is already in the table is skipped.",
+        "height": 390,
+        "width": 900,
+        "color": 7
+      },
+      "id": "d315c2ef-4296-510f-956e-d476fa3ea6d9",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        80
+      ]
+    }
+  ],
+  "connections": {
+    "Every morning at 8": {
+      "main": [
+        [
+          {
+            "node": "Make sure the table exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your search": {
+      "main": [
+        [
+          {
+            "node": "Start the job search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start the job search": {
+      "main": [
+        [
+          {
+            "node": "Still searching?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still searching?": {
+      "main": [
+        [
+          {
+            "node": "Wait for the search",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Search finished well?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for the search": {
+      "main": [
+        [
+          {
+            "node": "Still searching?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search finished well?": {
+      "main": [
+        [
+          {
+            "node": "Get the new jobs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Show what went wrong",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the new jobs": {
+      "main": [
+        [
+          {
+            "node": "Keep the useful columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep the useful columns": {
+      "main": [
+        [
+          {
+            "node": "Skip jobs already in the table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make sure the table exists": {
+      "main": [
+        [
+          {
+            "node": "Your search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip jobs already in the table": {
+      "main": [
+        [
+          {
+            "node": "Add the jobs to the table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
